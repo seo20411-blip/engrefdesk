@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://seo20411-blip.github.io/engrefdesk/sitemap.xml
+Sitemap: https://engrefdesk.com/sitemap.xml

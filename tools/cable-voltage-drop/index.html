@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Electrical Cable Voltage Drop Calculator (3-Phase &amp; 1-Phase) | EngRefDesk</title>
+  <meta name="description" content="Calculate three-phase and single-phase AC copper or aluminum cable voltage drop in volts and percent, verify NEC 3%/5% and IEC 60364 compliance, and estimate feeder power loss.">
+  <link rel="canonical" href="https://seo20411-blip.github.io/engrefdesk/tools/cable-voltage-drop/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="EngRefDesk">
+  <meta property="og:title" content="Electrical Cable Voltage Drop Calculator (3-Phase &amp; 1-Phase) | EngRefDesk">
+  <meta property="og:description" content="Calculate three-phase and single-phase AC copper or aluminum cable voltage drop in volts and percent, verify NEC 3%/5% and IEC 60364 compliance, and estimate feeder power loss.">
+  <meta property="og:url" content="https://seo20411-blip.github.io/engrefdesk/tools/cable-voltage-drop/">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%23164e9f'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='monospace' font-size='14' font-weight='700' fill='%23ffffff'%3EER%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/styles.css">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Electrical Cable Voltage Drop Calculator (3-Phase & 1-Phase)", "url": "https://seo20411-blip.github.io/engrefdesk/tools/cable-voltage-drop/", "applicationCategory": "UtilityApplication", "operatingSystem": "All", "description": "Calculate three-phase and single-phase AC copper or aluminum cable voltage drop in volts and percent, verify NEC 3%/5% and IEC 60364 compliance, and estimate feeder power loss."}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Electrical Cable Voltage Drop Calculator (3-Phase & 1-Phase)", "description": "Calculate three-phase and single-phase AC copper or aluminum cable voltage drop in volts and percent, verify NEC 3%/5% and IEC 60364 compliance, and estimate feeder power loss.", "datePublished": "2026-12-27", "dateModified": "2026-12-27", "author": {"@type": "Organization", "name": "EngRefDesk Technical Editorial Team"}, "publisher": {"@type": "Organization", "name": "EngRefDesk"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the maximum allowed voltage drop under NEC and IEC 60364?", "acceptedAnswer": {"@type": "Answer", "text": "Both standards generally recommend keeping branch circuit voltage drop at or below 3 percent and total combined feeder-plus-branch voltage drop at or below 5 percent for power loads (3 percent for lighting)."}}, {"@type": "Question", "name": "Why does cable reactance matter more for large cables?", "acceptedAnswer": {"@type": "Answer", "text": "Resistance falls inversely with cross-sectional area (halving when area doubles), whereas inductive reactance stays almost constant around 0.08 ohm/km. Above 95 mm2, reactance rivals or exceeds resistance."}}, {"@type": "Question", "name": "How do parallel cable runs affect voltage drop?", "acceptedAnswer": {"@type": "Answer", "text": "Running two identical cables per phase in parallel cuts effective resistance and reactance in half, halving voltage drop and cable heat loss."}}, {"@type": "Question", "name": "Can I use aluminum conductors for industrial motor feeders?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, aluminum is widely used for larger feeders (>= 25 to 35 mm2) when terminated with certified bimetallic lugs and antioxidant compound, typically sized 1 to 2 standard gauges larger than copper."}}]}</script>
+  
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../../index.html">
+        <span class="brand-mark" aria-hidden="true">ER</span>
+        <span>EngRefDesk</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a href="../../index.html" aria-current="page">Calculators</a>
+        <a href="../../methodology/index.html">Methodology</a>
+        <a href="../../about/index.html">About</a>
+        <a href="../../contact/index.html">Contact</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main-content">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="../../index.html">Home</a>
+      <span aria-hidden="true">/</span>
+      <span>Electrical &amp; Motors</span>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">Cable Voltage Drop (IEC/NEC)</span>
+    </nav>
+
+    <section class="page-intro">
+      <h1>Electrical Cable Voltage Drop Calculator (3-Phase &amp; 1-Phase)</h1>
+      <p class="intro-copy">Calculate AC feeder and branch circuit voltage drop (volts and percentage) for copper or aluminum conductors across metric mm2 sizes, checking compliance with IEC 60364 and NEC 3% / 5% guidelines.</p>
+      <p class="page-meta">Discipline: Electrical &amp; Motors | Reviewed by EngRefDesk Technical Editorial Team | Updated 2026-12-27</p>
+    </section>
+
+    <section class="calc-workspace" data-calc-id="cable-voltage-drop" aria-label="Interactive calculator">
+      <form class="calc-form-panel" novalidate>
+        
+        <div class="field-group">
+          <label class="field-label" for="inp-phase">
+            <span>Circuit system</span>
+            <span class="field-unit" data-unit-si="System" data-unit-us="System">System</span>
+          </label>
+          <select id="inp-phase" name="phase">
+            <option value="3ph" selected>Three-phase AC (sqrt(3))</option>
+            <option value="1ph">Single-phase AC (2-wire)</option>
+          </select>
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="inp-material">
+            <span>Conductor material</span>
+            <span class="field-unit" data-unit-si="Metal" data-unit-us="Metal">Metal</span>
+          </label>
+          <select id="inp-material" name="material">
+            <option value="cu" selected>Copper (Cu, 75 C)</option>
+            <option value="al">Aluminum (Al, 75 C)</option>
+          </select>
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="inp-voltage">
+            <span>Nominal system voltage</span>
+            <span class="field-unit" data-unit-si="Volts (V)" data-unit-us="Volts (V)">Volts (V)</span>
+          </label>
+          <input id="inp-voltage" name="voltage" type="number" value="400" step="1" min="12" required>
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="inp-current">
+            <span>Load current (I)</span>
+            <span class="field-unit" data-unit-si="Amps (A)" data-unit-us="Amps (A)">Amps (A)</span>
+          </label>
+          <input id="inp-current" name="current" type="number" value="65" step="1" min="0.5" required>
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="inp-length">
+            <span>One-way cable run length</span>
+            <span class="field-unit" data-unit-si="m" data-unit-us="m">m</span>
+          </label>
+          <input id="inp-length" name="length" type="number" value="85" step="1" min="1" required>
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="inp-areaMm2">
+            <span>Conductor cross-section</span>
+            <span class="field-unit" data-unit-si="mm2" data-unit-us="mm2">mm2</span>
+          </label>
+          <select id="inp-areaMm2" name="areaMm2">
+            <option value="1.5">1.5 mm2 (~16 AWG)</option>
+            <option value="2.5">2.5 mm2 (~14 AWG)</option>
+            <option value="4">4 mm2 (~12 AWG)</option>
+            <option value="6">6 mm2 (~10 AWG)</option>
+            <option value="10">10 mm2 (~8 AWG)</option>
+            <option value="16">16 mm2 (~6 AWG)</option>
+            <option value="25" selected>25 mm2 (~4 AWG)</option>
+            <option value="35">35 mm2 (~2 AWG)</option>
+            <option value="50">50 mm2 (~1/0 AWG)</option>
+            <option value="70">70 mm2 (~2/0 AWG)</option>
+            <option value="95">95 mm2 (~3/0 AWG)</option>
+            <option value="120">120 mm2 (~4/0 AWG)</option>
+            <option value="150">150 mm2 (~300 kcmil)</option>
+            <option value="185">185 mm2 (~350 kcmil)</option>
+            <option value="240">240 mm2 (~500 kcmil)</option>
+          </select>
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="inp-pf">
+            <span>Load power factor (cos phi)</span>
+            <span class="field-unit" data-unit-si="0.50 to 1.00" data-unit-us="0.50 to 1.00">0.50 to 1.00</span>
+          </label>
+          <input id="inp-pf" name="pf" type="number" value="0.85" step="0.01" min="0.5" max="1.0" required>
+        </div>
+        <div class="calc-actions">
+          <button type="submit" class="btn-primary">Recalculate</button>
+          <button type="button" class="btn-reset" data-calc-reset>Reset defaults</button>
+        </div>
+      </form>
+      <div class="calc-results-panel" aria-live="polite">
+        <div class="result-status" data-result-status>Computing engineering parameters...</div>
+        <div class="results-grid" data-results-grid></div>
+        <div class="svg-stage">
+          <div data-svg-container></div>
+          <p class="svg-caption" data-svg-caption></p>
+        </div>
+      </div>
+    </section>
+
+    <div class="article-layout">
+      <article class="prose">
+        <h2 id="overview">Why cable sizing requires both ampacity and voltage drop verification</h2>
+        <p>Choosing a power cable solely from thermal ampacity tables is safe for short feeders, but on long industrial runs exceeding 40 to 60 meters, conductor impedance causes excessive voltage drop well before the cable overheats. Low terminal voltage harms electrical equipment immediately: an induction motor supplied at 10 percent below rated voltage loses 19 percent of its starting torque (torque scales with V^2) and draws roughly 10 percent more running current to hold constant mechanical shaft load, accelerating stator insulation aging.</p>
+        <p>Both IEC 60364-5-52 and NEC Informational Notes (210.19 / 215.2) establish clear practical design ceilings. For lighting circuits, maximum voltage drop is typically capped at 3 percent. For industrial power and motor branch circuits, standard engineering practice limits branch voltage drop to 3 percent and combined feeder-plus-branch voltage drop from transformer secondary to load terminals to 5 percent maximum.</p>
+        <p>In addition to voltage compliance, sizing up one conductor gauge on heavily loaded continuous feeders often pays back in under two to three years through lower continuous I^2 * R copper heat losses inside cable trays.</p><h2 id="equations">Three-phase and single-phase impedance voltage drop formulas</h2>
+        <pre class="formula-box">3-Phase: dV = sqrt(3) * I * (L / 1000) * (R * cos(phi) + X * sin(phi))
+1-Phase: dV = 2 * I * (L / 1000) * (R * cos(phi) + X * sin(phi))
+Voltage Drop (%) = (dV / V_nominal) * 100
+Cable Heat Loss P_loss (kW) = k * I^2 * R * (L / 1000) / 1000   (k = 3 for 3ph, 2 for 1ph)</pre>
+        <p>This calculator accounts for both AC conductor resistance R (at 75 C operating conductor temperature: rho_Cu = 0.0216 ohm*mm2/m, rho_Al = 0.0355 ohm*mm2/m) and typical multicore cable inductive reactance X (approximately 0.08 to 0.10 ohm/km at 50/60 Hz). Including reactance becomes especially important on large cables above 50 mm2 feeding inductive motors (PF ~0.85), where ignoring reactance underestimates real voltage drop by 15 to 35 percent.</p>
+        <p>Notice the factor of sqrt(3) (1.732) in three-phase voltage drop versus 2.0 in single-phase circuits. For the exact same load current and one-way length, a balanced three-phase circuit incurs 13.4 percent less voltage drop than a single-phase two-wire circuit while delivering three times the power at the same phase voltage.</p>
+        <p>Remember that aluminum conductors carry roughly 61 percent of the electrical conductivity of copper. To match the voltage drop of a copper cable, an aluminum feeder typically steps up one to two standard cross-section sizes (for example 35 mm2 aluminum in place of 25 mm2 copper), while remaining lighter and often less expensive on long large-gauge trunk feeders.</p>
+        <div class="table-wrap">
+          <table>
+            <caption class="skip-link">Typical 75 C copper conductor AC resistance and reactance benchmarks (multicore cable, 50/60 Hz)</caption>
+            <thead><tr><th>Cross-Section (mm2)</th><th>Approx. AWG</th><th>Cu Resistance R75 (ohm/km)</th><th>Typical Reactance X (ohm/km)</th><th>Approx. 3ph mV/(A*m) at PF 0.85</th></tr></thead>
+            <tbody><tr><td>2.5 mm2</td><td>14 AWG</td><td>8.64</td><td>0.105</td><td>12.8</td></tr><tr><td>6 mm2</td><td>10 AWG</td><td>3.60</td><td>0.098</td><td>5.39</td></tr><tr><td>16 mm2</td><td>6 AWG</td><td>1.35</td><td>0.090</td><td>2.07</td></tr><tr><td>25 mm2</td><td>4 AWG</td><td>0.864</td><td>0.086</td><td>1.35</td></tr><tr><td>50 mm2</td><td>1/0 AWG</td><td>0.432</td><td>0.082</td><td>0.71</td></tr><tr><td>95 mm2</td><td>3/0 AWG</td><td>0.227</td><td>0.080</td><td>0.41</td></tr><tr><td>150 mm2</td><td>300 kcmil</td><td>0.144</td><td>0.078</td><td>0.28</td></tr><tr><td>240 mm2</td><td>500 kcmil</td><td>0.090</td><td>0.077</td><td>0.20</td></tr></tbody>
+          </table>
+        </div><h2 id="examples">Worked engineering examples</h2>
+        <div class="worked-example">
+          <h3>Example 1: 37 kW motor feeder over an 85-meter cable tray run</h3>
+          <ul><li>Given: A 400 V three-phase pump motor draws 65 A at PF = 0.85 over an 85 m one-way run of 25 mm2 copper multicore cable (R75 = 0.864 ohm/km, X = 0.086 ohm/km).</li><li>Step 1 (Impedance term): sin(acos(0.85)) = 0.5268. R*cos + X*sin = 0.864*0.85 + 0.086*0.5268 = 0.7344 + 0.0453 = 0.7797 ohm/km.</li><li>Step 2 (Voltage drop): dV = 1.73205 * 65 * (85 / 1000) * 0.7797 = 7.46 V = 1.87 percent of 400 V. Well under the 3.0 percent branch guideline.</li><li>Step 3 (Feeder copper loss): P_loss = 3 * 65^2 * 0.864 * 0.085 / 1000 = 0.93 kW of continuous heat dissipation.</li></ul>
+        </div>
+        <div class="worked-example">
+          <h3>Example 2: Checking direct-on-line (DOL) motor startup dip</h3>
+          <ul><li>Given: During DOL startup, the same motor draws 6.5x locked-rotor current (422 A) at low starting power factor PF = 0.35.</li><li>Step 1 (Startup impedance): R*0.35 + X*0.9367 = 0.3024 + 0.0806 = 0.383 ohm/km.</li><li>Step 2 (Transient startup dip): dV_start = 1.732 * 422 * 0.085 * 0.383 = 23.8 V (5.95 percent dip). Staying under 10 to 15 percent motor terminal dip ensures reliable contactor hold-in and acceleration torque.</li></ul>
+        </div><h2 id="mistakes">Common cable voltage drop calculation mistakes</h2>
+        <ul><li>Entering round-trip wire length instead of one-way route length: Both the three-phase (sqrt(3)) and single-phase (2x) formulas already include the return path. Doubling the length input doubles the calculated voltage drop.</li><li>Using 20 C cold copper resistivity for heavily loaded XLPE cables: Conductor resistance rises about 0.39 percent per degree Celsius. At 75 to 90 C operating temperature, resistance is 21 to 27 percent higher than 20 C datasheet values.</li><li>Skipping ampacity, grouping derating, and short-circuit withstand checks: Passing the 3 percent voltage drop test does not guarantee safe ampacity inside crowded hot cable trays or thermal survival during a bolted fault.</li><li>Ignoring starting voltage dip on large direct-on-line motors: Even when steady-state drop is 2 percent, a 6x inrush current can pull bus voltage down enough to drop out PLC power supplies or adjacent contactors.</li></ul>
+        <h2 id="faq">Frequently asked questions</h2>
+        <div class="faq-list">
+          <details class="faq-item">
+          <summary>What is the maximum allowed voltage drop under NEC and IEC 60364?</summary>
+          <p>Both standards generally recommend keeping branch circuit voltage drop at or below 3 percent and total combined feeder-plus-branch voltage drop at or below 5 percent for power loads (3 percent for lighting).</p>
+        </details><details class="faq-item">
+          <summary>Why does cable reactance matter more for large cables?</summary>
+          <p>Resistance falls inversely with cross-sectional area (halving when area doubles), whereas inductive reactance stays almost constant around 0.08 ohm/km. Above 95 mm2, reactance rivals or exceeds resistance.</p>
+        </details><details class="faq-item">
+          <summary>How do parallel cable runs affect voltage drop?</summary>
+          <p>Running two identical cables per phase in parallel cuts effective resistance and reactance in half, halving voltage drop and cable heat loss.</p>
+        </details><details class="faq-item">
+          <summary>Can I use aluminum conductors for industrial motor feeders?</summary>
+          <p>Yes, aluminum is widely used for larger feeders (&gt;= 25 to 35 mm2) when terminated with certified bimetallic lugs and antioxidant compound, typically sized 1 to 2 standard gauges larger than copper.</p>
+        </details>
+        </div>
+        <div class="notice-box">
+          <strong>Engineering disclaimer:</strong> Results are intended for preliminary sizing, education, and field verification. Final equipment specifications and safety relief designs must be stamped by a licensed engineer using applicable ASME, API, ISO, or IEC project codes.
+        </div>
+      </article>
+      <aside class="article-sidebar" aria-label="Page contents and related calculators">
+        <div class="sidebar-section">
+          <p class="sidebar-title">On this page</p>
+          <ul class="sidebar-links">
+            <li><a href="#overview">Why cable sizing requires both ampacity and voltage drop verification</a></li><li><a href="#equations">Three-phase and single-phase impedance voltage drop formulas</a></li><li><a href="#examples">Worked engineering examples</a></li><li><a href="#mistakes">Common cable voltage drop calculation mistakes</a></li><li><a href="#faq">Frequently asked questions</a></li>
+          </ul>
+        </div>
+        <div class="sidebar-section">
+          <p class="sidebar-title">Related references</p>
+          <ul class="sidebar-links">
+            <li><a href="../three-phase-motor-power/index.html">3-Phase Motor Power &amp; Amps</a></li><li><a href="../pump-power-efficiency/index.html">Centrifugal Pump Power &amp; BHP</a></li><li><a href="../fan-blower-power/index.html">Fan &amp; Blower Power + Affinity</a></li>
+          </ul>
+        </div>
+        <div class="sidebar-section">
+          <p class="sidebar-title">Verification</p>
+          <ul class="sidebar-links">
+            <li><a href="../../methodology/index.html">Equations &amp; QA standards</a></li>
+            <li><a href="../../contact/index.html">Report a formula issue</a></li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <strong>EngRefDesk</strong> &copy; 2026. Technical reference tools for preliminary engineering calculations.
+      </div>
+      <div class="footer-links">
+        <a href="../../about/index.html">About</a>
+        <a href="../../methodology/index.html">Methodology</a>
+        <a href="../../contact/index.html">Contact</a>
+        <a href="../../privacy-policy/index.html">Privacy Policy</a>
+        <a href="../../terms/index.html">Terms &amp; Disclaimer</a>
+      </div>
+    </div>
+  </footer>
+  <script src="../../assets/calculators.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cooling Tower Range, Approach, Evaporation &amp; Blowdown Calculator | EngRefDesk</title>
+  <meta name="description" content="Calculate cooling tower range, approach to wet-bulb temperature, thermal effectiveness, heat rejection duty, evaporation loss, blowdown, and total makeup water.">
+  <link rel="canonical" href="https://seo20411-blip.github.io/engrefdesk/tools/cooling-tower-performance/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="EngRefDesk">
+  <meta property="og:title" content="Cooling Tower Range, Approach, Evaporation &amp; Blowdown Calculator | EngRefDesk">
+  <meta property="og:description" content="Calculate cooling tower range, approach to wet-bulb temperature, thermal effectiveness, heat rejection duty, evaporation loss, blowdown, and total makeup water.">
+  <meta property="og:url" content="https://seo20411-blip.github.io/engrefdesk/tools/cooling-tower-performance/">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%23164e9f'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='monospace' font-size='14' font-weight='700' fill='%23ffffff'%3EER%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/styles.css">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Cooling Tower Range, Approach, Evaporation & Blowdown Calculator", "url": "https://seo20411-blip.github.io/engrefdesk/tools/cooling-tower-performance/", "applicationCategory": "UtilityApplication", "operatingSystem": "All", "description": "Calculate cooling tower range, approach to wet-bulb temperature, thermal effectiveness, heat rejection duty, evaporation loss, blowdown, and total makeup water."}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Cooling Tower Range, Approach, Evaporation & Blowdown Calculator", "description": "Calculate cooling tower range, approach to wet-bulb temperature, thermal effectiveness, heat rejection duty, evaporation loss, blowdown, and total makeup water.", "datePublished": "2026-12-27", "dateModified": "2026-12-27", "author": {"@type": "Organization", "name": "EngRefDesk Technical Editorial Team"}, "publisher": {"@type": "Organization", "name": "EngRefDesk"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Can a cooling tower cool water below the ambient dry-bulb temperature?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Because evaporative cooling transfers latent heat, a cooling tower routinely cools water well below dry-bulb air temperature, approaching the lower wet-bulb temperature."}}, {"@type": "Question", "name": "Why can Approach never reach zero in a real cooling tower?", "acceptedAnswer": {"@type": "Answer", "text": "Approaching wet-bulb temperature exactly would require infinitely tall fill packing and infinite air-water contact time. Practical economic industrial designs stop at 3 to 5 C approach."}}, {"@type": "Question", "name": "How is one cooling tower ton defined?", "acceptedAnswer": {"@type": "Answer", "text": "One HVAC refrigeration ton equals 12,000 BTU/h (3.517 kW). In cooling tower rating practice (CTI), one nominal cooling tower ton rejects 15,000 BTU/h (4.396 kW) to include chiller compressor heat."}}, {"@type": "Question", "name": "How do I measure Cycles of Concentration in the plant?", "acceptedAnswer": {"@type": "Answer", "text": "Divide the basin water conductivity (or chloride/silica concentration) by the fresh makeup water conductivity (or chloride/silica). Chloride ratio is the most accurate because chlorides do not precipitate as scale."}}]}</script>
+  
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../../index.html">
+        <span class="brand-mark" aria-hidden="true">ER</span>
+        <span>EngRefDesk</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a href="../../index.html" aria-current="page">Calculators</a>
+        <a href="../../methodology/index.html">Methodology</a>
+        <a href="../../about/index.html">About</a>
+        <a href="../../contact/index.html">Contact</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main-content">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="../../index.html">Home</a>
+      <span aria-hidden="true">/</span>
+      <span>Thermal &amp; Heat Transfer</span>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">Cooling Tower Performance</span>
+    </nav>
+
+    <section class="page-intro">
+      <h1>Cooling Tower Range, Approach, Evaporation &amp; Blowdown Calculator</h1>
+      <p class="intro-copy">Evaluate industrial evaporative cooling tower thermal performance, heat rejection load, evaporation water loss, blowdown rate, and total makeup water flow across any cycles of concentration.</p>
+      <p class="page-meta">Discipline: Thermal &amp; Heat Transfer | Reviewed by EngRefDesk Technical Editorial Team | Updated 2026-12-27</p>
+    </section>
+
+    <section class="calc-workspace" data-calc-id="cooling-tower-performance" aria-label="Interactive calculator">
+      <form class="calc-form-panel" novalidate>
+        <div class="unit-segmented" role="radiogroup" aria-label="Unit system">
+          <label class="is-active"><input type="radio" name="unit" value="si" checked><span>SI Metric</span></label>
+          <label><input type="radio" name="unit" value="us"><span>US Customary</span></label>
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="inp-circFlow">
+            <span>Circulating water flow rate</span>
+            <span class="field-unit" data-unit-si="m3/h" data-unit-us="GPM">m3/h</span>
+          </label>
+          <input id="inp-circFlow" name="circFlow" type="number" value="500" step="10" min="1" required>
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="inp-tHot">
+            <span>Hot water inlet temperature</span>
+            <span class="field-unit" data-unit-si="C" data-unit-us="F">C</span>
+          </label>
+          <input id="inp-tHot" name="tHot" type="number" value="39" step="0.5" required>
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="inp-tCold">
+            <span>Cold water basin temperature</span>
+            <span class="field-unit" data-unit-si="C" data-unit-us="F">C</span>
+          </label>
+          <input id="inp-tCold" name="tCold" type="number" value="31" step="0.5" required>
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="inp-tWb">
+            <span>Ambient wet-bulb temperature</span>
+            <span class="field-unit" data-unit-si="C" data-unit-us="F">C</span>
+          </label>
+          <input id="inp-tWb" name="tWb" type="number" value="26" step="0.5" required>
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="inp-coc">
+            <span>Cycles of concentration (COC)</span>
+            <span class="field-unit" data-unit-si="ratio" data-unit-us="ratio">ratio</span>
+          </label>
+          <input id="inp-coc" name="coc" type="number" value="5.0" step="0.2" min="1.2" max="15" required>
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="inp-driftPct">
+            <span>Drift loss percentage</span>
+            <span class="field-unit" data-unit-si="% of circ" data-unit-us="% of circ">% of circ</span>
+          </label>
+          <input id="inp-driftPct" name="driftPct" type="number" value="0.02" step="0.01" min="0" max="0.5" required>
+        </div>
+        <div class="calc-actions">
+          <button type="submit" class="btn-primary">Recalculate</button>
+          <button type="button" class="btn-reset" data-calc-reset>Reset defaults</button>
+        </div>
+      </form>
+      <div class="calc-results-panel" aria-live="polite">
+        <div class="result-status" data-result-status>Computing engineering parameters...</div>
+        <div class="results-grid" data-results-grid></div>
+        <div class="svg-stage">
+          <div data-svg-container></div>
+          <p class="svg-caption" data-svg-caption></p>
+        </div>
+      </div>
+    </section>
+
+    <div class="article-layout">
+      <article class="prose">
+        <h2 id="overview">How Range, Approach, and Cycles of Concentration define cooling tower health</h2>
+        <p>Open evaporative cooling towers reject low-grade process heat to the atmosphere primarily by evaporating a small fraction (roughly 1 to 2 percent) of the circulating water stream. Because water absorbs about 2,425 kJ/kg of latent heat during ambient evaporation, evaporative towers deliver far colder supply water than dry air-cooled heat exchangers, approaching the ambient wet-bulb temperature rather than the much warmer dry-bulb air temperature.</p>
+        <p>Two temperature differences govern every cooling tower audit. Range (T_hot - T_cold) reflects the heat load imposed by plant heat exchangers and condensers relative to circulating water flow; it is set by the process, not by the tower fill. Approach (T_cold - T_wet_bulb) measures how close the tower cools water toward its absolute thermodynamic floor (ambient wet-bulb temperature). A smaller approach indicates stronger tower heat transfer performance, while a widening approach at constant heat load exposes fouled fill media, clogged spray nozzles, slipping fan belts, or hot moist air recirculation.</p>
+        <p>Equally critical is water balance management. Pure water evaporates out of the stack while dissolved calcium, magnesium, silica, and chlorides stay behind in the cold basin. To prevent mineral scaling inside process heat exchangers, a controlled bleed stream (blowdown) removes concentrated basin water, and fresh makeup water replenishes evaporation, blowdown, and droplet drift.</p><h2 id="equations">Cooling tower thermal and water balance equations</h2>
+        <pre class="formula-box">Range = T_hot - T_cold
+Approach = T_cold - T_wet_bulb
+Effectiveness (%) = [ Range / (Range + Approach) ] * 100
+Q_reject (kW) = (Q_circ_m3h * 1000 / 3600) * 4.186 * Range_C
+Evaporation E (m3/h) ~= 0.00085 * 1.8 * Q_circ_m3h * Range_C   (~0.00153 * Q * dT_C)
+Blowdown B = (E / (COC - 1)) - Drift,   Makeup M = E + B + Drift</pre>
+        <p>The evaporation coefficient 0.00153 per degree Celsius (equivalent to roughly 0.00085 per degree Fahrenheit) accounts for the fact that roughly 80 to 85 percent of total heat rejection occurs via latent evaporation while the remaining 15 to 20 percent leaves as sensible warming of the air stream. On humid winter days sensible cooling share increases slightly; on hot arid summer days evaporation share approaches 90 to 95 percent.</p>
+        <p>Notice the dramatic diminishing returns in Cycles of Concentration (COC = Makeup / (Blowdown + Drift)). Raising COC from 2.0 to 5.0 cuts blowdown water waste by 75 percent (from 100 percent of evaporation down to 25 percent of evaporation). Pushing COC further from 5.0 to 8.0 saves only an additional 10.7 percent of blowdown while sharply elevating calcium carbonate scaling risk inside hot heat exchanger tubes. Most well-treated industrial plants target 4.0 to 6.0 cycles depending on makeup water hardness and chemical treatment program.</p>
+        <p>Modern cellular drift eliminators keep physical droplet carryover (drift) below 0.005 to 0.02 percent of circulating flow. Older wooden louver eliminators can emit 0.1 to 0.2 percent drift, which both wastes treatment chemicals and creates visible mineral spotting on nearby equipment.</p>
+        <div class="table-wrap">
+          <table>
+            <caption class="skip-link">Cooling tower performance benchmarks and water conservation impact</caption>
+            <thead><tr><th>Metric / Parameter</th><th>Healthy Industrial Target</th><th>Warning Sign</th><th>Primary Corrective Action</th></tr></thead>
+            <tbody><tr><td>Design Range (dT)</td><td>6 to 12 C (10 to 22 F)</td><td>&lt; 4 C (low delta-T syndrome)</td><td>Check excess pump flow or bypassed exchangers</td></tr><tr><td>Approach to Wet-Bulb</td><td>3 to 6 C (5 to 11 F)</td><td>&gt; 8 C at design load</td><td>Inspect nozzles, fill fouling, fan pitch, air recirculation</td></tr><tr><td>Thermal Effectiveness</td><td>55% to 75%</td><td>&lt; 45%</td><td>Perform airflow traverse and water distribution test</td></tr><tr><td>Cycles of Concentration</td><td>4.0 to 6.0 COC</td><td>&lt; 2.5 (water waste) or &gt; 8 (scaling)</td><td>Verify conductivity controller &amp; makeup water chemistry</td></tr></tbody>
+          </table>
+        </div><h2 id="examples">Worked engineering examples</h2>
+        <div class="worked-example">
+          <h3>Example 1: Thermal load and water balance for a 500 m3/h cooling tower</h3>
+          <ul><li>Given: Circulating water flow is 500 m3/h entering at 39 C and leaving at 31 C against a 26 C ambient wet-bulb temperature. System operates at 5.0 cycles of concentration with 0.02 percent drift loss.</li><li>Step 1 (Range, Approach, Effectiveness): Range = 39 - 31 = 8.0 C. Approach = 31 - 26 = 5.0 C. Effectiveness = 8.0 / (8.0 + 5.0) = 61.5 percent.</li><li>Step 2 (Heat rejection duty): Q = (500 * 1000 / 3600) * 4.186 * 8.0 = 4,651 kW (1,323 refrigeration tons).</li><li>Step 3 (Evaporation &amp; drift): E ~= 0.00153 * 500 * 8.0 = 6.12 m3/h. Drift = 0.0002 * 500 = 0.10 m3/h.</li><li>Step 4 (Blowdown &amp; makeup): Total bleed = 6.12 / (5.0 - 1) = 1.53 m3/h, so controlled blowdown B = 1.53 - 0.10 = 1.43 m3/h. Total makeup water = 6.12 + 1.43 + 0.10 = 7.65 m3/h.</li></ul>
+        </div>
+        <div class="worked-example">
+          <h3>Example 2: Annual water saved by upgrading from 2.5 to 5.0 cycles</h3>
+          <ul><li>Given: Same 6.12 m3/h evaporation rate running 8,000 hours/year.</li><li>Step 1 (At COC = 2.5): Total bleed = 6.12 / 1.5 = 4.08 m3/h, makeup = 10.20 m3/h.</li><li>Step 2 (At COC = 5.0): Total bleed = 6.12 / 4.0 = 1.53 m3/h, makeup = 7.65 m3/h.</li><li>Step 3 (Savings): Upgrading water treatment saves 2.55 m3/h = 20,400 m3 of freshwater and sewer discharge per year.</li></ul>
+        </div><h2 id="mistakes">Common cooling tower field evaluation mistakes</h2>
+        <ul><li>Measuring wet-bulb temperature downwind of the tower discharge plume: Exhaust air recirculation raises local humidity and gives an artificially high wet-bulb reading that hides poor tower performance. Measure entering wet-bulb upwind at least 15 to 30 meters away.</li><li>Evaluating tower performance solely by cold basin temperature without checking wet-bulb: A 29 C basin on a 25 C wet-bulb afternoon (4 C approach) is performing far better than a 27 C basin on an 18 C wet-bulb spring morning (9 C approach).</li><li>Ignoring uncontrolled basin leaks when computing cycles of concentration: Hidden overflow valve leaks act as unmeasured blowdown, preventing COC from climbing and wasting chemical inhibitor.</li><li>Running cooling tower fans at 100 percent speed year-round: Installing VFDs on cooling tower fans to hold cold basin setpoint cuts fan electricity sharply during cool nights and winter months via the cubic fan affinity law.</li></ul>
+        <h2 id="faq">Frequently asked questions</h2>
+        <div class="faq-list">
+          <details class="faq-item">
+          <summary>Can a cooling tower cool water below the ambient dry-bulb temperature?</summary>
+          <p>Yes. Because evaporative cooling transfers latent heat, a cooling tower routinely cools water well below dry-bulb air temperature, approaching the lower wet-bulb temperature.</p>
+        </details><details class="faq-item">
+          <summary>Why can Approach never reach zero in a real cooling tower?</summary>
+          <p>Approaching wet-bulb temperature exactly would require infinitely tall fill packing and infinite air-water contact time. Practical economic industrial designs stop at 3 to 5 C approach.</p>
+        </details><details class="faq-item">
+          <summary>How is one cooling tower ton defined?</summary>
+          <p>One HVAC refrigeration ton equals 12,000 BTU/h (3.517 kW). In cooling tower rating practice (CTI), one nominal cooling tower ton rejects 15,000 BTU/h (4.396 kW) to include chiller compressor heat.</p>
+        </details><details class="faq-item">
+          <summary>How do I measure Cycles of Concentration in the plant?</summary>
+          <p>Divide the basin water conductivity (or chloride/silica concentration) by the fresh makeup water conductivity (or chloride/silica). Chloride ratio is the most accurate because chlorides do not precipitate as scale.</p>
+        </details>
+        </div>
+        <div class="notice-box">
+          <strong>Engineering disclaimer:</strong> Results are intended for preliminary sizing, education, and field verification. Final equipment specifications and safety relief designs must be stamped by a licensed engineer using applicable ASME, API, ISO, or IEC project codes.
+        </div>
+      </article>
+      <aside class="article-sidebar" aria-label="Page contents and related calculators">
+        <div class="sidebar-section">
+          <p class="sidebar-title">On this page</p>
+          <ul class="sidebar-links">
+            <li><a href="#overview">How Range, Approach, and Cycles of Concentration define cooling tower health</a></li><li><a href="#equations">Cooling tower thermal and water balance equations</a></li><li><a href="#examples">Worked engineering examples</a></li><li><a href="#mistakes">Common cooling tower field evaluation mistakes</a></li><li><a href="#faq">Frequently asked questions</a></li>
+          </ul>
+        </div>
+        <div class="sidebar-section">
+          <p class="sidebar-title">Related references</p>
+          <ul class="sidebar-links">
+            <li><a href="../heat-exchanger-lmtd/index.html">Heat Exchanger LMTD &amp; Duty</a></li><li><a href="../pump-power-efficiency/index.html">Centrifugal Pump Power &amp; BHP</a></li><li><a href="../pipe-pressure-drop/index.html">Pipe Pressure Drop (Darcy-Weisbach)</a></li>
+          </ul>
+        </div>
+        <div class="sidebar-section">
+          <p class="sidebar-title">Verification</p>
+          <ul class="sidebar-links">
+            <li><a href="../../methodology/index.html">Equations &amp; QA standards</a></li>
+            <li><a href="../../contact/index.html">Report a formula issue</a></li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <strong>EngRefDesk</strong> &copy; 2026. Technical reference tools for preliminary engineering calculations.
+      </div>
+      <div class="footer-links">
+        <a href="../../about/index.html">About</a>
+        <a href="../../methodology/index.html">Methodology</a>
+        <a href="../../contact/index.html">Contact</a>
+        <a href="../../privacy-policy/index.html">Privacy Policy</a>
+        <a href="../../terms/index.html">Terms &amp; Disclaimer</a>
+      </div>
+    </div>
+  </footer>
+  <script src="../../assets/calculators.js" defer></script>
+</body>
+</html>

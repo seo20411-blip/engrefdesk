@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pump NPSH Available (NPSHa) &amp; Cavitation Margin Calculator | EngRefDesk</title>
+  <meta name="description" content="Calculate Net Positive Suction Head Available (NPSHa) for flooded or suction-lift centrifugal pumps and verify cavitation safety margin against pump NPSHr.">
+  <link rel="canonical" href="https://seo20411-blip.github.io/engrefdesk/tools/npsh-available/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="EngRefDesk">
+  <meta property="og:title" content="Pump NPSH Available (NPSHa) &amp; Cavitation Margin Calculator | EngRefDesk">
+  <meta property="og:description" content="Calculate Net Positive Suction Head Available (NPSHa) for flooded or suction-lift centrifugal pumps and verify cavitation safety margin against pump NPSHr.">
+  <meta property="og:url" content="https://seo20411-blip.github.io/engrefdesk/tools/npsh-available/">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%23164e9f'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='monospace' font-size='14' font-weight='700' fill='%23ffffff'%3EER%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/styles.css">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Pump NPSH Available (NPSHa) & Cavitation Margin Calculator", "url": "https://seo20411-blip.github.io/engrefdesk/tools/npsh-available/", "applicationCategory": "UtilityApplication", "operatingSystem": "All", "description": "Calculate Net Positive Suction Head Available (NPSHa) for flooded or suction-lift centrifugal pumps and verify cavitation safety margin against pump NPSHr."}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Pump NPSH Available (NPSHa) & Cavitation Margin Calculator", "description": "Calculate Net Positive Suction Head Available (NPSHa) for flooded or suction-lift centrifugal pumps and verify cavitation safety margin against pump NPSHr.", "datePublished": "2026-12-27", "dateModified": "2026-12-27", "author": {"@type": "Organization", "name": "EngRefDesk Technical Editorial Team"}, "publisher": {"@type": "Organization", "name": "EngRefDesk"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the minimum safe margin between NPSHa and NPSHr?", "acceptedAnswer": {"@type": "Answer", "text": "For standard water pumps, keep NPSHa at least 1.0 to 1.5 meters above NPSHr (ratio >= 1.15 to 1.3). High-suction-energy pumps, hydrocarbons, and hot boiler feedwater pumps require higher ratios (1.5 to 2.0) per HI 9.6.1."}}, {"@type": "Question", "name": "Can a centrifugal pump lift cold water 10 meters vertically?", "acceptedAnswer": {"@type": "Answer", "text": "No. Although atmospheric pressure equals 10.33 m of water column, vapor pressure, suction pipe friction, foot valve losses, and pump NPSHr limit practical cold-water suction lift to roughly 5 to 6.5 meters maximum."}}, {"@type": "Question", "name": "How do you increase NPSHa on an existing cavitating pump?", "acceptedAnswer": {"@type": "Answer", "text": "Raise suction tank liquid level, increase suction pipe diameter, clean suction strainers, lower liquid temperature, reduce pump speed via a VFD, or install an inducer / low-NPSHr double-suction impeller."}}, {"@type": "Question", "name": "Why does cavitation noise sound like pumping gravel?", "acceptedAnswer": {"@type": "Answer", "text": "Microscopic vapor bubbles collapse asymmetrically in microseconds near metal surfaces, generating localized micro-jets and shockwaves exceeding thousands of atmospheres that radiate broadband crackling noise."}}]}</script>
+  
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../../index.html">
+        <span class="brand-mark" aria-hidden="true">ER</span>
+        <span>EngRefDesk</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a href="../../index.html" aria-current="page">Calculators</a>
+        <a href="../../methodology/index.html">Methodology</a>
+        <a href="../../about/index.html">About</a>
+        <a href="../../contact/index.html">Contact</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main-content">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="../../index.html">Home</a>
+      <span aria-hidden="true">/</span>
+      <span>Pumps &amp; Rotating Equipment</span>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">Pump NPSHa &amp; Cavitation</span>
+    </nav>
+
+    <section class="page-intro">
+      <h1>Pump NPSH Available (NPSHa) &amp; Cavitation Margin Calculator</h1>
+      <p class="intro-copy">Calculate Net Positive Suction Head Available (NPSHa) from suction vessel pressure, static elevation or lift, suction piping friction loss, and liquid vapor pressure to prevent pump cavitation.</p>
+      <p class="page-meta">Discipline: Pumps &amp; Rotating Equipment | Reviewed by EngRefDesk Technical Editorial Team | Updated 2026-12-27</p>
+    </section>
+
+    <section class="calc-workspace" data-calc-id="npsh-available" aria-label="Interactive calculator">
+      <form class="calc-form-panel" novalidate>
+        <div class="unit-segmented" role="radiogroup" aria-label="Unit system">
+          <label class="is-active"><input type="radio" name="unit" value="si" checked><span>SI Metric</span></label>
+          <label><input type="radio" name="unit" value="us"><span>US Customary</span></label>
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="inp-suctionType">
+            <span>Suction configuration</span>
+            <span class="field-unit" data-unit-si="Mode" data-unit-us="Mode">Mode</span>
+          </label>
+          <select id="inp-suctionType" name="suctionType">
+            <option value="flooded" selected>Flooded suction (liquid above pump)</option>
+            <option value="lift">Suction lift (liquid below pump)</option>
+          </select>
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="inp-pSurface">
+            <span>Suction tank surface pressure (abs)</span>
+            <span class="field-unit" data-unit-si="bar(a)" data-unit-us="psia">bar(a)</span>
+          </label>
+          <input id="inp-pSurface" name="pSurface" type="number" value="1.013" step="0.05" min="0.1" required>
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="inp-zStatic">
+            <span>Static liquid height or lift (z)</span>
+            <span class="field-unit" data-unit-si="m" data-unit-us="ft">m</span>
+          </label>
+          <input id="inp-zStatic" name="zStatic" type="number" value="3.5" step="0.1" min="0" required>
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="inp-hFriction">
+            <span>Suction line friction loss (hf)</span>
+            <span class="field-unit" data-unit-si="m" data-unit-us="ft">m</span>
+          </label>
+          <input id="inp-hFriction" name="hFriction" type="number" value="0.8" step="0.1" min="0" required>
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="inp-pVapor">
+            <span>Liquid vapor pressure (Pv abs)</span>
+            <span class="field-unit" data-unit-si="bar(a)" data-unit-us="psia">bar(a)</span>
+          </label>
+          <input id="inp-pVapor" name="pVapor" type="number" value="0.042" step="0.01" min="0.001" required>
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="inp-sg">
+            <span>Liquid specific gravity (SG)</span>
+            <span class="field-unit" data-unit-si="water = 1.0" data-unit-us="water = 1.0">water = 1.0</span>
+          </label>
+          <input id="inp-sg" name="sg" type="number" value="0.996" step="0.01" min="0.4" max="2.5" required>
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="inp-npshr">
+            <span>Pump curve NPSH required (NPSHr)</span>
+            <span class="field-unit" data-unit-si="m" data-unit-us="ft">m</span>
+          </label>
+          <input id="inp-npshr" name="npshr" type="number" value="2.8" step="0.1" min="0.1" required>
+        </div>
+        <div class="calc-actions">
+          <button type="submit" class="btn-primary">Recalculate</button>
+          <button type="button" class="btn-reset" data-calc-reset>Reset defaults</button>
+        </div>
+      </form>
+      <div class="calc-results-panel" aria-live="polite">
+        <div class="result-status" data-result-status>Computing engineering parameters...</div>
+        <div class="results-grid" data-results-grid></div>
+        <div class="svg-stage">
+          <div data-svg-container></div>
+          <p class="svg-caption" data-svg-caption></p>
+        </div>
+      </div>
+    </section>
+
+    <div class="article-layout">
+      <article class="prose">
+        <h2 id="overview">Why NPSH margin protects centrifugal impellers from cavitation damage</h2>
+        <p>Net Positive Suction Head Available (NPSHa) is the absolute pressure head of the liquid at the centrifugal pump suction nozzle above its own vapor pressure, expressed in meters (or feet) of pumped fluid. As liquid enters the rotating impeller eye, local velocity spikes and static pressure dips sharply. If local pressure falls below the liquid&#x27;s vapor pressure, vapor bubbles form at the impeller inlet and then violently collapse inside the higher-pressure vane passages.</p>
+        <p>That implosion process is cavitation. Cavitation pits bronze and stainless steel impeller vanes, generates unmistakable crackling gravel-like noise, excites shaft vibration that destroys mechanical seals and bearings, and drops discharge head and flow rate. Unlike pump discharge head problems, cavitation is strictly a suction-side hydraulic condition that cannot be solved by installing a larger motor.</p>
+        <p>Every pump manufacturer publishes a Net Positive Suction Head Required (NPSHr) curve, historically defined as the point where cavitation has already caused a 3 percent drop in total discharge head (NPSH3). Because incipient vapor bubble formation begins well before a 3 percent head drop, Hydraulic Institute standard HI 9.6.1 recommends maintaining a safety margin where NPSHa exceeds NPSHr by at least 1.0 to 1.5 meters (or a ratio NPSHa / NPSHr &gt;= 1.1 to 1.3 for standard water pumps, and 1.5 to 2.0 for high-energy boiler feedwater pumps).</p><h2 id="equations">NPSHa equation and hot-water vapor pressure sensitivity</h2>
+        <pre class="formula-box">H_surface = (P_surface_Pa) / (rho * g)
+H_vapor = (P_vapor_Pa) / (rho * g)
+NPSHa = H_surface +/- z_static - h_friction - H_vapor
+  (+z for flooded suction above centerline, -z for suction lift below centerline)</pre>
+        <p>Always evaluate NPSHa at the worst-case combination of plant conditions: lowest normal suction tank level (minimum z_static or maximum lift), maximum liquid temperature (highest vapor pressure Pv and lowest SG), lowest barometric pressure if located at high elevation, and maximum operating flow rate (where both suction pipe friction loss h_friction and pump NPSHr peak).</p>
+        <p>Temperature has an explosive impact on water NPSHa. At 20 C, water vapor pressure is only 0.023 bar (0.24 m head), leaving roughly 10.1 m of atmospheric pressure head available. At 80 C, water vapor pressure jumps to 0.474 bar (4.97 m head), cutting available suction head in half. In a deaerator or condensate receiver where water sits right at its boiling point (P_surface = P_vapor), the pressure terms cancel out completely (H_surface - H_vapor = 0), so NPSHa equals strictly static elevation z_static minus suction line friction h_friction.</p>
+        <p>That boiling-liquid rule explains why boiler feedwater deaerators are mounted high on structural steel platforms 8 to 15 meters above the feedwater pumps, and why suction pipes from deaerators are generously sized for ultra-low velocities (0.5 to 1.0 m/s) with minimal elbows.</p>
+        <div class="table-wrap">
+          <table>
+            <caption class="skip-link">Water vapor pressure and vapor head vs temperature (sea-level atmospheric reference = 10.33 m)</caption>
+            <thead><tr><th>Water Temp (C)</th><th>Water Density (kg/m3)</th><th>Vapor Pressure Pv (bar abs)</th><th>Vapor Head Hv (m)</th><th>Max Theoretical Lift (m)</th></tr></thead>
+            <tbody><tr><td>10 C (50 F)</td><td>999.7</td><td>0.0123</td><td>0.13</td><td>10.21</td></tr><tr><td>20 C (68 F)</td><td>998.2</td><td>0.0234</td><td>0.24</td><td>10.11</td></tr><tr><td>30 C (86 F)</td><td>995.7</td><td>0.0425</td><td>0.44</td><td>9.94</td></tr><tr><td>50 C (122 F)</td><td>988.0</td><td>0.1235</td><td>1.27</td><td>9.18</td></tr><tr><td>70 C (158 F)</td><td>977.8</td><td>0.3119</td><td>3.25</td><td>7.31</td></tr><tr><td>85 C (185 F)</td><td>968.6</td><td>0.5783</td><td>6.09</td><td>4.58</td></tr><tr><td>95 C (203 F)</td><td>961.9</td><td>0.8455</td><td>8.96</td><td>1.78</td></tr></tbody>
+          </table>
+        </div><h2 id="examples">Worked engineering examples</h2>
+        <div class="worked-example">
+          <h3>Example 1: Flooded cooling water pump at 30 C</h3>
+          <ul><li>Given: An atmospheric basin (P_surface = 1.013 bar abs) feeds a centrifugal pump located 3.5 m below minimum water level (flooded suction). Water at 30 C has SG = 0.996 and Pv = 0.0425 bar(a). Suction line friction loss including strainer and isolation valve is 0.8 m. Pump curve NPSHr is 2.8 m.</li><li>Step 1 (Surface pressure head): H_s = 101,300 / (996 * 9.80665) = 10.37 m.</li><li>Step 2 (Vapor pressure head): H_v = 4,250 / (996 * 9.80665) = 0.44 m.</li><li>Step 3 (NPSHa &amp; margin): NPSHa = 10.37 + 3.5 - 0.8 - 0.44 = 12.63 m. Margin = 12.63 - 2.8 = 9.83 m (ratio 4.5x), providing wide cavitation protection.</li></ul>
+        </div>
+        <div class="worked-example">
+          <h3>Example 2: Boiling condensate pump from a pressurized deaerator</h3>
+          <ul><li>Given: Saturated boiler feedwater sits at 105 C inside a deaerator (P_surface = P_vapor = 1.208 bar abs, SG = 0.955). Minimum water level is 6.0 m above pump centerline, suction friction loss is 0.9 m, and pump NPSHr is 4.2 m.</li><li>Step 1 (Pressure cancellation): Because liquid is at saturation, H_surface - H_vapor = 0.0 m.</li><li>Step 2 (NPSHa &amp; margin): NPSHa = 0 + 6.0 - 0.9 = 5.10 m. Margin = 5.10 - 4.2 = 0.90 m (ratio 1.21). A sudden drop in deaerator steam pressure during load swing can cause transient flashing unless either static height increases or a lower-NPSHr booster pump is used.</li></ul>
+        </div><h2 id="mistakes">Common suction piping and cavitation troubleshooting mistakes</h2>
+        <ul><li>Placing a clogged temporary startup strainer in the suction line and forgetting to remove it: A partially plugged basket strainer can add 2 to 4 meters of hidden suction head loss, pushing an otherwise healthy pump directly into cavitation.</li><li>Installing an eccentric reducer flat-on-bottom on horizontal pump suction piping: Always install suction eccentric reducers flat-on-top so air pockets cannot collect at the high point and gulp into the impeller eye.</li><li>Using sea-level barometric pressure (1.013 bar) for plants located at high altitude: At 1,500 meters elevation, atmospheric pressure drops to ~0.845 bar, immediately removing 1.7 meters of NPSHa from open-tank pumps.</li><li>Running a pump far past BEP (runout flow): NPSHr curves rise steeply at the right end of the pump curve. Closing a discharge valve slightly to return flow toward BEP often silences runout cavitation immediately.</li></ul>
+        <h2 id="faq">Frequently asked questions</h2>
+        <div class="faq-list">
+          <details class="faq-item">
+          <summary>What is the minimum safe margin between NPSHa and NPSHr?</summary>
+          <p>For standard water pumps, keep NPSHa at least 1.0 to 1.5 meters above NPSHr (ratio &gt;= 1.15 to 1.3). High-suction-energy pumps, hydrocarbons, and hot boiler feedwater pumps require higher ratios (1.5 to 2.0) per HI 9.6.1.</p>
+        </details><details class="faq-item">
+          <summary>Can a centrifugal pump lift cold water 10 meters vertically?</summary>
+          <p>No. Although atmospheric pressure equals 10.33 m of water column, vapor pressure, suction pipe friction, foot valve losses, and pump NPSHr limit practical cold-water suction lift to roughly 5 to 6.5 meters maximum.</p>
+        </details><details class="faq-item">
+          <summary>How do you increase NPSHa on an existing cavitating pump?</summary>
+          <p>Raise suction tank liquid level, increase suction pipe diameter, clean suction strainers, lower liquid temperature, reduce pump speed via a VFD, or install an inducer / low-NPSHr double-suction impeller.</p>
+        </details><details class="faq-item">
+          <summary>Why does cavitation noise sound like pumping gravel?</summary>
+          <p>Microscopic vapor bubbles collapse asymmetrically in microseconds near metal surfaces, generating localized micro-jets and shockwaves exceeding thousands of atmospheres that radiate broadband crackling noise.</p>
+        </details>
+        </div>
+        <div class="notice-box">
+          <strong>Engineering disclaimer:</strong> Results are intended for preliminary sizing, education, and field verification. Final equipment specifications and safety relief designs must be stamped by a licensed engineer using applicable ASME, API, ISO, or IEC project codes.
+        </div>
+      </article>
+      <aside class="article-sidebar" aria-label="Page contents and related calculators">
+        <div class="sidebar-section">
+          <p class="sidebar-title">On this page</p>
+          <ul class="sidebar-links">
+            <li><a href="#overview">Why NPSH margin protects centrifugal impellers from cavitation damage</a></li><li><a href="#equations">NPSHa equation and hot-water vapor pressure sensitivity</a></li><li><a href="#examples">Worked engineering examples</a></li><li><a href="#mistakes">Common suction piping and cavitation troubleshooting mistakes</a></li><li><a href="#faq">Frequently asked questions</a></li>
+          </ul>
+        </div>
+        <div class="sidebar-section">
+          <p class="sidebar-title">Related references</p>
+          <ul class="sidebar-links">
+            <li><a href="../pump-power-efficiency/index.html">Centrifugal Pump Power &amp; BHP</a></li><li><a href="../pipe-pressure-drop/index.html">Pipe Pressure Drop (Darcy-Weisbach)</a></li><li><a href="../horizontal-tank-volume/index.html">Horizontal Tank Volume &amp; Level</a></li>
+          </ul>
+        </div>
+        <div class="sidebar-section">
+          <p class="sidebar-title">Verification</p>
+          <ul class="sidebar-links">
+            <li><a href="../../methodology/index.html">Equations &amp; QA standards</a></li>
+            <li><a href="../../contact/index.html">Report a formula issue</a></li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <strong>EngRefDesk</strong> &copy; 2026. Technical reference tools for preliminary engineering calculations.
+      </div>
+      <div class="footer-links">
+        <a href="../../about/index.html">About</a>
+        <a href="../../methodology/index.html">Methodology</a>
+        <a href="../../contact/index.html">Contact</a>
+        <a href="../../privacy-policy/index.html">Privacy Policy</a>
+        <a href="../../terms/index.html">Terms &amp; Disclaimer</a>
+      </div>
+    </div>
+  </footer>
+  <script src="../../assets/calculators.js" defer></script>
+</body>
+</html>

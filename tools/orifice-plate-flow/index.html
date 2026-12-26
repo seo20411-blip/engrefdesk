@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Orifice Plate Flow Rate &amp; Differential Pressure Calculator | EngRefDesk</title>
+  <meta name="description" content="Calculate liquid flow rate through a concentric sharp-edged orifice plate using ISO 5167 equations, beta ratio d/D, discharge coefficient Cd, and permanent pressure loss.">
+  <link rel="canonical" href="https://seo20411-blip.github.io/engrefdesk/tools/orifice-plate-flow/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="EngRefDesk">
+  <meta property="og:title" content="Orifice Plate Flow Rate &amp; Differential Pressure Calculator | EngRefDesk">
+  <meta property="og:description" content="Calculate liquid flow rate through a concentric sharp-edged orifice plate using ISO 5167 equations, beta ratio d/D, discharge coefficient Cd, and permanent pressure loss.">
+  <meta property="og:url" content="https://seo20411-blip.github.io/engrefdesk/tools/orifice-plate-flow/">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%23164e9f'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='monospace' font-size='14' font-weight='700' fill='%23ffffff'%3EER%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/styles.css">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Orifice Plate Flow Rate & Differential Pressure Calculator", "url": "https://seo20411-blip.github.io/engrefdesk/tools/orifice-plate-flow/", "applicationCategory": "UtilityApplication", "operatingSystem": "All", "description": "Calculate liquid flow rate through a concentric sharp-edged orifice plate using ISO 5167 equations, beta ratio d/D, discharge coefficient Cd, and permanent pressure loss."}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Orifice Plate Flow Rate & Differential Pressure Calculator", "description": "Calculate liquid flow rate through a concentric sharp-edged orifice plate using ISO 5167 equations, beta ratio d/D, discharge coefficient Cd, and permanent pressure loss.", "datePublished": "2026-12-27", "dateModified": "2026-12-27", "author": {"@type": "Organization", "name": "EngRefDesk Technical Editorial Team"}, "publisher": {"@type": "Organization", "name": "EngRefDesk"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the recommended beta ratio range for an industrial orifice plate?", "acceptedAnswer": {"@type": "Answer", "text": "ISO 5167 permits beta ratios from 0.10 to 0.75, but practical plant design targets 0.30 to 0.65 to maintain predictable discharge coefficients, reasonable permanent pressure loss, and manageable upstream straight pipe lengths."}}, {"@type": "Question", "name": "Why does an orifice meter lose accuracy at low flow rates?", "acceptedAnswer": {"@type": "Answer", "text": "Differential pressure falls with the square of flow rate. At 20 percent of design flow, DP drops to 4 percent of full span, amplifying transmitter zero error and impulse-line temperature bias."}}, {"@type": "Question", "name": "How do I convert inches of water column (inH2O) to kPa?", "acceptedAnswer": {"@type": "Answer", "text": "Multiply inH2O (at 4 C / 39.2 F) by 0.249089 to obtain kPa. For example, 100 inH2O equals 24.91 kPa."}}, {"@type": "Question", "name": "When should I replace an orifice plate with a Venturi or magnetic flowmeter?", "acceptedAnswer": {"@type": "Answer", "text": "Switch to a Venturi tube, Coriolis meter, or electromagnetic flowmeter when pumping energy cost makes 50 to 80 percent permanent DP loss unacceptable, when turndown exceeds 4:1, or when measuring slurries that erode the sharp plate edge."}}]}</script>
+  
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../../index.html">
+        <span class="brand-mark" aria-hidden="true">ER</span>
+        <span>EngRefDesk</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a href="../../index.html" aria-current="page">Calculators</a>
+        <a href="../../methodology/index.html">Methodology</a>
+        <a href="../../about/index.html">About</a>
+        <a href="../../contact/index.html">Contact</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main-content">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="../../index.html">Home</a>
+      <span aria-hidden="true">/</span>
+      <span>Fluid Mechanics</span>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">Orifice Plate Flow (ISO 5167)</span>
+    </nav>
+
+    <section class="page-intro">
+      <h1>Orifice Plate Flow Rate &amp; Differential Pressure Calculator</h1>
+      <p class="intro-copy">Compute volumetric and mass flow rate across a concentric square-edged orifice plate from differential pressure, verify beta ratio design limits, and estimate permanent unrecovered pressure loss.</p>
+      <p class="page-meta">Discipline: Fluid Mechanics | Reviewed by EngRefDesk Technical Editorial Team | Updated 2026-12-27</p>
+    </section>
+
+    <section class="calc-workspace" data-calc-id="orifice-plate-flow" aria-label="Interactive calculator">
+      <form class="calc-form-panel" novalidate>
+        <div class="unit-segmented" role="radiogroup" aria-label="Unit system">
+          <label class="is-active"><input type="radio" name="unit" value="si" checked><span>SI Metric</span></label>
+          <label><input type="radio" name="unit" value="us"><span>US Customary</span></label>
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="inp-pipeId">
+            <span>Pipe internal diameter (D)</span>
+            <span class="field-unit" data-unit-si="mm" data-unit-us="in">mm</span>
+          </label>
+          <input id="inp-pipeId" name="pipeId" type="number" value="102.3" step="0.1" min="10" required>
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="inp-orificeD">
+            <span>Orifice bore diameter (d)</span>
+            <span class="field-unit" data-unit-si="mm" data-unit-us="in">mm</span>
+          </label>
+          <input id="inp-orificeD" name="orificeD" type="number" value="61.4" step="0.1" min="5" required>
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="inp-dp">
+            <span>Measured differential pressure (dP)</span>
+            <span class="field-unit" data-unit-si="kPa" data-unit-us="inH2O">kPa</span>
+          </label>
+          <input id="inp-dp" name="dp" type="number" value="25.0" step="0.5" min="0.1" required>
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="inp-density">
+            <span>Fluid density (rho)</span>
+            <span class="field-unit" data-unit-si="kg/m3" data-unit-us="lb/ft3">kg/m3</span>
+          </label>
+          <input id="inp-density" name="density" type="number" value="998" step="0.5" min="10" required>
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="inp-cd">
+            <span>Discharge coefficient (Cd)</span>
+            <span class="field-unit" data-unit-si="0.58 to 0.65" data-unit-us="0.58 to 0.65">0.58 to 0.65</span>
+          </label>
+          <input id="inp-cd" name="cd" type="number" value="0.61" step="0.005" min="0.50" max="0.75" required>
+        </div>
+        <div class="calc-actions">
+          <button type="submit" class="btn-primary">Recalculate</button>
+          <button type="button" class="btn-reset" data-calc-reset>Reset defaults</button>
+        </div>
+      </form>
+      <div class="calc-results-panel" aria-live="polite">
+        <div class="result-status" data-result-status>Computing engineering parameters...</div>
+        <div class="results-grid" data-results-grid></div>
+        <div class="svg-stage">
+          <div data-svg-container></div>
+          <p class="svg-caption" data-svg-caption></p>
+        </div>
+      </div>
+    </section>
+
+    <div class="article-layout">
+      <article class="prose">
+        <h2 id="overview">How concentric orifice plates measure industrial process flow</h2>
+        <p>The sharp-edged concentric orifice plate remains the most widely installed differential pressure primary flow element in process plants, refineries, power stations, and water utilities. Its appeal rests on mechanical simplicity: a precision-machined metal plate clamped between orifice flanges contains no moving parts, tolerates high pressures and temperatures, and can be verified dimensionally without removing the entire spool piece for wet calibration.</p>
+        <p>As fluid accelerates through the smaller orifice bore of diameter d inside a pipe of internal diameter D, static pressure drops in proportion to the square of volumetric flow rate according to Bernoulli&#x27;s energy balance. A differential pressure (DP) transmitter connected across flange taps, corner taps, or D and D/2 taps measures this pressure drop and applies square-root extraction to output linear flow.</p>
+        <p>Because flow scales with the square root of differential pressure, orifice meters have a practical turndown ratio of roughly 3:1 to 4:1 on a single DP transmitter. At 25 percent of maximum flow, differential pressure falls to only 6.25 percent of full span, magnifying transmitter zero drift and impulse-line density errors. Selecting an appropriate beta ratio (beta = d / D) between 0.25 and 0.70 balances measurable DP span against permanent pumping energy loss.</p><h2 id="equations">ISO 5167 liquid orifice flow and permanent pressure loss equations</h2>
+        <pre class="formula-box">beta = d / D
+Q (m3/s) = Cd * A_orifice * sqrt( (2 * dP_Pa) / (rho * (1 - beta^4)) )
+A_orifice = pi * d^2 / 4
+dP_permanent / dP_measured ~= (1 - beta^1.9)</pre>
+        <p>The velocity-of-approach factor 1 / sqrt(1 - beta^4) accounts for the kinetic energy the fluid already possesses inside the upstream pipe before contracting through the bore. At a small beta ratio of 0.30, beta^4 is 0.0081 and the velocity-of-approach factor is nearly 1.004. At a high beta ratio of 0.70, beta^4 rises to 0.240 and the factor climbs to 1.147, making accurate measurement of actual Schedule 40 or Schedule 80 internal pipe bore critical.</p>
+        <p>For standard square-edged concentric orifices in fully turbulent liquid flow (pipe Reynolds number above 10,000), the ISO 5167 Reader-Harris/Gallagher discharge coefficient Cd typically falls between 0.60 and 0.62 for beta ratios of 0.40 to 0.65. Entering the manufacturer&#x27;s datasheet Cd refines the preliminary check further. For compressible gases or steam, an additional expansibility factor epsilon (typically 0.96 to 0.99 when dP/P1 &lt; 0.05) must be multiplied into the mass flow equation.</p>
+        <p>Unlike a Venturi tube that recovers 85 to 90 percent of the throat pressure drop through a gradual diverging cone, an orifice plate generates turbulent eddy recirculation downstream and permanently loses a substantial fraction of the measured differential pressure. The ISO 5167 approximation dP_perm / dP ~= (1 - beta^1.9) shows that a plate with beta = 0.60 permanently dissipates roughly 62 percent of its measured DP, while a tight beta = 0.35 plate loses nearly 86 percent.</p>
+        <div class="table-wrap">
+          <table>
+            <caption class="skip-link">Orifice plate beta ratio design trade-offs and typical straight-run requirements (ISO 5167)</caption>
+            <thead><tr><th>Beta Ratio (d/D)</th><th>Permanent Pressure Loss (% of dP)</th><th>Typical Upstream Straight Pipe (After 1 Elbow)</th><th>Design Trade-Off</th></tr></thead>
+            <tbody><tr><td>0.30</td><td>~90%</td><td>14 D</td><td>High DP signal, high pumping loss, easy upstream layout</td></tr><tr><td>0.45</td><td>~78%</td><td>18 D</td><td>Balanced accuracy and moderate DP loss</td></tr><tr><td>0.60</td><td>~62%</td><td>22 D</td><td>Most common industrial process sizing target</td></tr><tr><td>0.70</td><td>~49%</td><td>28 D</td><td>Low permanent loss, sensitive to pipe bore &amp; swirl</td></tr><tr><td>0.75 (Max)</td><td>~42%</td><td>36 D+</td><td>Near ISO 5167 upper limit; avoid unless necessary</td></tr></tbody>
+          </table>
+        </div><h2 id="examples">Worked engineering examples</h2>
+        <div class="worked-example">
+          <h3>Example 1: Cooling water flow check across a 4-inch orifice plate</h3>
+          <ul><li>Given: Water (998 kg/m3) flows through a DN 100 Schedule 40 pipe (D = 102.3 mm) fitted with a 61.4 mm bore orifice plate (Cd = 0.61). Field DP transmitter reads 25.0 kPa (25,000 Pa).</li><li>Step 1 (Beta ratio): beta = 61.4 / 102.3 = 0.6002, right in the ideal 0.50 to 0.65 band. 1 - beta^4 = 0.8703.</li><li>Step 2 (Orifice bore area): A_o = pi * (0.0614)^2 / 4 = 0.002961 m2.</li><li>Step 3 (Flow rate): Q = 0.61 * 0.002961 * sqrt((2 * 25000) / (998 * 0.8703)) = 0.01371 m3/s = 49.4 m3/h (217.3 GPM).</li><li>Step 4 (Permanent loss): dP_perm ~= 25.0 * (1 - 0.60^1.9) = 15.5 kPa (0.155 bar) of unrecovered pressure drop.</li></ul>
+        </div>
+        <div class="worked-example">
+          <h3>Example 2: Checking transmitter span at 50 percent turndown</h3>
+          <ul><li>Given: The same DN 100 orifice plate operates at half the volumetric flow rate (24.7 m3/h).</li><li>Step 1 (Square-root scaling): Because dP scales with Q^2, halving flow reduces differential pressure to (0.5)^2 * 25.0 kPa = 6.25 kPa.</li><li>Step 2 (Operational note): At 25 percent flow (12.3 m3/h), DP drops to 1.56 kPa. If the transmitter upper range limit is 100 kPa, reading 1.56 kPa sits near 1.5 percent of span where accuracy degrades rapidly.</li></ul>
+        </div><h2 id="mistakes">Common orifice flow metering field mistakes</h2>
+        <ul><li>Installing the beveled edge facing upstream: A square-edged orifice plate must face the sharp 90-degree edge directly into the incoming flow. Reversing the plate backwards increases effective Cd by 15 to 25 percent and makes the meter read artificially low.</li><li>Insufficient straight pipe run upstream of the plate: Swirl from two out-of-plane elbows or a partially open upstream control valve distorts the velocity profile and shifts readings by 3 to 10 percent. Always place control valves downstream of the orifice.</li><li>Air pockets or plugged impulse lines on liquid DP transmitters: Trapped gas in one impulse leg creates a false hydrostatic head offset that corrupts low-flow accuracy. Slope liquid impulse tubing downward to the transmitter and vent both manifold chambers.</li><li>Ignoring edge wear and buildup: Over years of abrasive or scaling duty, rounding of the sharp upstream bore edge raises discharge coefficient and causes systematic under-reading even when the DP transmitter calibrates perfectly.</li></ul>
+        <h2 id="faq">Frequently asked questions</h2>
+        <div class="faq-list">
+          <details class="faq-item">
+          <summary>What is the recommended beta ratio range for an industrial orifice plate?</summary>
+          <p>ISO 5167 permits beta ratios from 0.10 to 0.75, but practical plant design targets 0.30 to 0.65 to maintain predictable discharge coefficients, reasonable permanent pressure loss, and manageable upstream straight pipe lengths.</p>
+        </details><details class="faq-item">
+          <summary>Why does an orifice meter lose accuracy at low flow rates?</summary>
+          <p>Differential pressure falls with the square of flow rate. At 20 percent of design flow, DP drops to 4 percent of full span, amplifying transmitter zero error and impulse-line temperature bias.</p>
+        </details><details class="faq-item">
+          <summary>How do I convert inches of water column (inH2O) to kPa?</summary>
+          <p>Multiply inH2O (at 4 C / 39.2 F) by 0.249089 to obtain kPa. For example, 100 inH2O equals 24.91 kPa.</p>
+        </details><details class="faq-item">
+          <summary>When should I replace an orifice plate with a Venturi or magnetic flowmeter?</summary>
+          <p>Switch to a Venturi tube, Coriolis meter, or electromagnetic flowmeter when pumping energy cost makes 50 to 80 percent permanent DP loss unacceptable, when turndown exceeds 4:1, or when measuring slurries that erode the sharp plate edge.</p>
+        </details>
+        </div>
+        <div class="notice-box">
+          <strong>Engineering disclaimer:</strong> Results are intended for preliminary sizing, education, and field verification. Final equipment specifications and safety relief designs must be stamped by a licensed engineer using applicable ASME, API, ISO, or IEC project codes.
+        </div>
+      </article>
+      <aside class="article-sidebar" aria-label="Page contents and related calculators">
+        <div class="sidebar-section">
+          <p class="sidebar-title">On this page</p>
+          <ul class="sidebar-links">
+            <li><a href="#overview">How concentric orifice plates measure industrial process flow</a></li><li><a href="#equations">ISO 5167 liquid orifice flow and permanent pressure loss equations</a></li><li><a href="#examples">Worked engineering examples</a></li><li><a href="#mistakes">Common orifice flow metering field mistakes</a></li><li><a href="#faq">Frequently asked questions</a></li>
+          </ul>
+        </div>
+        <div class="sidebar-section">
+          <p class="sidebar-title">Related references</p>
+          <ul class="sidebar-links">
+            <li><a href="../pipe-pressure-drop/index.html">Pipe Pressure Drop (Darcy-Weisbach)</a></li><li><a href="../control-valve-cv/index.html">Control Valve Cv &amp; Cavitation</a></li><li><a href="../pump-power-efficiency/index.html">Centrifugal Pump Power &amp; BHP</a></li>
+          </ul>
+        </div>
+        <div class="sidebar-section">
+          <p class="sidebar-title">Verification</p>
+          <ul class="sidebar-links">
+            <li><a href="../../methodology/index.html">Equations &amp; QA standards</a></li>
+            <li><a href="../../contact/index.html">Report a formula issue</a></li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <strong>EngRefDesk</strong> &copy; 2026. Technical reference tools for preliminary engineering calculations.
+      </div>
+      <div class="footer-links">
+        <a href="../../about/index.html">About</a>
+        <a href="../../methodology/index.html">Methodology</a>
+        <a href="../../contact/index.html">Contact</a>
+        <a href="../../privacy-policy/index.html">Privacy Policy</a>
+        <a href="../../terms/index.html">Terms &amp; Disclaimer</a>
+      </div>
+    </div>
+  </footer>
+  <script src="../../assets/calculators.js" defer></script>
+</body>
+</html>

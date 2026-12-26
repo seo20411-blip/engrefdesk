@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pipe Pressure Drop &amp; Velocity Calculator | EngRefDesk</title>
+  <meta name="description" content="Calculate liquid pipe pressure drop, friction head loss, Reynolds number, and flow velocity using the Darcy-Weisbach equation and Swamee-Jain friction factor.">
+  <link rel="canonical" href="https://seo20411-blip.github.io/engrefdesk/tools/pipe-pressure-drop/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="EngRefDesk">
+  <meta property="og:title" content="Pipe Pressure Drop &amp; Velocity Calculator | EngRefDesk">
+  <meta property="og:description" content="Calculate liquid pipe pressure drop, friction head loss, Reynolds number, and flow velocity using the Darcy-Weisbach equation and Swamee-Jain friction factor.">
+  <meta property="og:url" content="https://seo20411-blip.github.io/engrefdesk/tools/pipe-pressure-drop/">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%23164e9f'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='monospace' font-size='14' font-weight='700' fill='%23ffffff'%3EER%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/styles.css">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Pipe Pressure Drop & Velocity Calculator", "url": "https://seo20411-blip.github.io/engrefdesk/tools/pipe-pressure-drop/", "applicationCategory": "UtilityApplication", "operatingSystem": "All", "description": "Calculate liquid pipe pressure drop, friction head loss, Reynolds number, and flow velocity using the Darcy-Weisbach equation and Swamee-Jain friction factor."}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Pipe Pressure Drop & Velocity Calculator", "description": "Calculate liquid pipe pressure drop, friction head loss, Reynolds number, and flow velocity using the Darcy-Weisbach equation and Swamee-Jain friction factor.", "datePublished": "2026-12-27", "dateModified": "2026-12-27", "author": {"@type": "Organization", "name": "EngRefDesk Technical Editorial Team"}, "publisher": {"@type": "Organization", "name": "EngRefDesk"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "When should I use Darcy-Weisbach instead of Hazen-Williams?", "acceptedAnswer": {"@type": "Answer", "text": "Use Darcy-Weisbach for all process liquids, oils, brines, hot water, chemical streams, and laminar or transitional flows. Hazen-Williams is valid only for clean water near 15 to 20 C in turbulent flow and cannot account for viscosity changes."}}, {"@type": "Question", "name": "How do I include elbows, tees, and valves in this calculator?", "acceptedAnswer": {"@type": "Answer", "text": "Convert each fitting to its equivalent straight pipe length (Le = K * D / f) or sum standard Crane TP-410 L/D equivalents, then add that total equivalent length to the straight pipe length input."}}, {"@type": "Question", "name": "Why does roughness have no effect when Reynolds number drops below 2,300?", "acceptedAnswer": {"@type": "Answer", "text": "In laminar flow, fluid moves in smooth concentric shear layers with a thick viscous sublayer covering wall imperfections. Wall shear stress depends solely on fluid viscosity, giving exact analytical f = 64 / Re."}}, {"@type": "Question", "name": "What is a safe maximum velocity for carbon steel water piping?", "acceptedAnswer": {"@type": "Answer", "text": "Standard plant practice limits continuous clean-water velocity in carbon steel to 2.5 to 3.0 m/s (8 to 10 ft/s) on pump discharge lines and 1.0 to 1.5 m/s on pump suction lines to avoid erosion, water hammer severity, and cavitation."}}]}</script>
+  
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../../index.html">
+        <span class="brand-mark" aria-hidden="true">ER</span>
+        <span>EngRefDesk</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a href="../../index.html" aria-current="page">Calculators</a>
+        <a href="../../methodology/index.html">Methodology</a>
+        <a href="../../about/index.html">About</a>
+        <a href="../../contact/index.html">Contact</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main-content">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="../../index.html">Home</a>
+      <span aria-hidden="true">/</span>
+      <span>Fluid Mechanics</span>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">Pipe Pressure Drop (Darcy-Weisbach)</span>
+    </nav>
+
+    <section class="page-intro">
+      <h1>Pipe Pressure Drop &amp; Velocity Calculator</h1>
+      <p class="intro-copy">Estimate straight-run frictional pressure loss, mean fluid velocity, Reynolds flow regime, and equivalent head loss for single-phase liquid piping using the Darcy-Weisbach equation.</p>
+      <p class="page-meta">Discipline: Fluid Mechanics | Reviewed by EngRefDesk Technical Editorial Team | Updated 2026-12-27</p>
+    </section>
+
+    <section class="calc-workspace" data-calc-id="pipe-pressure-drop" aria-label="Interactive calculator">
+      <form class="calc-form-panel" novalidate>
+        <div class="unit-segmented" role="radiogroup" aria-label="Unit system">
+          <label class="is-active"><input type="radio" name="unit" value="si" checked><span>SI Metric</span></label>
+          <label><input type="radio" name="unit" value="us"><span>US Customary</span></label>
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="inp-flow">
+            <span>Volumetric flow rate</span>
+            <span class="field-unit" data-unit-si="m3/h" data-unit-us="GPM">m3/h</span>
+          </label>
+          <input id="inp-flow" name="flow" type="number" value="45" step="0.1" min="0.01" required>
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="inp-diameter">
+            <span>Internal pipe diameter</span>
+            <span class="field-unit" data-unit-si="mm" data-unit-us="in">mm</span>
+          </label>
+          <input id="inp-diameter" name="diameter" type="number" value="102.3" step="0.1" min="1" required>
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="inp-length">
+            <span>Equivalent pipe length</span>
+            <span class="field-unit" data-unit-si="m" data-unit-us="ft">m</span>
+          </label>
+          <input id="inp-length" name="length" type="number" value="120" step="1" min="0.1" required>
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="inp-density">
+            <span>Fluid density</span>
+            <span class="field-unit" data-unit-si="kg/m3" data-unit-us="lb/ft3">kg/m3</span>
+          </label>
+          <input id="inp-density" name="density" type="number" value="998" step="0.5" min="1" required>
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="inp-viscosity">
+            <span>Dynamic viscosity</span>
+            <span class="field-unit" data-unit-si="cP (mPa*s)" data-unit-us="cP">cP (mPa*s)</span>
+          </label>
+          <input id="inp-viscosity" name="viscosity" type="number" value="1.0" step="0.05" min="0.01" required>
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="inp-roughness">
+            <span>Absolute pipe roughness</span>
+            <span class="field-unit" data-unit-si="mm" data-unit-us="mm">mm</span>
+          </label>
+          <input id="inp-roughness" name="roughness" type="number" value="0.045" step="0.005" min="0.001" required>
+        </div>
+        <div class="calc-actions">
+          <button type="submit" class="btn-primary">Recalculate</button>
+          <button type="button" class="btn-reset" data-calc-reset>Reset defaults</button>
+        </div>
+      </form>
+      <div class="calc-results-panel" aria-live="polite">
+        <div class="result-status" data-result-status>Computing engineering parameters...</div>
+        <div class="results-grid" data-results-grid></div>
+        <div class="svg-stage">
+          <div data-svg-container></div>
+          <p class="svg-caption" data-svg-caption></p>
+        </div>
+      </div>
+    </section>
+
+    <div class="article-layout">
+      <article class="prose">
+        <h2 id="overview">Why the Darcy-Weisbach method matters in pipe sizing</h2>
+        <p>Selecting an economical pipe diameter is a balance between capital piping cost and lifetime pumping energy. An undersized line saves steel upfront but drives velocity upward, raising frictional head loss with the square of velocity and accelerating erosion-corrosion around elbows, tees, and control valves. An oversized line lowers pumping power but increases material cost, insulation area, structural support loads, and the risk of sediment deposition when carrying process water or slurry.</p>
+        <p>Among the several friction formulas used in engineering practice, the Darcy-Weisbach equation remains the most physically rigorous choice for industrial liquid lines. Unlike the empirical Hazen-Williams equation, which is restricted to ambient water in turbulent flow inside pipes larger than 50 mm, Darcy-Weisbach applies across any Newtonian fluid, temperature, viscosity, density, and flow regime. When fluid properties change with temperature, such as heated fuel oil, chilled glycol-water loops, or boiler feedwater, viscosity shifts significantly and directly alters the Reynolds number and friction factor.</p>
+        <p>In practical plant design, engineers evaluate both velocity limits and pressure drop per 100 meters of pipe. Typical suction lines to centrifugal pumps are sized conservatively between 0.6 and 1.5 m/s to preserve net positive suction head (NPSH) margin and avoid flashing. Pump discharge headers typically run between 1.5 and 3.0 m/s for clean liquids, while utility water distribution headers commonly target 1.0 to 2.5 m/s and a pressure gradient below 0.25 to 0.45 bar per 100 meters.</p><h2 id="equations">Governing equations and friction factor model</h2>
+        <pre class="formula-box">dP = f * (L / D) * (rho * v^2 / 2)
+Re = (rho * v * D) / mu
+f_turbulent = 0.25 / [ log10( (e / (3.7 * D)) + (5.74 / Re^0.9) ) ]^2</pre>
+        <p>The mean axial flow velocity v is obtained by dividing volumetric flow rate Q (m3/s) by internal cross-sectional area A = pi * D^2 / 4. Note that nominal pipe size (NPS or DN) is not equal to internal diameter. A 4-inch Schedule 40 carbon steel pipe has an outside diameter of 114.3 mm and a wall thickness of 6.02 mm, giving an actual internal diameter of 102.26 mm. Using the nominal diameter instead of true inside diameter introduces a 10 to 20 percent error in pressure drop because head loss scales inversely with the fifth power of diameter at constant volumetric flow.</p>
+        <p>Once velocity is known, the dimensionless Reynolds number Re determines whether viscous forces or inertial forces govern momentum transport. Below Re = 2,300, flow is laminar and friction depends purely on viscosity via f = 64 / Re, independent of wall roughness. Above Re = 4,000, flow is turbulent and wall roughness relative to pipe bore (e / D) plays a major role. Between 2,300 and 4,000 lies the transitional zone where minor disturbances from fittings or pump pulsations can trigger turbulence; conservative design treats transitional flow using turbulent friction correlations.</p>
+        <p>For turbulent flow, the implicit Colebrook-White equation is the industry standard reference. Because Colebrook-White requires iterative solving, this calculator uses the explicit Swamee-Jain correlation shown above. Across the standard engineering range of 5,000 &lt;= Re &lt;= 10^8 and 10^-6 &lt;= e/D &lt;= 10^-2, Swamee-Jain matches exact Colebrook-White within approximately 1 percent, which is far smaller than the uncertainty in field pipe roughness after several years of operation.</p>
+        <div class="table-wrap">
+          <table>
+            <caption class="skip-link">Typical absolute wall roughness values for industrial piping materials</caption>
+            <thead><tr><th>Pipe Material</th><th>Typical Condition</th><th>Absolute Roughness e (mm)</th><th>Notes for Aging Service</th></tr></thead>
+            <tbody><tr><td>Drawn copper / brass / PVC / HDPE</td><td>Smooth commercial tubing</td><td>0.0015 to 0.005</td><td>Minimal corrosion; scaling still adds roughness</td></tr><tr><td>Stainless steel (304 / 316)</td><td>Clean seamless or welded</td><td>0.015 to 0.030</td><td>Maintains smooth bore in non-fouling duty</td></tr><tr><td>Commercial carbon steel</td><td>New Schedule 40 / 80 pipe</td><td>0.045</td><td>Standard baseline value for new process lines</td></tr><tr><td>Galvanized iron / steel</td><td>Clean utility water</td><td>0.15</td><td>Higher friction than bare new carbon steel</td></tr><tr><td>Lightly rusted carbon steel</td><td>5 to 10 year cooling water</td><td>0.25 to 0.50</td><td>Check fouling factor on cooling tower headers</td></tr><tr><td>Cast iron / concrete</td><td>Unlined industrial mains</td><td>0.26 to 1.50</td><td>Wide spread depending on mortar lining quality</td></tr></tbody>
+          </table>
+        </div><h2 id="pipe-dimensions">Common Schedule 40 steel pipe internal diameters and velocity benchmarks</h2>
+        <p>Field technicians frequently need to verify internal diameters before running hydraulic checks. The reference table below summarizes ASME B36.10M Schedule 40 carbon steel dimensions alongside the volumetric flow rate corresponding to a clean-water velocity of 2.0 m/s. Comparing your operating flow against the 2.0 m/s benchmark gives an immediate sanity check before detailed network modeling.</p>
+        <div class="table-wrap">
+          <table>
+            <caption class="skip-link">ASME B36.10M Schedule 40 internal bore and 2.0 m/s water flow capacity</caption>
+            <thead><tr><th>Nominal Size</th><th>Outside Diameter (mm)</th><th>Internal Diameter (mm)</th><th>Flow at 2.0 m/s (m3/h)</th><th>Flow at 2.0 m/s (GPM)</th></tr></thead>
+            <tbody><tr><td>DN 25 (1 in)</td><td>33.4</td><td>26.64</td><td>4.01</td><td>17.7</td></tr><tr><td>DN 40 (1.5 in)</td><td>48.3</td><td>40.89</td><td>9.46</td><td>41.6</td></tr><tr><td>DN 50 (2 in)</td><td>60.3</td><td>52.50</td><td>15.59</td><td>68.6</td></tr><tr><td>DN 80 (3 in)</td><td>88.9</td><td>77.93</td><td>34.34</td><td>151.2</td></tr><tr><td>DN 100 (4 in)</td><td>114.3</td><td>102.26</td><td>59.13</td><td>260.3</td></tr><tr><td>DN 150 (6 in)</td><td>168.3</td><td>154.05</td><td>134.2</td><td>590.9</td></tr><tr><td>DN 200 (8 in)</td><td>219.1</td><td>202.72</td><td>232.4</td><td>1,023.2</td></tr></tbody>
+          </table>
+        </div><h2 id="examples">Worked engineering examples</h2>
+        <div class="worked-example">
+          <h3>Example 1: Cooling water transfer through 4-inch Schedule 40 carbon steel pipe</h3>
+          <ul><li>Given: Clean water at 20 C (density 998 kg/m3, viscosity 1.0 cP) flows at 45 m3/h through 120 m of new DN 100 Schedule 40 carbon steel pipe (ID = 102.3 mm, roughness = 0.045 mm).</li><li>Step 1 (Velocity): Volumetric flow is 45 / 3600 = 0.01250 m3/s. Cross-sectional area is pi * 0.1023^2 / 4 = 0.008219 m2. Mean velocity v = 0.01250 / 0.008219 = 1.521 m/s, well inside the 1.0 to 2.5 m/s utility water guideline.</li><li>Step 2 (Reynolds number): Re = (998 * 1.521 * 0.1023) / 0.001 = 155,280. Flow is fully turbulent.</li><li>Step 3 (Friction factor): Relative roughness e/D = 0.045 / 102.3 = 0.000440. Applying Swamee-Jain gives f = 0.0191.</li><li>Step 4 (Pressure drop): dP = 0.0191 * (120 / 0.1023) * 0.5 * 998 * 1.521^2 = 25,860 Pa = 0.259 bar (3.75 psi), equal to 2.64 m of friction head loss.</li></ul>
+        </div>
+        <div class="worked-example">
+          <h3>Example 2: Viscous lubricating oil line in laminar regime</h3>
+          <ul><li>Given: ISO VG 68 turbine oil at 40 C (density 870 kg/m3, dynamic viscosity 59 cP) flows at 6.0 m3/h through 40 m of DN 50 Schedule 40 pipe (ID = 52.5 mm).</li><li>Step 1 (Velocity): Q = 0.001667 m3/s, Area = 0.002165 m2, velocity v = 0.770 m/s.</li><li>Step 2 (Reynolds number): Re = (870 * 0.770 * 0.0525) / 0.059 = 596. Because Re &lt; 2,300, flow is laminar.</li><li>Step 3 (Friction factor): f = 64 / 596 = 0.1074. Pipe roughness does not affect laminar friction.</li><li>Step 4 (Pressure drop): dP = 0.1074 * (40 / 0.0525) * 0.5 * 870 * 0.770^2 = 21,100 Pa = 0.211 bar. If oil cools to 15 C during winter startup and viscosity rises fourfold, pressure drop quadruples linearly to 0.84 bar, illustrating why cold-start viscosity must be checked.</li></ul>
+        </div><h2 id="mistakes">Common field sizing mistakes and troubleshooting checklist</h2>
+        <ul><li>Forgetting minor losses from valves, elbows, strainers, and reducers: Add equivalent length (Le) or K-factor velocity heads to the straight run length L. A single globe valve can contribute as much resistance as 300 pipe diameters of straight pipe.</li><li>Using nominal diameter instead of actual Schedule 40 or Schedule 80 bore: Schedule 80 wall thickness is noticeably thicker than Schedule 40, reducing internal area and raising pressure drop sharply on 1-inch to 3-inch lines.</li><li>Ignoring elevation head in static pressure checks: Darcy-Weisbach computes friction loss only. When pumping uphill or into a pressurized vessel, add static elevation head (rho * g * dz) and destination vessel pressure to determine total pump head.</li><li>Applying incompressible formulas to flashing liquids or high-delta-P gas lines: If downstream pressure approaches liquid vapor pressure, two-phase flashing occurs and actual pressure drop rises dramatically. For compressible gases where dP exceeds 10 percent of inlet absolute pressure, use an isothermal or adiabatic compressible flow method.</li></ul>
+        <h2 id="faq">Frequently asked questions</h2>
+        <div class="faq-list">
+          <details class="faq-item">
+          <summary>When should I use Darcy-Weisbach instead of Hazen-Williams?</summary>
+          <p>Use Darcy-Weisbach for all process liquids, oils, brines, hot water, chemical streams, and laminar or transitional flows. Hazen-Williams is valid only for clean water near 15 to 20 C in turbulent flow and cannot account for viscosity changes.</p>
+        </details><details class="faq-item">
+          <summary>How do I include elbows, tees, and valves in this calculator?</summary>
+          <p>Convert each fitting to its equivalent straight pipe length (Le = K * D / f) or sum standard Crane TP-410 L/D equivalents, then add that total equivalent length to the straight pipe length input.</p>
+        </details><details class="faq-item">
+          <summary>Why does roughness have no effect when Reynolds number drops below 2,300?</summary>
+          <p>In laminar flow, fluid moves in smooth concentric shear layers with a thick viscous sublayer covering wall imperfections. Wall shear stress depends solely on fluid viscosity, giving exact analytical f = 64 / Re.</p>
+        </details><details class="faq-item">
+          <summary>What is a safe maximum velocity for carbon steel water piping?</summary>
+          <p>Standard plant practice limits continuous clean-water velocity in carbon steel to 2.5 to 3.0 m/s (8 to 10 ft/s) on pump discharge lines and 1.0 to 1.5 m/s on pump suction lines to avoid erosion, water hammer severity, and cavitation.</p>
+        </details>
+        </div>
+        <div class="notice-box">
+          <strong>Engineering disclaimer:</strong> Results are intended for preliminary sizing, education, and field verification. Final equipment specifications and safety relief designs must be stamped by a licensed engineer using applicable ASME, API, ISO, or IEC project codes.
+        </div>
+      </article>
+      <aside class="article-sidebar" aria-label="Page contents and related calculators">
+        <div class="sidebar-section">
+          <p class="sidebar-title">On this page</p>
+          <ul class="sidebar-links">
+            <li><a href="#overview">Why the Darcy-Weisbach method matters in pipe sizing</a></li><li><a href="#equations">Governing equations and friction factor model</a></li><li><a href="#pipe-dimensions">Common Schedule 40 steel pipe internal diameters and velocity benchmarks</a></li><li><a href="#examples">Worked engineering examples</a></li><li><a href="#mistakes">Common field sizing mistakes and troubleshooting checklist</a></li><li><a href="#faq">Frequently asked questions</a></li>
+          </ul>
+        </div>
+        <div class="sidebar-section">
+          <p class="sidebar-title">Related references</p>
+          <ul class="sidebar-links">
+            <li><a href="../pump-power-efficiency/index.html">Centrifugal Pump Power &amp; BHP</a></li><li><a href="../control-valve-cv/index.html">Control Valve Cv &amp; Cavitation</a></li><li><a href="../heat-exchanger-lmtd/index.html">Heat Exchanger LMTD &amp; Duty</a></li>
+          </ul>
+        </div>
+        <div class="sidebar-section">
+          <p class="sidebar-title">Verification</p>
+          <ul class="sidebar-links">
+            <li><a href="../../methodology/index.html">Equations &amp; QA standards</a></li>
+            <li><a href="../../contact/index.html">Report a formula issue</a></li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <strong>EngRefDesk</strong> &copy; 2026. Technical reference tools for preliminary engineering calculations.
+      </div>
+      <div class="footer-links">
+        <a href="../../about/index.html">About</a>
+        <a href="../../methodology/index.html">Methodology</a>
+        <a href="../../contact/index.html">Contact</a>
+        <a href="../../privacy-policy/index.html">Privacy Policy</a>
+        <a href="../../terms/index.html">Terms &amp; Disclaimer</a>
+      </div>
+    </div>
+  </footer>
+  <script src="../../assets/calculators.js" defer></script>
+</body>
+</html>

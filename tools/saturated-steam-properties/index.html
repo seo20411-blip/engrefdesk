@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Saturated Steam Pressure, Temperature &amp; Enthalpy Calculator | EngRefDesk</title>
+  <meta name="description" content="Estimate saturated steam temperature, liquid enthalpy hf, vapor enthalpy hg, latent heat hfg, and condensing thermal duty from gauge or absolute pressure.">
+  <link rel="canonical" href="https://seo20411-blip.github.io/engrefdesk/tools/saturated-steam-properties/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="EngRefDesk">
+  <meta property="og:title" content="Saturated Steam Pressure, Temperature &amp; Enthalpy Calculator | EngRefDesk">
+  <meta property="og:description" content="Estimate saturated steam temperature, liquid enthalpy hf, vapor enthalpy hg, latent heat hfg, and condensing thermal duty from gauge or absolute pressure.">
+  <meta property="og:url" content="https://seo20411-blip.github.io/engrefdesk/tools/saturated-steam-properties/">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%23164e9f'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='monospace' font-size='14' font-weight='700' fill='%23ffffff'%3EER%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/styles.css">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Saturated Steam Pressure, Temperature & Enthalpy Calculator", "url": "https://seo20411-blip.github.io/engrefdesk/tools/saturated-steam-properties/", "applicationCategory": "UtilityApplication", "operatingSystem": "All", "description": "Estimate saturated steam temperature, liquid enthalpy hf, vapor enthalpy hg, latent heat hfg, and condensing thermal duty from gauge or absolute pressure."}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Saturated Steam Pressure, Temperature & Enthalpy Calculator", "description": "Estimate saturated steam temperature, liquid enthalpy hf, vapor enthalpy hg, latent heat hfg, and condensing thermal duty from gauge or absolute pressure.", "datePublished": "2026-12-27", "dateModified": "2026-12-27", "author": {"@type": "Organization", "name": "EngRefDesk Technical Editorial Team"}, "publisher": {"@type": "Organization", "name": "EngRefDesk"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why does latent heat hfg decrease as steam pressure increases?", "acceptedAnswer": {"@type": "Answer", "text": "At higher pressures, liquid molecules already carry more thermal energy (higher hf) and lie closer in density to vapor molecules. Less additional energy is required to break intermolecular bonds, until hfg reaches zero at the critical point (220.64 bar abs, 373.95 C)."}}, {"@type": "Question", "name": "What is the difference between saturated steam and superheated steam?", "acceptedAnswer": {"@type": "Answer", "text": "Saturated steam exists in thermodynamic equilibrium with boiling liquid at the exact saturation temperature for its pressure. Superheated steam has been heated above that saturation temperature, which is essential for steam turbines to prevent blade erosion but generally less effective for jacketed heating coils."}}, {"@type": "Question", "name": "How accurate is this calculator compared with full IAPWS-IF97 steam tables?", "acceptedAnswer": {"@type": "Answer", "text": "Across the supported 0.1 to 100 bar(a) range, saturation temperature and enthalpy agree within approximately 0.2 to 0.6 percent of official IAPWS-IF97 tables, making it suitable for rapid field calculations and preliminary sizing."}}, {"@type": "Question", "name": "How does steam dryness fraction affect energy transfer?", "acceptedAnswer": {"@type": "Answer", "text": "Suspended water droplets have already released their latent heat. A dryness fraction of 0.90 delivers 10 percent less condensing heat per kilogram of steam flow than dry saturated steam at x = 1.00."}}]}</script>
+  
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../../index.html">
+        <span class="brand-mark" aria-hidden="true">ER</span>
+        <span>EngRefDesk</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a href="../../index.html" aria-current="page">Calculators</a>
+        <a href="../../methodology/index.html">Methodology</a>
+        <a href="../../about/index.html">About</a>
+        <a href="../../contact/index.html">Contact</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main-content">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="../../index.html">Home</a>
+      <span aria-hidden="true">/</span>
+      <span>Thermal &amp; Heat Transfer</span>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">Saturated Steam Properties</span>
+    </nav>
+
+    <section class="page-intro">
+      <h1>Saturated Steam Pressure, Temperature &amp; Enthalpy Calculator</h1>
+      <p class="intro-copy">Determine saturated steam temperature, sensible liquid enthalpy (hf), total vapor enthalpy (hg), latent heat of vaporization (hfg), and available condensing duty across 0.1 to 100 bar absolute.</p>
+      <p class="page-meta">Discipline: Thermal &amp; Heat Transfer | Reviewed by EngRefDesk Technical Editorial Team | Updated 2026-12-27</p>
+    </section>
+
+    <section class="calc-workspace" data-calc-id="saturated-steam-properties" aria-label="Interactive calculator">
+      <form class="calc-form-panel" novalidate>
+        <div class="unit-segmented" role="radiogroup" aria-label="Unit system">
+          <label class="is-active"><input type="radio" name="unit" value="si" checked><span>SI Metric</span></label>
+          <label><input type="radio" name="unit" value="us"><span>US Customary</span></label>
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="inp-pressureBasis">
+            <span>Pressure basis</span>
+            <span class="field-unit" data-unit-si="Basis" data-unit-us="Basis">Basis</span>
+          </label>
+          <select id="inp-pressureBasis" name="pressureBasis">
+            <option value="gauge" selected>Gauge (barg / psig)</option>
+            <option value="abs">Absolute (bara / psia)</option>
+          </select>
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="inp-pressure">
+            <span>Steam pressure</span>
+            <span class="field-unit" data-unit-si="bar" data-unit-us="psi">bar</span>
+          </label>
+          <input id="inp-pressure" name="pressure" type="number" value="7.0" step="0.1" min="-0.9" required>
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="inp-dryness">
+            <span>Steam dryness fraction (x)</span>
+            <span class="field-unit" data-unit-si="0.50 to 1.00" data-unit-us="0.50 to 1.00">0.50 to 1.00</span>
+          </label>
+          <input id="inp-dryness" name="dryness" type="number" value="0.98" step="0.01" min="0.5" max="1.0" required>
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="inp-steamFlow">
+            <span>Steam mass flow rate</span>
+            <span class="field-unit" data-unit-si="kg/h" data-unit-us="lb/h">kg/h</span>
+          </label>
+          <input id="inp-steamFlow" name="steamFlow" type="number" value="1500" step="10" min="1" required>
+        </div>
+        <div class="calc-actions">
+          <button type="submit" class="btn-primary">Recalculate</button>
+          <button type="button" class="btn-reset" data-calc-reset>Reset defaults</button>
+        </div>
+      </form>
+      <div class="calc-results-panel" aria-live="polite">
+        <div class="result-status" data-result-status>Computing engineering parameters...</div>
+        <div class="results-grid" data-results-grid></div>
+        <div class="svg-stage">
+          <div data-svg-container></div>
+          <p class="svg-caption" data-svg-caption></p>
+        </div>
+      </div>
+    </section>
+
+    <div class="article-layout">
+      <article class="prose">
+        <h2 id="overview">Why saturated steam remains the standard industrial heating medium</h2>
+        <p>Saturated steam transfers thermal energy primarily through latent heat of vaporization (hfg) rather than sensible temperature drop. When dry saturated steam condenses inside a heat exchanger shell, reboiler, or heating coil, it releases roughly 1,800 to 2,200 kJ per kilogram at a constant saturation temperature dictated strictly by pressure. That constant-temperature condensation delivers high heat transfer coefficients and predictable product temperature control using a simple pressure-reducing valve.</p>
+        <p>A crucial thermodynamic trade-off governs steam header pressure selection. Raising steam pressure increases saturation temperature, which provides a larger LMTD in process heaters and shrinks steam pipe diameter because specific volume drops. However, latent heat hfg actually decreases as pressure rises, while sensible liquid enthalpy hf increases. Consequently, low-pressure steam at 3 to 6 barg carries more condensing latent heat per kilogram than high-pressure steam at 30 barg, and loses less flash steam when condensate discharges through steam traps.</p>
+        <p>In real plant piping, steam rarely arrives at the point of use with a dryness fraction of exactly 1.00. Heat loss through pipe insulation causes partial condensation, entraining fine water droplets that reduce dryness fraction x to 0.95 to 0.99 unless moisture separators and drip leg steam traps are properly maintained. Because liquid droplets carry zero latent heat, every 5 percent drop in dryness fraction directly cuts usable condensing duty by 5 percent and accelerates erosion across control valve trims.</p><h2 id="equations">Enthalpy definitions and condensing duty equations</h2>
+        <pre class="formula-box">P_abs = P_gauge + 1.01325 bar   (or P_gauge + 14.696 psi)
+h_fg = h_g - h_f
+h_wet = h_f + x * h_fg
+Q_latent (kW) = (m_dot_kg_h / 3600) * (x * h_fg_kJ_kg)</pre>
+        <p>Always verify whether a pressure gauge or process datasheet specifies gauge pressure (barg, psig) or absolute pressure (bara, psia). Standard thermodynamic steam tables based on IAPWS-IF97 are indexed by absolute pressure. At sea level, 0 barg equals 1.01325 bar absolute (100.0 C), whereas 7.0 barg corresponds to 8.01325 bar absolute (170.5 C). Confusing gauge and absolute pressure at low header pressures below 5 bar introduces a temperature error of 5 to 15 C and skews heat exchanger sizing.</p>
+        <p>This calculator interpolates logarithmically in pressure across validated IAPWS-97 saturated water and steam anchor points from 0.1 bar(a) vacuum service up to 100 bar(a) high-pressure utility headers. Logarithmic pressure interpolation mirrors the Clausius-Clapeyron vapor-pressure relation, keeping saturation temperature and enthalpy closely aligned with full steam tables for rapid field estimates.</p>
+        <p>When calculating boiler fuel consumption or total enthalpy added to feedwater, use the difference between wet or dry steam enthalpy h_wet and entering feedwater sensible enthalpy h_fw (approximately 4.186 * T_fw_C in kJ/kg). When calculating heating duty inside a steam-trapped coil where condensate exits near saturation temperature, only the latent portion (x * h_fg) transfers to the process.</p>
+        <div class="table-wrap">
+          <table>
+            <caption class="skip-link">Saturated steam reference table (IAPWS-97 anchor values)</caption>
+            <thead><tr><th>Pressure (bar abs)</th><th>Pressure (bar gauge)</th><th>Saturation Temp (C)</th><th>Liquid hf (kJ/kg)</th><th>Latent hfg (kJ/kg)</th><th>Vapor hg (kJ/kg)</th></tr></thead>
+            <tbody><tr><td>1.013</td><td>0.00</td><td>100.0</td><td>419.1</td><td>2,256.5</td><td>2,675.6</td></tr><tr><td>2.0</td><td>0.99</td><td>120.2</td><td>504.7</td><td>2,201.5</td><td>2,706.2</td></tr><tr><td>4.0</td><td>2.99</td><td>143.6</td><td>604.7</td><td>2,133.4</td><td>2,738.1</td></tr><tr><td>6.0</td><td>4.99</td><td>158.8</td><td>670.5</td><td>2,085.6</td><td>2,756.1</td></tr><tr><td>10.0</td><td>8.99</td><td>179.9</td><td>762.5</td><td>2,014.6</td><td>2,777.1</td></tr><tr><td>15.0</td><td>13.99</td><td>198.3</td><td>844.6</td><td>1,946.4</td><td>2,791.0</td></tr><tr><td>20.0</td><td>18.99</td><td>212.4</td><td>908.5</td><td>1,889.8</td><td>2,798.3</td></tr><tr><td>40.0</td><td>38.99</td><td>250.4</td><td>1,087.4</td><td>1,713.4</td><td>2,800.8</td></tr><tr><td>60.0</td><td>58.99</td><td>275.6</td><td>1,213.9</td><td>1,570.7</td><td>2,784.6</td></tr><tr><td>100.0</td><td>98.99</td><td>311.0</td><td>1,408.1</td><td>1,317.4</td><td>2,725.5</td></tr></tbody>
+          </table>
+        </div><h2 id="examples">Worked engineering examples</h2>
+        <div class="worked-example">
+          <h3>Example 1: Sizing steam consumption for a 900 kW process reboiler</h3>
+          <ul><li>Given: A process heater requires 900 kW of thermal duty supplied by 7.0 barg saturated steam at 98 percent dryness (x = 0.98). Condensate leaves through a steam trap at saturation temperature.</li><li>Step 1 (Absolute pressure): P_abs = 7.0 + 1.01325 = 8.013 bar(a).</li><li>Step 2 (Properties): Saturation temperature is approximately 170.5 C, and latent heat hfg is approximately 2,047 kJ/kg.</li><li>Step 3 (Usable latent heat): With x = 0.98, effective latent heat is 0.98 * 2,047 = 2,006 kJ/kg.</li><li>Step 4 (Required steam flow): Mass flow m_dot = 900 kW / 2,006 kJ/kg = 0.4487 kg/s = 1,615 kg/h. Allowing a 10 percent warm-up and control margin indicates a nominal control valve capacity near 1,800 kg/h.</li></ul>
+        </div>
+        <div class="worked-example">
+          <h3>Example 2: Flash steam percentage from high-pressure condensate return</h3>
+          <ul><li>Given: Saturated condensate from a 10 bar(a) header (hf = 762.5 kJ/kg) drains into an atmospheric condensate receiver at 1.013 bar(a) (hf = 419.1 kJ/kg, hfg = 2,256.5 kJ/kg).</li><li>Step 1 (Excess sensible energy): Each kilogram of condensate releases 762.5 - 419.1 = 343.4 kJ/kg during adiabatic throttling across the trap.</li><li>Step 2 (Flash fraction): Flash % = (343.4 / 2,256.5) * 100 = 15.2 percent by mass.</li><li>Step 3 (Plant impact): Over 15 percent of the high-pressure condensate instantly flashes into low-pressure steam, justifying a flash vessel to recover low-pressure heating duty and prevent vent plume losses.</li></ul>
+        </div><h2 id="mistakes">Common steam engineering mistakes to avoid</h2>
+        <ul><li>Entering gauge pressure into an absolute-pressure table without adding local barometric pressure: Even at 3 barg, omitting 1.013 bar causes a 10 C saturation temperature error.</li><li>Using superheated steam for simple heat transfer thinking higher temperature improves duty: Superheated steam has a very low gas-side convective heat transfer coefficient until it desuperheats to saturation temperature. Desuperheating to near-saturation often increases real exchanger output.</li><li>Ignoring air and CO2 venting in steam spaces: Non-condensable gases lower the partial pressure of steam inside the coil, suppressing condensation temperature according to Dalton&#x27;s law and forming an insulating film on tube walls.</li><li>Sizing condensate return lines for liquid water volume alone: Two-phase flash steam occupies hundreds of times more volume than liquid condensate, causing high backpressure and water hammer if return headers are undersized.</li></ul>
+        <h2 id="faq">Frequently asked questions</h2>
+        <div class="faq-list">
+          <details class="faq-item">
+          <summary>Why does latent heat hfg decrease as steam pressure increases?</summary>
+          <p>At higher pressures, liquid molecules already carry more thermal energy (higher hf) and lie closer in density to vapor molecules. Less additional energy is required to break intermolecular bonds, until hfg reaches zero at the critical point (220.64 bar abs, 373.95 C).</p>
+        </details><details class="faq-item">
+          <summary>What is the difference between saturated steam and superheated steam?</summary>
+          <p>Saturated steam exists in thermodynamic equilibrium with boiling liquid at the exact saturation temperature for its pressure. Superheated steam has been heated above that saturation temperature, which is essential for steam turbines to prevent blade erosion but generally less effective for jacketed heating coils.</p>
+        </details><details class="faq-item">
+          <summary>How accurate is this calculator compared with full IAPWS-IF97 steam tables?</summary>
+          <p>Across the supported 0.1 to 100 bar(a) range, saturation temperature and enthalpy agree within approximately 0.2 to 0.6 percent of official IAPWS-IF97 tables, making it suitable for rapid field calculations and preliminary sizing.</p>
+        </details><details class="faq-item">
+          <summary>How does steam dryness fraction affect energy transfer?</summary>
+          <p>Suspended water droplets have already released their latent heat. A dryness fraction of 0.90 delivers 10 percent less condensing heat per kilogram of steam flow than dry saturated steam at x = 1.00.</p>
+        </details>
+        </div>
+        <div class="notice-box">
+          <strong>Engineering disclaimer:</strong> Results are intended for preliminary sizing, education, and field verification. Final equipment specifications and safety relief designs must be stamped by a licensed engineer using applicable ASME, API, ISO, or IEC project codes.
+        </div>
+      </article>
+      <aside class="article-sidebar" aria-label="Page contents and related calculators">
+        <div class="sidebar-section">
+          <p class="sidebar-title">On this page</p>
+          <ul class="sidebar-links">
+            <li><a href="#overview">Why saturated steam remains the standard industrial heating medium</a></li><li><a href="#equations">Enthalpy definitions and condensing duty equations</a></li><li><a href="#examples">Worked engineering examples</a></li><li><a href="#mistakes">Common steam engineering mistakes to avoid</a></li><li><a href="#faq">Frequently asked questions</a></li>
+          </ul>
+        </div>
+        <div class="sidebar-section">
+          <p class="sidebar-title">Related references</p>
+          <ul class="sidebar-links">
+            <li><a href="../heat-exchanger-lmtd/index.html">Heat Exchanger LMTD &amp; Duty</a></li><li><a href="../pipe-pressure-drop/index.html">Pipe Pressure Drop (Darcy-Weisbach)</a></li><li><a href="../control-valve-cv/index.html">Control Valve Cv &amp; Cavitation</a></li>
+          </ul>
+        </div>
+        <div class="sidebar-section">
+          <p class="sidebar-title">Verification</p>
+          <ul class="sidebar-links">
+            <li><a href="../../methodology/index.html">Equations &amp; QA standards</a></li>
+            <li><a href="../../contact/index.html">Report a formula issue</a></li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <strong>EngRefDesk</strong> &copy; 2026. Technical reference tools for preliminary engineering calculations.
+      </div>
+      <div class="footer-links">
+        <a href="../../about/index.html">About</a>
+        <a href="../../methodology/index.html">Methodology</a>
+        <a href="../../contact/index.html">Contact</a>
+        <a href="../../privacy-policy/index.html">Privacy Policy</a>
+        <a href="../../terms/index.html">Terms &amp; Disclaimer</a>
+      </div>
+    </div>
+  </footer>
+  <script src="../../assets/calculators.js" defer></script>
+</body>
+</html>

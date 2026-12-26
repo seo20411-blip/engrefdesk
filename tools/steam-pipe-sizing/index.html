@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Saturated Steam Pipe Sizing &amp; Velocity Calculator | EngRefDesk</title>
+  <meta name="description" content="Size saturated steam distribution headers and branch lines. Compute steam velocity, specific volume, recommended minimum pipe bore, and erosion/noise safety checks.">
+  <link rel="canonical" href="https://seo20411-blip.github.io/engrefdesk/tools/steam-pipe-sizing/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="EngRefDesk">
+  <meta property="og:title" content="Saturated Steam Pipe Sizing &amp; Velocity Calculator | EngRefDesk">
+  <meta property="og:description" content="Size saturated steam distribution headers and branch lines. Compute steam velocity, specific volume, recommended minimum pipe bore, and erosion/noise safety checks.">
+  <meta property="og:url" content="https://seo20411-blip.github.io/engrefdesk/tools/steam-pipe-sizing/">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%23164e9f'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='monospace' font-size='14' font-weight='700' fill='%23ffffff'%3EER%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/styles.css">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Saturated Steam Pipe Sizing & Velocity Calculator", "url": "https://seo20411-blip.github.io/engrefdesk/tools/steam-pipe-sizing/", "applicationCategory": "UtilityApplication", "operatingSystem": "All", "description": "Size saturated steam distribution headers and branch lines. Compute steam velocity, specific volume, recommended minimum pipe bore, and erosion/noise safety checks."}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Saturated Steam Pipe Sizing & Velocity Calculator", "description": "Size saturated steam distribution headers and branch lines. Compute steam velocity, specific volume, recommended minimum pipe bore, and erosion/noise safety checks.", "datePublished": "2026-12-27", "dateModified": "2026-12-27", "author": {"@type": "Organization", "name": "EngRefDesk Technical Editorial Team"}, "publisher": {"@type": "Organization", "name": "EngRefDesk"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why is the maximum velocity lower for saturated steam than for superheated steam?", "acceptedAnswer": {"@type": "Answer", "text": "Saturated steam always carries trace moisture droplets that erode steel elbows and valve seats at high speed. Superheated steam is dry gas without liquid impingement, permitting higher velocities up to 50 to 60 m/s."}}, {"@type": "Question", "name": "How does steam pressure affect required pipe diameter?", "acceptedAnswer": {"@type": "Answer", "text": "Higher pressure compresses steam to a smaller specific volume. Roughly doubling absolute steam pressure cuts volumetric flow in half and reduces required pipe internal diameter by about 30 percent."}}, {"@type": "Question", "name": "Should steam piping use Schedule 40 or Schedule 80 carbon steel?", "acceptedAnswer": {"@type": "Answer", "text": "Standard ASTM A106 Grade B Schedule 40 handles most plant saturated steam headers up to 20 to 30 barg cleanly, while Schedule 80 is often chosen for high-pressure headers, small threaded lines (<= DN 40) for mechanical rigidity, or corrosive condensate returns."}}, {"@type": "Question", "name": "Why does steam noise increase sharply above 40 m/s?", "acceptedAnswer": {"@type": "Answer", "text": "Turbulent aerodynamic noise scales roughly with the sixth to eighth power of gas velocity around bends and valves. Keeping saturated header velocity near 25 to 35 m/s keeps piping acoustic levels comfortable."}}]}</script>
+  
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../../index.html">
+        <span class="brand-mark" aria-hidden="true">ER</span>
+        <span>EngRefDesk</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a href="../../index.html" aria-current="page">Calculators</a>
+        <a href="../../methodology/index.html">Methodology</a>
+        <a href="../../about/index.html">About</a>
+        <a href="../../contact/index.html">Contact</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main-content">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="../../index.html">Home</a>
+      <span aria-hidden="true">/</span>
+      <span>Thermal &amp; Heat Transfer</span>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">Steam Pipe Sizing &amp; Velocity</span>
+    </nav>
+
+    <section class="page-intro">
+      <h1>Saturated Steam Pipe Sizing &amp; Velocity Calculator</h1>
+      <p class="intro-copy">Calculate saturated steam velocity inside steel piping from mass flow rate, gauge or absolute pressure, and internal pipe diameter, with automatic checks against industrial noise and erosion velocity limits.</p>
+      <p class="page-meta">Discipline: Thermal &amp; Heat Transfer | Reviewed by EngRefDesk Technical Editorial Team | Updated 2026-12-27</p>
+    </section>
+
+    <section class="calc-workspace" data-calc-id="steam-pipe-sizing" aria-label="Interactive calculator">
+      <form class="calc-form-panel" novalidate>
+        <div class="unit-segmented" role="radiogroup" aria-label="Unit system">
+          <label class="is-active"><input type="radio" name="unit" value="si" checked><span>SI Metric</span></label>
+          <label><input type="radio" name="unit" value="us"><span>US Customary</span></label>
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="inp-massFlow">
+            <span>Steam mass flow rate</span>
+            <span class="field-unit" data-unit-si="kg/h" data-unit-us="lb/h">kg/h</span>
+          </label>
+          <input id="inp-massFlow" name="massFlow" type="number" value="3500" step="50" min="10" required>
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="inp-pressure">
+            <span>Steam gauge pressure</span>
+            <span class="field-unit" data-unit-si="barg" data-unit-us="psig">barg</span>
+          </label>
+          <input id="inp-pressure" name="pressure" type="number" value="8.0" step="0.1" min="0" required>
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="inp-diameter">
+            <span>Internal pipe diameter (ID)</span>
+            <span class="field-unit" data-unit-si="mm" data-unit-us="in">mm</span>
+          </label>
+          <input id="inp-diameter" name="diameter" type="number" value="102.3" step="0.5" min="10" required>
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="inp-targetVel">
+            <span>Design target velocity</span>
+            <span class="field-unit" data-unit-si="m/s" data-unit-us="ft/s">m/s</span>
+          </label>
+          <input id="inp-targetVel" name="targetVel" type="number" value="25" step="1" min="5" required>
+        </div>
+        <div class="calc-actions">
+          <button type="submit" class="btn-primary">Recalculate</button>
+          <button type="button" class="btn-reset" data-calc-reset>Reset defaults</button>
+        </div>
+      </form>
+      <div class="calc-results-panel" aria-live="polite">
+        <div class="result-status" data-result-status>Computing engineering parameters...</div>
+        <div class="results-grid" data-results-grid></div>
+        <div class="svg-stage">
+          <div data-svg-container></div>
+          <p class="svg-caption" data-svg-caption></p>
+        </div>
+      </div>
+    </section>
+
+    <div class="article-layout">
+      <article class="prose">
+        <h2 id="overview">Why velocity limits govern saturated steam pipe sizing</h2>
+        <p>Sizing a steam line is fundamentally different from sizing a liquid water pipe because steam specific volume changes drastically with pressure. At 1.0 barg (2.01 bar abs), one kilogram of saturated steam occupies 0.88 cubic meters; at 10.0 barg (11.01 bar abs), that same kilogram shrinks to 0.177 cubic meters, five times smaller. Consequently, distributing steam at higher pressure permits smaller pipe diameters, lower insulation surface heat loss, and smaller capital piping cost, then stepping pressure down near the point of use with a pressure-reducing station.</p>
+        <p>If a saturated steam header is undersized, velocity exceeds 35 to 40 m/s (115 to 130 ft/s). High-velocity wet steam entrains condensate droplets off the bottom of the pipe wall and drives them into elbows, tees, and control valve plugs like microscopic bullets, causing rapid wire-drawing erosion, acoustic whistling above 85 dBA, and severe water hammer whenever slugs hit closed isolation valves.</p>
+        <p>Conversely, grossly oversizing a steam pipe raises radiant heat loss to ambient air, generates extra condensate along the run, and increases capital cost for pipe, flanges, valves, and mineral wool insulation. Standard engineering practice targets 15 to 25 m/s for wet low-pressure steam below 2 barg, 25 to 35 m/s for dry saturated distribution headers between 3 and 15 barg, and 35 to 50 m/s for dry superheated turbine leads where moisture droplets are absent.</p><h2 id="equations">Steam continuity equation and specific volume relation</h2>
+        <pre class="formula-box">P_abs = P_gauge + 1.01325 bar
+Q_vol (m3/s) = (m_dot_kg_h / 3600) * v_g(P_abs)
+v_steam (m/s) = Q_vol / (pi * D^2 / 4)
+D_min (m) = sqrt( (4 * Q_vol) / (pi * v_target) )</pre>
+        <p>To find steam velocity, convert mass flow rate (kg/h) into actual volumetric flow rate (m3/s) by multiplying by the specific volume of saturated steam v_g (m3/kg) at the operating absolute pressure. This calculator interpolates v_g logarithmically across IAPWS-97 saturated steam anchor points from 0.5 to 100 bar(a), mirroring the near-inverse relationship between pressure and specific volume.</p>
+        <p>Alongside the actual velocity inside the entered pipe bore, the tool directly solves the minimum internal diameter D_min needed to meet your chosen target velocity (default 25 m/s). Comparing D_min against standard ASME B36.10M Schedule 40 internal diameters lets you select the exact nominal pipe size in seconds.</p>
+        <p>On long steam distribution runs exceeding 150 to 200 meters, always check total pressure drop as well as velocity. A commonly used rule of thumb limits pressure gradient in saturated steam distribution mains to 0.05 to 0.15 bar per 100 meters so downstream equipment retains adequate saturation temperature without excessive pipe sizing.</p>
+        <div class="table-wrap">
+          <table>
+            <caption class="skip-link">Recommended saturated steam design velocity guidelines by service type</caption>
+            <thead><tr><th>Steam Service</th><th>Typical Pressure Range</th><th>Recommended Velocity (m/s)</th><th>Recommended Velocity (ft/s)</th></tr></thead>
+            <tbody><tr><td>Vacuum / exhaust steam</td><td>&lt; 0.5 barg</td><td>15 to 25 m/s</td><td>50 to 80 ft/s</td></tr><tr><td>Low-pressure wet heating mains</td><td>0.5 to 3 barg</td><td>18 to 25 m/s</td><td>60 to 80 ft/s</td></tr><tr><td>Medium-pressure saturated headers</td><td>3 to 15 barg</td><td>25 to 35 m/s</td><td>80 to 115 ft/s</td></tr><tr><td>High-pressure saturated boiler leads</td><td>15 to 40 barg</td><td>30 to 40 m/s</td><td>100 to 130 ft/s</td></tr><tr><td>Superheated steam turbine lines</td><td>&gt; 20 barg (dry)</td><td>40 to 60 m/s</td><td>130 to 200 ft/s</td></tr></tbody>
+          </table>
+        </div><h2 id="examples">Worked engineering examples</h2>
+        <div class="worked-example">
+          <h3>Example 1: Sizing a saturated steam header for 3,500 kg/h at 8.0 barg</h3>
+          <ul><li>Given: A utility boiler exports 3,500 kg/h of saturated steam at 8.0 barg (9.013 bar abs) through a DN 100 Schedule 40 line (ID = 102.3 mm). Target velocity is 25 m/s.</li><li>Step 1 (Specific volume): At 9.013 bar(a), saturated steam specific volume v_g is approximately 0.2145 m3/kg.</li><li>Step 2 (Volumetric flow): Q_vol = (3,500 / 3,600) * 0.2145 = 0.2085 m3/s.</li><li>Step 3 (Actual velocity): Area of 102.3 mm bore is 0.008219 m2, giving v = 0.2085 / 0.008219 = 25.37 m/s. DN 100 sits right at the 25 m/s sweet spot.</li><li>Step 4 (What if pressure drops to 3.0 barg?): At 4.013 bar(a), v_g doubles to 0.461 m3/kg, pushing velocity in the same DN 100 pipe up to 54.5 m/s (unacceptable). A DN 150 pipe (ID = 154.1 mm) would be required at 3.0 barg.</li></ul>
+        </div>
+        <div class="worked-example">
+          <h3>Example 2: Checking a pressure-reducing valve (PRV) downstream pipe expansion</h3>
+          <ul><li>Given: 2,000 kg/h of steam is reduced from 12 barg (v_g = 0.151 m3/kg) down to 3 barg (v_g = 0.461 m3/kg) across a PRV.</li><li>Step 1 (Upstream size at 25 m/s): Q_up = 0.084 m3/s -&gt; D_min = 65.4 mm -&gt; DN 80 pipe.</li><li>Step 2 (Downstream size at 25 m/s): Q_down = 0.256 m3/s -&gt; D_min = 114.2 mm -&gt; DN 125 or DN 150 pipe. Steam velocity triples across the PRV unless an eccentric reducer expands the downstream header immediately after the valve.</li></ul>
+        </div><h2 id="mistakes">Common steam piping design and installation mistakes</h2>
+        <ul><li>Forgetting eccentric reducers (flat on bottom) when expanding steam pipe size: Concentric reducers form a pocket that pools liquid condensate ahead of control valves and PRVs, causing destructive water hammer.</li><li>Omitting drip-leg steam traps every 30 to 50 meters and at every low point or vertical riser: Even well-insulated headers generate continuous condensation that must be drained cleanly to keep steam dry.</li><li>Taking branch connections from the bottom of a steam main: Always connect process take-offs from the top of the header so wet condensate running along the pipe floor is not swept into heat exchangers or turbines.</li><li>Overlooking thermal expansion loops: Carbon steel steam pipe at 180 C expands roughly 2.0 mm per meter of length (200 mm over a 100 m run). Anchors, guides, and expansion loops must absorb this movement safely.</li></ul>
+        <h2 id="faq">Frequently asked questions</h2>
+        <div class="faq-list">
+          <details class="faq-item">
+          <summary>Why is the maximum velocity lower for saturated steam than for superheated steam?</summary>
+          <p>Saturated steam always carries trace moisture droplets that erode steel elbows and valve seats at high speed. Superheated steam is dry gas without liquid impingement, permitting higher velocities up to 50 to 60 m/s.</p>
+        </details><details class="faq-item">
+          <summary>How does steam pressure affect required pipe diameter?</summary>
+          <p>Higher pressure compresses steam to a smaller specific volume. Roughly doubling absolute steam pressure cuts volumetric flow in half and reduces required pipe internal diameter by about 30 percent.</p>
+        </details><details class="faq-item">
+          <summary>Should steam piping use Schedule 40 or Schedule 80 carbon steel?</summary>
+          <p>Standard ASTM A106 Grade B Schedule 40 handles most plant saturated steam headers up to 20 to 30 barg cleanly, while Schedule 80 is often chosen for high-pressure headers, small threaded lines (&lt;= DN 40) for mechanical rigidity, or corrosive condensate returns.</p>
+        </details><details class="faq-item">
+          <summary>Why does steam noise increase sharply above 40 m/s?</summary>
+          <p>Turbulent aerodynamic noise scales roughly with the sixth to eighth power of gas velocity around bends and valves. Keeping saturated header velocity near 25 to 35 m/s keeps piping acoustic levels comfortable.</p>
+        </details>
+        </div>
+        <div class="notice-box">
+          <strong>Engineering disclaimer:</strong> Results are intended for preliminary sizing, education, and field verification. Final equipment specifications and safety relief designs must be stamped by a licensed engineer using applicable ASME, API, ISO, or IEC project codes.
+        </div>
+      </article>
+      <aside class="article-sidebar" aria-label="Page contents and related calculators">
+        <div class="sidebar-section">
+          <p class="sidebar-title">On this page</p>
+          <ul class="sidebar-links">
+            <li><a href="#overview">Why velocity limits govern saturated steam pipe sizing</a></li><li><a href="#equations">Steam continuity equation and specific volume relation</a></li><li><a href="#examples">Worked engineering examples</a></li><li><a href="#mistakes">Common steam piping design and installation mistakes</a></li><li><a href="#faq">Frequently asked questions</a></li>
+          </ul>
+        </div>
+        <div class="sidebar-section">
+          <p class="sidebar-title">Related references</p>
+          <ul class="sidebar-links">
+            <li><a href="../saturated-steam-properties/index.html">Saturated Steam Properties</a></li><li><a href="../pipe-pressure-drop/index.html">Pipe Pressure Drop (Darcy-Weisbach)</a></li><li><a href="../heat-exchanger-lmtd/index.html">Heat Exchanger LMTD &amp; Duty</a></li>
+          </ul>
+        </div>
+        <div class="sidebar-section">
+          <p class="sidebar-title">Verification</p>
+          <ul class="sidebar-links">
+            <li><a href="../../methodology/index.html">Equations &amp; QA standards</a></li>
+            <li><a href="../../contact/index.html">Report a formula issue</a></li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <strong>EngRefDesk</strong> &copy; 2026. Technical reference tools for preliminary engineering calculations.
+      </div>
+      <div class="footer-links">
+        <a href="../../about/index.html">About</a>
+        <a href="../../methodology/index.html">Methodology</a>
+        <a href="../../contact/index.html">Contact</a>
+        <a href="../../privacy-policy/index.html">Privacy Policy</a>
+        <a href="../../terms/index.html">Terms &amp; Disclaimer</a>
+      </div>
+    </div>
+  </footer>
+  <script src="../../assets/calculators.js" defer></script>
+</body>
+</html>

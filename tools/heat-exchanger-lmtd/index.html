@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Heat Exchanger LMTD &amp; Thermal Duty Calculator | EngRefDesk</title>
+  <meta name="description" content="Compute Log Mean Temperature Difference (LMTD), counter-flow vs parallel-flow profiles, Ft correction factor, and heat duty Q = U * A * Ft * LMTD.">
+  <link rel="canonical" href="https://seo20411-blip.github.io/engrefdesk/tools/heat-exchanger-lmtd/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="EngRefDesk">
+  <meta property="og:title" content="Heat Exchanger LMTD &amp; Thermal Duty Calculator | EngRefDesk">
+  <meta property="og:description" content="Compute Log Mean Temperature Difference (LMTD), counter-flow vs parallel-flow profiles, Ft correction factor, and heat duty Q = U * A * Ft * LMTD.">
+  <meta property="og:url" content="https://seo20411-blip.github.io/engrefdesk/tools/heat-exchanger-lmtd/">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%23164e9f'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='monospace' font-size='14' font-weight='700' fill='%23ffffff'%3EER%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/styles.css">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Heat Exchanger LMTD & Thermal Duty Calculator", "url": "https://seo20411-blip.github.io/engrefdesk/tools/heat-exchanger-lmtd/", "applicationCategory": "UtilityApplication", "operatingSystem": "All", "description": "Compute Log Mean Temperature Difference (LMTD), counter-flow vs parallel-flow profiles, Ft correction factor, and heat duty Q = U * A * Ft * LMTD."}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Heat Exchanger LMTD & Thermal Duty Calculator", "description": "Compute Log Mean Temperature Difference (LMTD), counter-flow vs parallel-flow profiles, Ft correction factor, and heat duty Q = U * A * Ft * LMTD.", "datePublished": "2026-12-27", "dateModified": "2026-12-27", "author": {"@type": "Organization", "name": "EngRefDesk Technical Editorial Team"}, "publisher": {"@type": "Organization", "name": "EngRefDesk"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why does the calculator show a temperature cross error?", "acceptedAnswer": {"@type": "Answer", "text": "A temperature cross occurs when the cold fluid temperature meets or exceeds the hot fluid temperature at either end of the exchanger (dT1 <= 0 or dT2 <= 0), which violates the Second Law of Thermodynamics for a single exchanger pass."}}, {"@type": "Question", "name": "When is the correction factor Ft equal to 1.0?", "acceptedAnswer": {"@type": "Answer", "text": "Ft equals 1.0 for pure single-pass counter-flow, pure parallel-flow, and any exchanger where one fluid undergoes isothermal phase change such as pure condensing steam or boiling refrigerant."}}, {"@type": "Question", "name": "What is the difference between the LMTD method and the epsilon-NTU method?", "acceptedAnswer": {"@type": "Answer", "text": "Both methods solve the exact same heat transfer physics. LMTD is direct when all four inlet and outlet temperatures are known. The epsilon-NTU method avoids iteration when only inlet temperatures, flow rates, and installed surface area are known."}}, {"@type": "Question", "name": "How do I convert U from W/(m2*K) to BTU/(h*ft2*F)?", "acceptedAnswer": {"@type": "Answer", "text": "Divide W/(m2*K) by 5.678263 to obtain BTU/(h*ft2*F). For example, 850 W/(m2*K) equals 149.7 BTU/(h*ft2*F)."}}]}</script>
+  
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../../index.html">
+        <span class="brand-mark" aria-hidden="true">ER</span>
+        <span>EngRefDesk</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a href="../../index.html" aria-current="page">Calculators</a>
+        <a href="../../methodology/index.html">Methodology</a>
+        <a href="../../about/index.html">About</a>
+        <a href="../../contact/index.html">Contact</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main-content">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="../../index.html">Home</a>
+      <span aria-hidden="true">/</span>
+      <span>Thermal &amp; Heat Transfer</span>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">Heat Exchanger LMTD &amp; Duty</span>
+    </nav>
+
+    <section class="page-intro">
+      <h1>Heat Exchanger LMTD &amp; Thermal Duty Calculator</h1>
+      <p class="intro-copy">Calculate uncorrected and corrected Log Mean Temperature Difference (LMTD), verify terminal temperature approaches, and estimate exchanger heat transfer duty for counter-flow and parallel-flow configurations.</p>
+      <p class="page-meta">Discipline: Thermal &amp; Heat Transfer | Reviewed by EngRefDesk Technical Editorial Team | Updated 2026-12-27</p>
+    </section>
+
+    <section class="calc-workspace" data-calc-id="heat-exchanger-lmtd" aria-label="Interactive calculator">
+      <form class="calc-form-panel" novalidate>
+        <div class="unit-segmented" role="radiogroup" aria-label="Unit system">
+          <label class="is-active"><input type="radio" name="unit" value="si" checked><span>SI Metric</span></label>
+          <label><input type="radio" name="unit" value="us"><span>US Customary</span></label>
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="inp-flowMode">
+            <span>Flow arrangement</span>
+            <span class="field-unit" data-unit-si="Mode" data-unit-us="Mode">Mode</span>
+          </label>
+          <select id="inp-flowMode" name="flowMode">
+            <option value="counter" selected>Counter-flow</option>
+            <option value="parallel">Parallel-flow</option>
+          </select>
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="inp-thIn">
+            <span>Hot fluid inlet temperature</span>
+            <span class="field-unit" data-unit-si="C" data-unit-us="F">C</span>
+          </label>
+          <input id="inp-thIn" name="thIn" type="number" value="110" step="0.5" required>
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="inp-thOut">
+            <span>Hot fluid outlet temperature</span>
+            <span class="field-unit" data-unit-si="C" data-unit-us="F">C</span>
+          </label>
+          <input id="inp-thOut" name="thOut" type="number" value="65" step="0.5" required>
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="inp-tcIn">
+            <span>Cold fluid inlet temperature</span>
+            <span class="field-unit" data-unit-si="C" data-unit-us="F">C</span>
+          </label>
+          <input id="inp-tcIn" name="tcIn" type="number" value="25" step="0.5" required>
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="inp-tcOut">
+            <span>Cold fluid outlet temperature</span>
+            <span class="field-unit" data-unit-si="C" data-unit-us="F">C</span>
+          </label>
+          <input id="inp-tcOut" name="tcOut" type="number" value="55" step="0.5" required>
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="inp-uVal">
+            <span>Overall heat transfer coeff (U)</span>
+            <span class="field-unit" data-unit-si="W/(m2*K)" data-unit-us="BTU/(h*ft2*F)">W/(m2*K)</span>
+          </label>
+          <input id="inp-uVal" name="uVal" type="number" value="850" step="10" min="1" required>
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="inp-area">
+            <span>Heat transfer surface area (A)</span>
+            <span class="field-unit" data-unit-si="m2" data-unit-us="ft2">m2</span>
+          </label>
+          <input id="inp-area" name="area" type="number" value="24" step="0.5" min="0.1" required>
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="inp-ftFactor">
+            <span>Multipass correction factor (Ft)</span>
+            <span class="field-unit" data-unit-si="0.50 to 1.00" data-unit-us="0.50 to 1.00">0.50 to 1.00</span>
+          </label>
+          <input id="inp-ftFactor" name="ftFactor" type="number" value="0.92" step="0.01" min="0.5" max="1.0" required>
+        </div>
+        <div class="calc-actions">
+          <button type="submit" class="btn-primary">Recalculate</button>
+          <button type="button" class="btn-reset" data-calc-reset>Reset defaults</button>
+        </div>
+      </form>
+      <div class="calc-results-panel" aria-live="polite">
+        <div class="result-status" data-result-status>Computing engineering parameters...</div>
+        <div class="results-grid" data-results-grid></div>
+        <div class="svg-stage">
+          <div data-svg-container></div>
+          <p class="svg-caption" data-svg-caption></p>
+        </div>
+      </div>
+    </section>
+
+    <div class="article-layout">
+      <article class="prose">
+        <h2 id="overview">How LMTD governs heat exchanger sizing and field diagnostics</h2>
+        <p>The Log Mean Temperature Difference (LMTD) is the true thermodynamic driving force for steady-state sensible heat transfer between two flowing streams separated by a tube wall or plate. Because the temperature difference between the hot and cold fluids varies continuously along the exchanger length, taking a simple arithmetic average overestimates heat transfer whenever the ratio of terminal temperature differences exceeds 1.5.</p>
+        <p>Engineers use the LMTD method in two main ways. During initial equipment design, process temperatures and heat duty Q are known from energy balance, and the required heat transfer surface area A = Q / (U * Ft * LMTD) is solved. During plant troubleshooting, the installed area A is fixed, and measuring the four terminal temperatures lets operations engineers back-calculate the apparent overall heat transfer coefficient U_actual = Q / (A * Ft * LMTD). A progressive drop in U_actual over weeks or months provides quantitative proof of tube-side scaling, shell-side fouling, or non-condensable gas blanketing.</p>
+        <p>Counter-flow operation is almost always preferred over parallel-flow operation for industrial exchangers. In counter-flow, the cold outlet temperature can exceed the hot outlet temperature, enabling closer thermal recovery and a higher LMTD for the same process conditions. Parallel-flow is restricted to specialized cases where tube wall temperature must stay capped to prevent polymer coking or thermal degradation of heat-sensitive fluids.</p><h2 id="equations">LMTD equations, special cases, and the Ft correction factor</h2>
+        <pre class="formula-box">LMTD = (dT1 - dT2) / ln(dT1 / dT2)
+Q = U * A * Ft * LMTD
+Counter-flow: dT1 = Th,in - Tc,out,   dT2 = Th,out - Tc,in
+Parallel-flow: dT1 = Th,in - Tc,in,   dT2 = Th,out - Tc,out</pre>
+        <p>When dT1 and dT2 are exactly equal, such as in a balanced counter-flow exchanger where both streams have identical heat capacity rates (m_dot * Cp), the natural logarithm expression produces a 0/0 indeterminate form. Applying L&#x27;Hopital&#x27;s rule confirms that LMTD simplifies directly to dT1. This calculator detects near-equal terminal differences automatically to maintain numerical stability.</p>
+        <p>In practical shell-and-tube heat exchangers with one shell pass and two or more tube passes (TEMA 1-2 or 1-4 designs), part of the bundle operates in parallel flow and part operates in counter flow. To account for this deviation from pure counter-flow, the uncorrected counter-flow LMTD is multiplied by the Bowman-Mueller-Nagle geometry correction factor Ft (always &lt;= 1.0). For pure counter-flow double-pipe exchangers, plate heat exchangers with equal passes, or isothermal phase change (condensing steam or boiling pure liquid), Ft equals 1.0.</p>
+        <p>A classic design rule across TEMA and chemical process standards is that Ft should remain at or above 0.75 to 0.80. Below Ft = 0.75, the correction curve drops almost vertically, meaning small changes in flow rate or fouling cause severe performance collapse and temperature cross. When a single 1-2 shell yields Ft &lt; 0.75, engineers place two shells in series (2-4 arrangement) or switch to a counter-flow plate exchanger.</p>
+        <div class="table-wrap">
+          <table>
+            <caption class="skip-link">Typical overall heat transfer coefficient (U) design ranges for fouled service</caption>
+            <thead><tr><th>Hot Fluid</th><th>Cold Fluid</th><th>Typical U (W/(m2*K))</th><th>Typical U (BTU/(h*ft2*F))</th></tr></thead>
+            <tbody><tr><td>Condensing steam</td><td>Boiler feedwater / process water</td><td>1,500 to 3,500</td><td>260 to 620</td></tr><tr><td>Condensing steam</td><td>Light hydrocarbon / light oil</td><td>450 to 900</td><td>80 to 160</td></tr><tr><td>Water</td><td>Water (shell &amp; tube)</td><td>800 to 1,500</td><td>140 to 265</td></tr><tr><td>Water</td><td>Water (gasketed plate HX)</td><td>2,500 to 5,500</td><td>440 to 970</td></tr><tr><td>Light organic / solvent</td><td>Cooling water</td><td>400 to 800</td><td>70 to 140</td></tr><tr><td>Heavy fuel oil / lube oil</td><td>Cooling water</td><td>120 to 320</td><td>21 to 56</td></tr><tr><td>Compressed air / process gas</td><td>Cooling water</td><td>80 to 250</td><td>14 to 44</td></tr></tbody>
+          </table>
+        </div><h2 id="examples">Worked engineering examples</h2>
+        <div class="worked-example">
+          <h3>Example 1: Shell-and-tube process water cooler (counter-flow)</h3>
+          <ul><li>Given: Hot process water cools from 110 C to 65 C against cooling water warming from 25 C to 55 C. The installed 1-2 shell-and-tube exchanger has A = 24 m2, fouled overall U = 850 W/(m2*K), and Ft = 0.92.</li><li>Step 1 (Terminal differences): dT1 = 110 - 55 = 55 C. dT2 = 65 - 25 = 40 C.</li><li>Step 2 (Uncorrected LMTD): LMTD = (55 - 40) / ln(55 / 40) = 15 / 0.31845 = 47.10 C.</li><li>Step 3 (Corrected LMTD): Effective LMTD = 0.92 * 47.10 = 43.33 C.</li><li>Step 4 (Thermal duty): Q = 850 * 24 * 43.33 / 1000 = 884.0 kW (3.016 MMBtu/h). If measured cooling water flow and delta-T only absorb 650 kW, the apparent U has fallen to 625 W/(m2*K), signaling tube cleaning is overdue.</li></ul>
+        </div>
+        <div class="worked-example">
+          <h3>Example 2: Steam-heated feedwater preheater (isothermal condensing)</h3>
+          <ul><li>Given: Saturated steam condenses isothermally at 158.8 C (6 bar abs) on the shell side while heating boiler makeup water from 25 C to 105 C. Because the hot side stays at constant temperature, Ft = 1.0.</li><li>Step 1 (Terminal differences): dT1 = 158.8 - 105 = 53.8 C. dT2 = 158.8 - 25 = 133.8 C.</li><li>Step 2 (LMTD): LMTD = (133.8 - 53.8) / ln(133.8 / 53.8) = 80.0 / 0.9111 = 87.81 C.</li><li>Step 3 (Comparison with arithmetic mean): Simple average would give (53.8 + 133.8) / 2 = 93.8 C, an overestimate of nearly 7 percent that would undersize the exchanger surface area.</li></ul>
+        </div><h2 id="mistakes">Common heat exchanger calculation mistakes</h2>
+        <ul><li>Applying a single LMTD across combined desuperheating, condensing, and subcooling zones: When steam enters superheated and leaves as subcooled condensate, U and Cp change sharply across zones. Split the duty into separate zones and sum the required areas.</li><li>Ignoring fouling resistance Rf: Clean tube U values can be 40 to 100 percent higher than end-of-run fouled U values. Always check the overall fouling allowance (1/U_fouled = 1/U_clean + Rf_i + Rf_o) against TEMA tables.</li><li>Checking LMTD without verifying the energy balance Q_hot = Q_cold: Before trusting field thermometer readings, verify m_h * Cp_h * (Th,in - Th,out) agrees within 5 percent of m_c * Cp_c * (Tc,out - Tc,in). Larger discrepancies usually point to a drifted RTD sensor or an uncalibrated flowmeter.</li><li>Assuming parallel flow and counter flow can achieve the same outlet temperature: In parallel flow, Tc,out can never exceed Th,out, creating a hard physical ceiling on heat recovery.</li></ul>
+        <h2 id="faq">Frequently asked questions</h2>
+        <div class="faq-list">
+          <details class="faq-item">
+          <summary>Why does the calculator show a temperature cross error?</summary>
+          <p>A temperature cross occurs when the cold fluid temperature meets or exceeds the hot fluid temperature at either end of the exchanger (dT1 &lt;= 0 or dT2 &lt;= 0), which violates the Second Law of Thermodynamics for a single exchanger pass.</p>
+        </details><details class="faq-item">
+          <summary>When is the correction factor Ft equal to 1.0?</summary>
+          <p>Ft equals 1.0 for pure single-pass counter-flow, pure parallel-flow, and any exchanger where one fluid undergoes isothermal phase change such as pure condensing steam or boiling refrigerant.</p>
+        </details><details class="faq-item">
+          <summary>What is the difference between the LMTD method and the epsilon-NTU method?</summary>
+          <p>Both methods solve the exact same heat transfer physics. LMTD is direct when all four inlet and outlet temperatures are known. The epsilon-NTU method avoids iteration when only inlet temperatures, flow rates, and installed surface area are known.</p>
+        </details><details class="faq-item">
+          <summary>How do I convert U from W/(m2*K) to BTU/(h*ft2*F)?</summary>
+          <p>Divide W/(m2*K) by 5.678263 to obtain BTU/(h*ft2*F). For example, 850 W/(m2*K) equals 149.7 BTU/(h*ft2*F).</p>
+        </details>
+        </div>
+        <div class="notice-box">
+          <strong>Engineering disclaimer:</strong> Results are intended for preliminary sizing, education, and field verification. Final equipment specifications and safety relief designs must be stamped by a licensed engineer using applicable ASME, API, ISO, or IEC project codes.
+        </div>
+      </article>
+      <aside class="article-sidebar" aria-label="Page contents and related calculators">
+        <div class="sidebar-section">
+          <p class="sidebar-title">On this page</p>
+          <ul class="sidebar-links">
+            <li><a href="#overview">How LMTD governs heat exchanger sizing and field diagnostics</a></li><li><a href="#equations">LMTD equations, special cases, and the Ft correction factor</a></li><li><a href="#examples">Worked engineering examples</a></li><li><a href="#mistakes">Common heat exchanger calculation mistakes</a></li><li><a href="#faq">Frequently asked questions</a></li>
+          </ul>
+        </div>
+        <div class="sidebar-section">
+          <p class="sidebar-title">Related references</p>
+          <ul class="sidebar-links">
+            <li><a href="../saturated-steam-properties/index.html">Saturated Steam Properties</a></li><li><a href="../pipe-pressure-drop/index.html">Pipe Pressure Drop (Darcy-Weisbach)</a></li><li><a href="../pump-power-efficiency/index.html">Centrifugal Pump Power &amp; BHP</a></li>
+          </ul>
+        </div>
+        <div class="sidebar-section">
+          <p class="sidebar-title">Verification</p>
+          <ul class="sidebar-links">
+            <li><a href="../../methodology/index.html">Equations &amp; QA standards</a></li>
+            <li><a href="../../contact/index.html">Report a formula issue</a></li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <strong>EngRefDesk</strong> &copy; 2026. Technical reference tools for preliminary engineering calculations.
+      </div>
+      <div class="footer-links">
+        <a href="../../about/index.html">About</a>
+        <a href="../../methodology/index.html">Methodology</a>
+        <a href="../../contact/index.html">Contact</a>
+        <a href="../../privacy-policy/index.html">Privacy Policy</a>
+        <a href="../../terms/index.html">Terms &amp; Disclaimer</a>
+      </div>
+    </div>
+  </footer>
+  <script src="../../assets/calculators.js" defer></script>
+</body>
+</html>

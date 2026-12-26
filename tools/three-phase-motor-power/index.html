@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Three-Phase AC Motor kW, HP, Amps &amp; Power Factor Calculator | EngRefDesk</title>
+  <meta name="description" content="Convert between three-phase AC motor shaft kW/HP, line current (FLA), real power (kW), apparent power (kVA), and reactive power (kVAR) with power triangle visualization.">
+  <link rel="canonical" href="https://seo20411-blip.github.io/engrefdesk/tools/three-phase-motor-power/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="EngRefDesk">
+  <meta property="og:title" content="Three-Phase AC Motor kW, HP, Amps &amp; Power Factor Calculator | EngRefDesk">
+  <meta property="og:description" content="Convert between three-phase AC motor shaft kW/HP, line current (FLA), real power (kW), apparent power (kVA), and reactive power (kVAR) with power triangle visualization.">
+  <meta property="og:url" content="https://seo20411-blip.github.io/engrefdesk/tools/three-phase-motor-power/">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%23164e9f'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='monospace' font-size='14' font-weight='700' fill='%23ffffff'%3EER%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/styles.css">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Three-Phase AC Motor kW, HP, Amps & Power Factor Calculator", "url": "https://seo20411-blip.github.io/engrefdesk/tools/three-phase-motor-power/", "applicationCategory": "UtilityApplication", "operatingSystem": "All", "description": "Convert between three-phase AC motor shaft kW/HP, line current (FLA), real power (kW), apparent power (kVA), and reactive power (kVAR) with power triangle visualization."}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Three-Phase AC Motor kW, HP, Amps & Power Factor Calculator", "description": "Convert between three-phase AC motor shaft kW/HP, line current (FLA), real power (kW), apparent power (kVA), and reactive power (kVAR) with power triangle visualization.", "datePublished": "2026-12-27", "dateModified": "2026-12-27", "author": {"@type": "Organization", "name": "EngRefDesk Technical Editorial Team"}, "publisher": {"@type": "Organization", "name": "EngRefDesk"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why does a 480 V motor draw fewer amps than a 400 V motor of the same kW?", "acceptedAnswer": {"@type": "Answer", "text": "Power equals sqrt(3) * V * I * PF. At higher line voltage, less current is needed to deliver the same kW, allowing smaller copper conductors and lower cable voltage drop."}}, {"@type": "Question", "name": "How does motor load affect power factor?", "acceptedAnswer": {"@type": "Answer", "text": "Magnetizing current stays nearly constant regardless of shaft torque. When a motor runs below 50 percent load, real kW drops while reactive kVAR stays high, pulling power factor down sharply."}}, {"@type": "Question", "name": "Can I use this calculator for a VFD-driven motor?", "acceptedAnswer": {"@type": "Answer", "text": "Use it on the VFD input side with input voltage and true input power factor (typically 0.94 to 0.97 for modern 6-pulse drives with DC chokes). On the VFD output side, voltage and frequency vary with speed, so standard sinusoidal clamp meters can misread PWM waveforms."}}, {"@type": "Question", "name": "What is the relationship between kW, kVA, and kVAR?", "acceptedAnswer": {"@type": "Answer", "text": "They form a right triangle: kVA^2 = kW^2 + kVAR^2, and Power Factor equals kW / kVA. Real kW performs mechanical work while kVAR sustains magnetic fields."}}]}</script>
+  
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../../index.html">
+        <span class="brand-mark" aria-hidden="true">ER</span>
+        <span>EngRefDesk</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a href="../../index.html" aria-current="page">Calculators</a>
+        <a href="../../methodology/index.html">Methodology</a>
+        <a href="../../about/index.html">About</a>
+        <a href="../../contact/index.html">Contact</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main-content">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="../../index.html">Home</a>
+      <span aria-hidden="true">/</span>
+      <span>Electrical &amp; Motors</span>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">3-Phase Motor Power &amp; Amps</span>
+    </nav>
+
+    <section class="page-intro">
+      <h1>Three-Phase AC Motor kW, HP, Amps &amp; Power Factor Calculator</h1>
+      <p class="intro-copy">Calculate balanced three-phase induction motor full-load current (FLA), electrical input kW, mechanical shaft output kW/HP, apparent kVA, and reactive kVAR with a live AC power triangle.</p>
+      <p class="page-meta">Discipline: Electrical &amp; Motors | Reviewed by EngRefDesk Technical Editorial Team | Updated 2026-12-27</p>
+    </section>
+
+    <section class="calc-workspace" data-calc-id="three-phase-motor-power" aria-label="Interactive calculator">
+      <form class="calc-form-panel" novalidate>
+        
+        <div class="field-group">
+          <label class="field-label" for="inp-calcMode">
+            <span>Calculation direction</span>
+            <span class="field-unit" data-unit-si="Mode" data-unit-us="Mode">Mode</span>
+          </label>
+          <select id="inp-calcMode" name="calcMode">
+            <option value="from_power" selected>From shaft power -&gt; Line Amps</option>
+            <option value="from_amps">From measured Amps -&gt; Power</option>
+          </select>
+        </div>
+        <div class="field-group" data-show-when="from_power">
+          <label class="field-label" for="inp-powerUnit">
+            <span>Shaft power input unit</span>
+            <span class="field-unit" data-unit-si="Unit" data-unit-us="Unit">Unit</span>
+          </label>
+          <select id="inp-powerUnit" name="powerUnit">
+            <option value="kw" selected>Kilowatts (kW)</option>
+            <option value="hp">Horsepower (HP)</option>
+          </select>
+        </div>
+        <div class="field-group" data-show-when="from_power">
+          <label class="field-label" for="inp-shaftPower">
+            <span>Mechanical shaft power</span>
+            <span class="field-unit" data-unit-si="kW or HP" data-unit-us="kW or HP">kW or HP</span>
+          </label>
+          <input id="inp-shaftPower" name="shaftPower" type="number" value="37" step="0.5" min="0.1" required>
+        </div>
+        <div class="field-group" data-show-when="from_amps">
+          <label class="field-label" for="inp-current">
+            <span>Measured line current</span>
+            <span class="field-unit" data-unit-si="Amps (A)" data-unit-us="Amps (A)">Amps (A)</span>
+          </label>
+          <input id="inp-current" name="current" type="number" value="66" step="0.5" min="0.1" required>
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="inp-voltage">
+            <span>Line-to-line voltage (V_LL)</span>
+            <span class="field-unit" data-unit-si="Volts (V)" data-unit-us="Volts (V)">Volts (V)</span>
+          </label>
+          <input id="inp-voltage" name="voltage" type="number" value="400" step="1" min="100" required>
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="inp-pf">
+            <span>Power factor (cos phi)</span>
+            <span class="field-unit" data-unit-si="0.30 to 1.00" data-unit-us="0.30 to 1.00">0.30 to 1.00</span>
+          </label>
+          <input id="inp-pf" name="pf" type="number" value="0.86" step="0.01" min="0.3" max="1.0" required>
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="inp-eff">
+            <span>Motor efficiency</span>
+            <span class="field-unit" data-unit-si="%" data-unit-us="%">%</span>
+          </label>
+          <input id="inp-eff" name="eff" type="number" value="93.5" step="0.1" min="40" max="99" required>
+        </div>
+        <div class="calc-actions">
+          <button type="submit" class="btn-primary">Recalculate</button>
+          <button type="button" class="btn-reset" data-calc-reset>Reset defaults</button>
+        </div>
+      </form>
+      <div class="calc-results-panel" aria-live="polite">
+        <div class="result-status" data-result-status>Computing engineering parameters...</div>
+        <div class="results-grid" data-results-grid></div>
+        <div class="svg-stage">
+          <div data-svg-container></div>
+          <p class="svg-caption" data-svg-caption></p>
+        </div>
+      </div>
+    </section>
+
+    <div class="article-layout">
+      <article class="prose">
+        <h2 id="overview">Why mechanical nameplate rating differs from electrical power drawn</h2>
+        <p>One of the most frequent sources of confusion on plant floors is that an electric motor nameplate specifies mechanical shaft output power (in kW or HP), not electrical input power. A 37 kW induction motor operating at 93.5 percent efficiency delivers 37.0 kW to the driven pump or fan shaft while drawing 39.57 kW of real electrical power from the motor control center. The 2.57 kW difference is dissipated inside the motor frame as stator copper heat, rotor slip losses, iron core hysteresis, and cooling fan windage.</p>
+        <p>In addition to real working power (kW), AC induction motors require magnetizing current to establish the rotating magnetic field across the air gap. That magnetizing current is 90 degrees out of phase with line voltage and creates reactive power (kVAR). The vector sum of real power (kW) and reactive power (kVAR) is apparent power (kVA), which directly sets the line current flowing through feeders, contactors, thermal overload relays, and upstream transformers.</p>
+        <p>Measuring clamp-meter line current alone gives an immediate health check on rotating machinery, but only when interpreted alongside actual line voltage and load-dependent power factor. A lightly loaded motor running at 30 percent of rated torque still draws full magnetizing current, causing power factor to drop from 0.86 down toward 0.55 to 0.65. Assuming a fixed nameplate power factor on a lightly loaded motor significantly overestimates true shaft load.</p><h2 id="equations">Balanced three-phase power and current formulas</h2>
+        <pre class="formula-box">P_elec (kW) = (sqrt(3) * V_LL * I_L * PF) / 1000
+P_shaft (kW) = P_elec * eta_motor
+I_L (A) = (P_shaft_kW * 1000) / (sqrt(3) * V_LL * PF * eta_motor)
+S (kVA) = P_elec / PF,   Q (kVAR) = sqrt(S^2 - P_elec^2)</pre>
+        <p>The factor sqrt(3) (approximately 1.73205) arises from the 120-degree phase displacement of a balanced three-phase supply, whether the motor windings are connected in delta or wye internally. Always enter the line-to-line RMS voltage (for example 400 V in Europe and Asia, 380 V or 440 V in industrial grids, 480 V in North America, or 6,600 V for medium-voltage drives), never the line-to-neutral phase voltage.</p>
+        <p>When converting between metric kilowatts and mechanical horsepower, use 1 mechanical HP = 0.7457 kW (745.7 W). Note that IEC motor ratings are standardized in kW (such as 15, 18.5, 22, 30, 37, 45, 55, 75 kW), whereas NEMA motor ratings are standardized in HP (such as 20, 25, 30, 40, 50, 60, 75, 100 HP). For branch circuit breaker and cable sizing under NEC Article 430 or IEC 60364, always verify code tables and voltage drop limits in addition to steady-state running current.</p>
+        <p>The power triangle diagram in the calculator illustrates how improving power factor shrinks apparent kVA and line current for the same real kW load. Adding power factor correction capacitors at the motor bus or substation supplies local reactive kVAR so upstream cables and transformers carry less current and incur lower I^2*R distribution losses.</p>
+        <div class="table-wrap">
+          <table>
+            <caption class="skip-link">Typical 4-pole IE3 three-phase induction motor reference benchmarks (full load)</caption>
+            <thead><tr><th>Rated Output (kW / HP)</th><th>Typical IE3 Efficiency</th><th>Typical Power Factor</th><th>Approx. FLA at 400 V</th><th>Approx. FLA at 480 V</th></tr></thead>
+            <tbody><tr><td>7.5 kW (10 HP)</td><td>90.4%</td><td>0.84</td><td>14.3 A</td><td>11.9 A</td></tr><tr><td>15 kW (20 HP)</td><td>92.1%</td><td>0.85</td><td>27.7 A</td><td>23.1 A</td></tr><tr><td>22 kW (30 HP)</td><td>93.0%</td><td>0.86</td><td>39.7 A</td><td>33.1 A</td></tr><tr><td>37 kW (50 HP)</td><td>93.9%</td><td>0.86</td><td>66.1 A</td><td>55.1 A</td></tr><tr><td>55 kW (75 HP)</td><td>94.6%</td><td>0.87</td><td>96.5 A</td><td>80.4 A</td></tr><tr><td>75 kW (100 HP)</td><td>95.0%</td><td>0.88</td><td>129.5 A</td><td>107.9 A</td></tr><tr><td>110 kW (150 HP)</td><td>95.4%</td><td>0.88</td><td>189.2 A</td><td>157.7 A</td></tr></tbody>
+          </table>
+        </div><h2 id="examples">Worked engineering examples</h2>
+        <div class="worked-example">
+          <h3>Example 1: Calculating full-load current for a 37 kW IEC motor at 400 V</h3>
+          <ul><li>Given: A 37 kW four-pole motor runs on a 400 V, 50 Hz three-phase supply with full-load efficiency 93.5 percent and power factor 0.86.</li><li>Step 1 (Electrical input power): P_elec = 37 / 0.935 = 39.57 kW.</li><li>Step 2 (Apparent power): S = 39.57 / 0.86 = 46.01 kVA.</li><li>Step 3 (Line current): I_L = (46.01 * 1000) / (1.73205 * 400) = 66.4 A.</li><li>Step 4 (Reactive power): Q = sqrt(46.01^2 - 39.57^2) = 23.48 kVAR. Feeder conductors and starter contactors must be sized for at least 125 percent of continuous FLA (83 A minimum per standard code practice).</li></ul>
+        </div>
+        <div class="worked-example">
+          <h3>Example 2: Estimating shaft load from a field clamp-meter reading</h3>
+          <ul><li>Given: Maintenance measures 48.0 A balanced current on a 480 V pump motor. Power analyzer reads PF = 0.84, and manufacturer data shows 93.0 percent efficiency near 80 percent load.</li><li>Step 1 (Electrical input): P_elec = (1.73205 * 480 * 48.0 * 0.84) / 1000 = 33.52 kW.</li><li>Step 2 (Shaft output): P_shaft = 33.52 * 0.93 = 31.17 kW (41.8 HP).</li><li>Step 3 (Diagnostic takeaway): On a 50 HP motor, 41.8 HP represents 83.6 percent loading, right inside the peak efficiency band (75 to 90 percent load).</li></ul>
+        </div><h2 id="mistakes">Common electrical motor calculation mistakes</h2>
+        <ul><li>Forgetting motor efficiency when solving line current from shaft kW: Omitting efficiency underestimates line amps by 5 to 15 percent depending on motor frame size.</li><li>Using locked-rotor or startup current formulas with steady-state running amps: Direct-on-line (DOL) starting draws 6 to 8 times full-load current for several seconds. Protective breakers and upstream voltage dip checks must evaluate locked-rotor kVA separately.</li><li>Ignoring voltage unbalance across the three phases: Even a 2 percent voltage unbalance between phases can cause a 10 to 15 percent current unbalance and raise motor winding temperature rise by roughly 8 percent, shortening insulation life.</li><li>Installing fixed power factor capacitors on the load side of a VFD: Never place PF correction capacitors between a variable frequency drive output and a motor, as high-frequency PWM switching destroys capacitors and trips the inverter.</li></ul>
+        <h2 id="faq">Frequently asked questions</h2>
+        <div class="faq-list">
+          <details class="faq-item">
+          <summary>Why does a 480 V motor draw fewer amps than a 400 V motor of the same kW?</summary>
+          <p>Power equals sqrt(3) * V * I * PF. At higher line voltage, less current is needed to deliver the same kW, allowing smaller copper conductors and lower cable voltage drop.</p>
+        </details><details class="faq-item">
+          <summary>How does motor load affect power factor?</summary>
+          <p>Magnetizing current stays nearly constant regardless of shaft torque. When a motor runs below 50 percent load, real kW drops while reactive kVAR stays high, pulling power factor down sharply.</p>
+        </details><details class="faq-item">
+          <summary>Can I use this calculator for a VFD-driven motor?</summary>
+          <p>Use it on the VFD input side with input voltage and true input power factor (typically 0.94 to 0.97 for modern 6-pulse drives with DC chokes). On the VFD output side, voltage and frequency vary with speed, so standard sinusoidal clamp meters can misread PWM waveforms.</p>
+        </details><details class="faq-item">
+          <summary>What is the relationship between kW, kVA, and kVAR?</summary>
+          <p>They form a right triangle: kVA^2 = kW^2 + kVAR^2, and Power Factor equals kW / kVA. Real kW performs mechanical work while kVAR sustains magnetic fields.</p>
+        </details>
+        </div>
+        <div class="notice-box">
+          <strong>Engineering disclaimer:</strong> Results are intended for preliminary sizing, education, and field verification. Final equipment specifications and safety relief designs must be stamped by a licensed engineer using applicable ASME, API, ISO, or IEC project codes.
+        </div>
+      </article>
+      <aside class="article-sidebar" aria-label="Page contents and related calculators">
+        <div class="sidebar-section">
+          <p class="sidebar-title">On this page</p>
+          <ul class="sidebar-links">
+            <li><a href="#overview">Why mechanical nameplate rating differs from electrical power drawn</a></li><li><a href="#equations">Balanced three-phase power and current formulas</a></li><li><a href="#examples">Worked engineering examples</a></li><li><a href="#mistakes">Common electrical motor calculation mistakes</a></li><li><a href="#faq">Frequently asked questions</a></li>
+          </ul>
+        </div>
+        <div class="sidebar-section">
+          <p class="sidebar-title">Related references</p>
+          <ul class="sidebar-links">
+            <li><a href="../pump-power-efficiency/index.html">Centrifugal Pump Power &amp; BHP</a></li><li><a href="../pipe-pressure-drop/index.html">Pipe Pressure Drop (Darcy-Weisbach)</a></li><li><a href="../control-valve-cv/index.html">Control Valve Cv &amp; Cavitation</a></li>
+          </ul>
+        </div>
+        <div class="sidebar-section">
+          <p class="sidebar-title">Verification</p>
+          <ul class="sidebar-links">
+            <li><a href="../../methodology/index.html">Equations &amp; QA standards</a></li>
+            <li><a href="../../contact/index.html">Report a formula issue</a></li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <strong>EngRefDesk</strong> &copy; 2026. Technical reference tools for preliminary engineering calculations.
+      </div>
+      <div class="footer-links">
+        <a href="../../about/index.html">About</a>
+        <a href="../../methodology/index.html">Methodology</a>
+        <a href="../../contact/index.html">Contact</a>
+        <a href="../../privacy-policy/index.html">Privacy Policy</a>
+        <a href="../../terms/index.html">Terms &amp; Disclaimer</a>
+      </div>
+    </div>
+  </footer>
+  <script src="../../assets/calculators.js" defer></script>
+</body>
+</html>

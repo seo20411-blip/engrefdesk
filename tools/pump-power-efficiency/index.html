@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Centrifugal Pump Power &amp; Efficiency Calculator | EngRefDesk</title>
+  <meta name="description" content="Calculate centrifugal pump hydraulic power, brake shaft power (BHP), motor electrical input kW, differential pressure, and annual energy consumption.">
+  <link rel="canonical" href="https://seo20411-blip.github.io/engrefdesk/tools/pump-power-efficiency/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="EngRefDesk">
+  <meta property="og:title" content="Centrifugal Pump Power &amp; Efficiency Calculator | EngRefDesk">
+  <meta property="og:description" content="Calculate centrifugal pump hydraulic power, brake shaft power (BHP), motor electrical input kW, differential pressure, and annual energy consumption.">
+  <meta property="og:url" content="https://seo20411-blip.github.io/engrefdesk/tools/pump-power-efficiency/">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%23164e9f'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='monospace' font-size='14' font-weight='700' fill='%23ffffff'%3EER%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/styles.css">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Centrifugal Pump Power & Efficiency Calculator", "url": "https://seo20411-blip.github.io/engrefdesk/tools/pump-power-efficiency/", "applicationCategory": "UtilityApplication", "operatingSystem": "All", "description": "Calculate centrifugal pump hydraulic power, brake shaft power (BHP), motor electrical input kW, differential pressure, and annual energy consumption."}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Centrifugal Pump Power & Efficiency Calculator", "description": "Calculate centrifugal pump hydraulic power, brake shaft power (BHP), motor electrical input kW, differential pressure, and annual energy consumption.", "datePublished": "2026-12-27", "dateModified": "2026-12-27", "author": {"@type": "Organization", "name": "EngRefDesk Technical Editorial Team"}, "publisher": {"@type": "Organization", "name": "EngRefDesk"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the constant 3960 in the US pump horsepower formula?", "acceptedAnswer": {"@type": "Answer", "text": "One mechanical horsepower equals 33,000 ft*lbf/min, and one US gallon of standard water weighs 8.333 lb. Dividing 33,000 by 8.333 gives 3,960, converting GPM * ft directly into hydraulic horsepower."}}, {"@type": "Question", "name": "How much extra motor power margin should I select above shaft BHP?", "acceptedAnswer": {"@type": "Answer", "text": "Standard engineering practice adds 25 percent margin for small motors (< 22 kW), 15 percent for medium motors (22 to 55 kW), and 10 percent for large motors (> 55 kW), while also checking maximum runout power on the pump curve."}}, {"@type": "Question", "name": "Does increasing fluid viscosity affect shaft power?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Higher viscosity increases internal disk friction inside the casing, lowering pump efficiency and increasing required brake shaft power even if specific gravity is lower than water."}}, {"@type": "Question", "name": "What is a good wire-to-water efficiency for an industrial pumping unit?", "acceptedAnswer": {"@type": "Answer", "text": "For medium-to-large industrial centrifugal pumps operating near BEP, a wire-to-water efficiency of 65 to 78 percent is strong. Readings below 50 percent usually indicate throttling waste, worn wear rings, or an oversized impeller."}}]}</script>
+  
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../../index.html">
+        <span class="brand-mark" aria-hidden="true">ER</span>
+        <span>EngRefDesk</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a href="../../index.html" aria-current="page">Calculators</a>
+        <a href="../../methodology/index.html">Methodology</a>
+        <a href="../../about/index.html">About</a>
+        <a href="../../contact/index.html">Contact</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main-content">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="../../index.html">Home</a>
+      <span aria-hidden="true">/</span>
+      <span>Pumps &amp; Rotating Equipment</span>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">Centrifugal Pump Power &amp; BHP</span>
+    </nav>
+
+    <section class="page-intro">
+      <h1>Centrifugal Pump Power &amp; Efficiency Calculator</h1>
+      <p class="intro-copy">Determine hydraulic fluid power, required shaft brake horsepower (BHP / kW), motor electrical demand, wire-to-water efficiency, and annual electricity usage for centrifugal and positive displacement pumps.</p>
+      <p class="page-meta">Discipline: Pumps &amp; Rotating Equipment | Reviewed by EngRefDesk Technical Editorial Team | Updated 2026-12-27</p>
+    </section>
+
+    <section class="calc-workspace" data-calc-id="pump-power-efficiency" aria-label="Interactive calculator">
+      <form class="calc-form-panel" novalidate>
+        <div class="unit-segmented" role="radiogroup" aria-label="Unit system">
+          <label class="is-active"><input type="radio" name="unit" value="si" checked><span>SI Metric</span></label>
+          <label><input type="radio" name="unit" value="us"><span>US Customary</span></label>
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="inp-flow">
+            <span>Volumetric flow rate (Q)</span>
+            <span class="field-unit" data-unit-si="m3/h" data-unit-us="GPM">m3/h</span>
+          </label>
+          <input id="inp-flow" name="flow" type="number" value="85" step="1" min="0.1" required>
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="inp-head">
+            <span>Total dynamic head (H)</span>
+            <span class="field-unit" data-unit-si="m" data-unit-us="ft">m</span>
+          </label>
+          <input id="inp-head" name="head" type="number" value="42" step="0.5" min="0.5" required>
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="inp-sg">
+            <span>Fluid specific gravity (SG)</span>
+            <span class="field-unit" data-unit-si="water = 1.0" data-unit-us="water = 1.0">water = 1.0</span>
+          </label>
+          <input id="inp-sg" name="sg" type="number" value="1.0" step="0.01" min="0.4" max="2.5" required>
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="inp-pumpEff">
+            <span>Pump hydraulic efficiency</span>
+            <span class="field-unit" data-unit-si="%" data-unit-us="%">%</span>
+          </label>
+          <input id="inp-pumpEff" name="pumpEff" type="number" value="74" step="0.5" min="10" max="95" required>
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="inp-motorEff">
+            <span>Motor electrical efficiency</span>
+            <span class="field-unit" data-unit-si="%" data-unit-us="%">%</span>
+          </label>
+          <input id="inp-motorEff" name="motorEff" type="number" value="92" step="0.5" min="40" max="98" required>
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="inp-hours">
+            <span>Annual operating hours</span>
+            <span class="field-unit" data-unit-si="h/yr" data-unit-us="h/yr">h/yr</span>
+          </label>
+          <input id="inp-hours" name="hours" type="number" value="6000" step="100" min="1" max="8760" required>
+        </div>
+        <div class="calc-actions">
+          <button type="submit" class="btn-primary">Recalculate</button>
+          <button type="button" class="btn-reset" data-calc-reset>Reset defaults</button>
+        </div>
+      </form>
+      <div class="calc-results-panel" aria-live="polite">
+        <div class="result-status" data-result-status>Computing engineering parameters...</div>
+        <div class="results-grid" data-results-grid></div>
+        <div class="svg-stage">
+          <div data-svg-container></div>
+          <p class="svg-caption" data-svg-caption></p>
+        </div>
+      </div>
+    </section>
+
+    <div class="article-layout">
+      <article class="prose">
+        <h2 id="overview">Understanding the pump power cascade from water to wire</h2>
+        <p>Pumping systems account for roughly 20 to 25 percent of total industrial electric motor energy consumption worldwide. Over a 15-year service life, electricity typically represents more than 80 percent of a centrifugal pump&#x27;s total lifecycle cost, far outweighing the initial purchase price of the pump and motor. Accurately distinguishing between hydraulic power, shaft brake power, and electrical input power is essential both for correct motor sizing and for spotting energy waste in existing installations.</p>
+        <p>Hydraulic power (also called water horsepower) is the useful mechanical energy imparted directly to the fluid stream to raise its pressure and elevation. Because a centrifugal impeller incurs hydraulic shock, disk friction, internal wear-ring recirculation, and mechanical seal friction, the shaft must supply significantly more power than the fluid receives. Dividing hydraulic power by pump efficiency yields brake shaft power (BHP or shaft kW), which determines shaft torque and coupling selection.</p>
+        <p>Finally, the electric drive motor converts electrical power from the switchgear into mechanical torque with copper, core, windage, and bearing losses. Dividing shaft power by motor efficiency gives the real electrical power drawn from the plant bus (wire power). Multiplying pump efficiency by motor efficiency produces the overall wire-to-water efficiency, the single best metric for benchmarking operating pumps during an energy audit.</p><h2 id="equations">Pump power formulas and specific gravity effects</h2>
+        <pre class="formula-box">P_hyd (kW) = (Q_m3h * H_m * SG * 9.80665) / 3600
+P_shaft (kW) = P_hyd / eta_pump
+P_elec (kW) = P_shaft / eta_motor
+US Customary: BHP = (Q_GPM * H_ft * SG) / (3960 * eta_pump)</pre>
+        <p>Notice the direct appearance of specific gravity (SG) in every power term. A centrifugal pump develops the same head in meters of fluid regardless of liquid density (assuming low viscosity), but the differential pressure in bar and the shaft power in kW scale directly with specific gravity. A pump delivering 85 m3/h at 42 m head on clean water (SG = 1.0) requires 13.1 kW at the shaft, whereas pumping concentrated sulfuric acid (SG = 1.84) at the exact same flow and head requires 24.1 kW and will trip a water-sized motor immediately.</p>
+        <p>Motor selection standards such as API 610 and HI 9.6.3 require a driver margin above rated shaft power so the motor does not run into overload if process flow shifts to the right on the pump curve (runout). For motors below 22 kW, engineers typically add a 20 to 25 percent margin; for 22 to 55 kW motors, a 15 percent margin; and above 55 kW, a 10 percent margin. Always verify end-of-curve power if the pump can operate temporarily against an open discharge header.</p>
+        <p>When a variable frequency drive (VFD) is installed, include VFD efficiency (typically 96 to 97 percent at full load) in the overall wire-to-water chain. Even with a 3 percent VFD loss, reducing pump speed by 20 percent cuts centrifugal shaft power by roughly half via the pump affinity laws (power scales with the cube of speed in friction-dominated systems).</p>
+        <div class="table-wrap">
+          <table>
+            <caption class="skip-link">Typical centrifugal pump efficiency benchmarks at Best Efficiency Point (BEP)</caption>
+            <thead><tr><th>Pump Flow Capacity</th><th>Typical Pump Type</th><th>Expected BEP Efficiency</th><th>Typical Motor Efficiency (IE3)</th></tr></thead>
+            <tbody><tr><td>5 to 20 m3/h</td><td>Small end-suction single stage</td><td>48% to 62%</td><td>85% to 90%</td></tr><tr><td>20 to 100 m3/h</td><td>Process end-suction (ISO 5199 / ANSI)</td><td>65% to 78%</td><td>90% to 93%</td></tr><tr><td>100 to 500 m3/h</td><td>Horizontal split-case / large end-suction</td><td>78% to 85%</td><td>93% to 95.5%</td></tr><tr><td>500+ m3/h</td><td>Cooling tower circulating / double suction</td><td>84% to 89%</td><td>95% to 96.5%</td></tr><tr><td>Multistage high head</td><td>Boiler feedwater pump</td><td>68% to 80%</td><td>93% to 96%</td></tr></tbody>
+          </table>
+        </div><h2 id="examples">Worked engineering examples</h2>
+        <div class="worked-example">
+          <h3>Example 1: Cooling tower circulation pump motor sizing</h3>
+          <ul><li>Given: A cooling water pump delivers 85 m3/h of water (SG = 1.00) against 42 m total dynamic head. Pump curve efficiency at the duty point is 74 percent and the IE3 motor efficiency is 92 percent.</li><li>Step 1 (Hydraulic power): P_hyd = (85 * 42 * 1.0 * 9.80665) / 3600 = 9.725 kW.</li><li>Step 2 (Brake shaft power): P_shaft = 9.725 / 0.74 = 13.14 kW (17.62 BHP).</li><li>Step 3 (Motor nameplate selection): Adding a 15 percent design margin gives 13.14 * 1.15 = 15.11 kW, so the next standard IEC frame size is 18.5 kW (or 25 HP NEMA).</li><li>Step 4 (Electrical load &amp; annual energy): P_elec = 13.14 / 0.92 = 14.28 kW. Running 6,000 hours per year consumes 85,700 kWh/yr. At $0.12/kWh, annual electricity costs $10,284.</li></ul>
+        </div>
+        <div class="worked-example">
+          <h3>Example 2: Brine transfer pump with high specific gravity</h3>
+          <ul><li>Given: Saturated brine (SG = 1.20) is pumped at 300 GPM against 110 ft head with pump efficiency 70 percent.</li><li>Step 1 (Water-equivalent BHP): Without SG, BHP_water = (300 * 110) / (3960 * 0.70) = 11.90 HP.</li><li>Step 2 (Brine BHP): Multiplying by SG = 1.20 increases required shaft power to 14.29 BHP (10.65 kW).</li><li>Step 3 (Differential pressure): dP = (110 * 1.20) / 2.31 = 57.1 psi (3.94 bar). Specifying a 15 HP motor leaves almost no margin, so a 20 HP motor is selected.</li></ul>
+        </div><h2 id="mistakes">Common pump sizing and field audit mistakes</h2>
+        <ul><li>Confusing pump discharge pressure gauge reading with total dynamic head: Total dynamic head equals discharge head minus suction head (plus any velocity head difference). If a pressurized vessel supplies 2 bar positive suction head, neglecting suction pressure overestimates required pump head by 20 meters.</li><li>Sizing a pump for clean cold water when viscosity exceeds 20 cP: Viscous liquids derate pump flow, head, and efficiency significantly. Apply Hydraulic Institute (HI 9.6.7) viscosity correction factors before selecting a motor.</li><li>Throttling a fixed-speed oversized pump permanently with a discharge valve: Running far to the left of Best Efficiency Point drops pump efficiency, increases radial shaft thrust, accelerates bearing and seal wear, and wastes electricity as heat across the valve.</li><li>Forgetting NPSH available (NPSHa) on hot water or condensate pumps: Even when motor power is ample, vapor pressure rises steeply with temperature. Always confirm NPSHa exceeds NPSHr by at least 1.0 to 1.5 meters.</li></ul>
+        <h2 id="faq">Frequently asked questions</h2>
+        <div class="faq-list">
+          <details class="faq-item">
+          <summary>What is the constant 3960 in the US pump horsepower formula?</summary>
+          <p>One mechanical horsepower equals 33,000 ft*lbf/min, and one US gallon of standard water weighs 8.333 lb. Dividing 33,000 by 8.333 gives 3,960, converting GPM * ft directly into hydraulic horsepower.</p>
+        </details><details class="faq-item">
+          <summary>How much extra motor power margin should I select above shaft BHP?</summary>
+          <p>Standard engineering practice adds 25 percent margin for small motors (&lt; 22 kW), 15 percent for medium motors (22 to 55 kW), and 10 percent for large motors (&gt; 55 kW), while also checking maximum runout power on the pump curve.</p>
+        </details><details class="faq-item">
+          <summary>Does increasing fluid viscosity affect shaft power?</summary>
+          <p>Yes. Higher viscosity increases internal disk friction inside the casing, lowering pump efficiency and increasing required brake shaft power even if specific gravity is lower than water.</p>
+        </details><details class="faq-item">
+          <summary>What is a good wire-to-water efficiency for an industrial pumping unit?</summary>
+          <p>For medium-to-large industrial centrifugal pumps operating near BEP, a wire-to-water efficiency of 65 to 78 percent is strong. Readings below 50 percent usually indicate throttling waste, worn wear rings, or an oversized impeller.</p>
+        </details>
+        </div>
+        <div class="notice-box">
+          <strong>Engineering disclaimer:</strong> Results are intended for preliminary sizing, education, and field verification. Final equipment specifications and safety relief designs must be stamped by a licensed engineer using applicable ASME, API, ISO, or IEC project codes.
+        </div>
+      </article>
+      <aside class="article-sidebar" aria-label="Page contents and related calculators">
+        <div class="sidebar-section">
+          <p class="sidebar-title">On this page</p>
+          <ul class="sidebar-links">
+            <li><a href="#overview">Understanding the pump power cascade from water to wire</a></li><li><a href="#equations">Pump power formulas and specific gravity effects</a></li><li><a href="#examples">Worked engineering examples</a></li><li><a href="#mistakes">Common pump sizing and field audit mistakes</a></li><li><a href="#faq">Frequently asked questions</a></li>
+          </ul>
+        </div>
+        <div class="sidebar-section">
+          <p class="sidebar-title">Related references</p>
+          <ul class="sidebar-links">
+            <li><a href="../pipe-pressure-drop/index.html">Pipe Pressure Drop (Darcy-Weisbach)</a></li><li><a href="../three-phase-motor-power/index.html">3-Phase Motor Power &amp; Amps</a></li><li><a href="../control-valve-cv/index.html">Control Valve Cv &amp; Cavitation</a></li>
+          </ul>
+        </div>
+        <div class="sidebar-section">
+          <p class="sidebar-title">Verification</p>
+          <ul class="sidebar-links">
+            <li><a href="../../methodology/index.html">Equations &amp; QA standards</a></li>
+            <li><a href="../../contact/index.html">Report a formula issue</a></li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <strong>EngRefDesk</strong> &copy; 2026. Technical reference tools for preliminary engineering calculations.
+      </div>
+      <div class="footer-links">
+        <a href="../../about/index.html">About</a>
+        <a href="../../methodology/index.html">Methodology</a>
+        <a href="../../contact/index.html">Contact</a>
+        <a href="../../privacy-policy/index.html">Privacy Policy</a>
+        <a href="../../terms/index.html">Terms &amp; Disclaimer</a>
+      </div>
+    </div>
+  </footer>
+  <script src="../../assets/calculators.js" defer></script>
+</body>
+</html>

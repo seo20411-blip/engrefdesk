@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Industrial Fan &amp; Blower Power &amp; Affinity Law Calculator | EngRefDesk</title>
+  <meta name="description" content="Calculate industrial centrifugal fan air power, brake shaft power, motor electrical kW, and VFD speed-change affinity law flow, pressure, and power scaling.">
+  <link rel="canonical" href="https://seo20411-blip.github.io/engrefdesk/tools/fan-blower-power/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="EngRefDesk">
+  <meta property="og:title" content="Industrial Fan &amp; Blower Power &amp; Affinity Law Calculator | EngRefDesk">
+  <meta property="og:description" content="Calculate industrial centrifugal fan air power, brake shaft power, motor electrical kW, and VFD speed-change affinity law flow, pressure, and power scaling.">
+  <meta property="og:url" content="https://seo20411-blip.github.io/engrefdesk/tools/fan-blower-power/">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%23164e9f'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='monospace' font-size='14' font-weight='700' fill='%23ffffff'%3EER%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/styles.css">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Industrial Fan & Blower Power & Affinity Law Calculator", "url": "https://seo20411-blip.github.io/engrefdesk/tools/fan-blower-power/", "applicationCategory": "UtilityApplication", "operatingSystem": "All", "description": "Calculate industrial centrifugal fan air power, brake shaft power, motor electrical kW, and VFD speed-change affinity law flow, pressure, and power scaling."}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Industrial Fan & Blower Power & Affinity Law Calculator", "description": "Calculate industrial centrifugal fan air power, brake shaft power, motor electrical kW, and VFD speed-change affinity law flow, pressure, and power scaling.", "datePublished": "2026-12-27", "dateModified": "2026-12-27", "author": {"@type": "Organization", "name": "EngRefDesk Technical Editorial Team"}, "publisher": {"@type": "Organization", "name": "EngRefDesk"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the difference between fan static pressure and fan total pressure?", "acceptedAnswer": {"@type": "Answer", "text": "Total pressure equals static pressure plus outlet velocity pressure (0.5 * rho * v^2). Use total pressure with total efficiency, or static pressure with static efficiency, consistently."}}, {"@type": "Question", "name": "Why does shaft power scale with the cube of fan speed?", "acceptedAnswer": {"@type": "Answer", "text": "Power equals volumetric flow times pressure. Because flow scales linearly with speed (N) and duct friction pressure scales with speed squared (N^2), their product scales with N^3."}}, {"@type": "Question", "name": "How do I convert Pascals (Pa) to inches of water gauge (inWG)?", "acceptedAnswer": {"@type": "Answer", "text": "Divide Pascals by 249.089 to get inWG. For example, 1,800 Pa equals 7.23 inWG."}}, {"@type": "Question", "name": "Do VFD inverter losses erase low-speed fan energy savings?", "acceptedAnswer": {"@type": "Answer", "text": "No. A modern VFD adds roughly 3 to 4 percent electrical loss, whereas slowing a fan by 20 percent cuts mechanical load by nearly 49 percent, leaving over 45 percent net electrical savings."}}]}</script>
+  
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../../index.html">
+        <span class="brand-mark" aria-hidden="true">ER</span>
+        <span>EngRefDesk</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a href="../../index.html" aria-current="page">Calculators</a>
+        <a href="../../methodology/index.html">Methodology</a>
+        <a href="../../about/index.html">About</a>
+        <a href="../../contact/index.html">Contact</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main-content">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="../../index.html">Home</a>
+      <span aria-hidden="true">/</span>
+      <span>Pumps &amp; Rotating Equipment</span>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">Fan &amp; Blower Power + Affinity</span>
+    </nav>
+
+    <section class="page-intro">
+      <h1>Industrial Fan &amp; Blower Power &amp; Affinity Law Calculator</h1>
+      <p class="intro-copy">Compute centrifugal fan or blower air power, shaft brake power, motor electrical kW, and projected VFD speed-reduction energy savings using the fan affinity laws.</p>
+      <p class="page-meta">Discipline: Pumps &amp; Rotating Equipment | Reviewed by EngRefDesk Technical Editorial Team | Updated 2026-12-27</p>
+    </section>
+
+    <section class="calc-workspace" data-calc-id="fan-blower-power" aria-label="Interactive calculator">
+      <form class="calc-form-panel" novalidate>
+        <div class="unit-segmented" role="radiogroup" aria-label="Unit system">
+          <label class="is-active"><input type="radio" name="unit" value="si" checked><span>SI Metric</span></label>
+          <label><input type="radio" name="unit" value="us"><span>US Customary</span></label>
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="inp-airflow">
+            <span>Volumetric airflow rate (Q1)</span>
+            <span class="field-unit" data-unit-si="m3/h" data-unit-us="CFM">m3/h</span>
+          </label>
+          <input id="inp-airflow" name="airflow" type="number" value="25000" step="250" min="10" required>
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="inp-pressure">
+            <span>Total fan pressure rise (dP1)</span>
+            <span class="field-unit" data-unit-si="Pa" data-unit-us="inWG">Pa</span>
+          </label>
+          <input id="inp-pressure" name="pressure" type="number" value="1800" step="25" min="10" required>
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="inp-fanEff">
+            <span>Fan total efficiency</span>
+            <span class="field-unit" data-unit-si="%" data-unit-us="%">%</span>
+          </label>
+          <input id="inp-fanEff" name="fanEff" type="number" value="72" step="0.5" min="15" max="92" required>
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="inp-driveEff">
+            <span>Belt / drive efficiency</span>
+            <span class="field-unit" data-unit-si="%" data-unit-us="%">%</span>
+          </label>
+          <input id="inp-driveEff" name="driveEff" type="number" value="96" step="0.5" min="70" max="100" required>
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="inp-motorEff">
+            <span>Motor efficiency</span>
+            <span class="field-unit" data-unit-si="%" data-unit-us="%">%</span>
+          </label>
+          <input id="inp-motorEff" name="motorEff" type="number" value="93" step="0.5" min="50" max="98" required>
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="inp-speedPct">
+            <span>VFD speed ratio (N2 / N1)</span>
+            <span class="field-unit" data-unit-si="% speed" data-unit-us="% speed">% speed</span>
+          </label>
+          <input id="inp-speedPct" name="speedPct" type="number" value="80" step="1" min="20" max="120" required>
+        </div>
+        <div class="calc-actions">
+          <button type="submit" class="btn-primary">Recalculate</button>
+          <button type="button" class="btn-reset" data-calc-reset>Reset defaults</button>
+        </div>
+      </form>
+      <div class="calc-results-panel" aria-live="polite">
+        <div class="result-status" data-result-status>Computing engineering parameters...</div>
+        <div class="results-grid" data-results-grid></div>
+        <div class="svg-stage">
+          <div data-svg-container></div>
+          <p class="svg-caption" data-svg-caption></p>
+        </div>
+      </div>
+    </section>
+
+    <div class="article-layout">
+      <article class="prose">
+        <h2 id="overview">Why fan affinity laws make VFD speed control the highest-ROI retrofit in plants</h2>
+        <p>Industrial fans and blowers move combustion air into boilers, draw exhaust through baghouses and scrubbers, cool process heat exchangers, and ventilate workspaces. Unlike pumping systems that lift liquid against fixed static elevation, most industrial ductwork systems are dominated by aerodynamic friction resistance where pressure drop rises with the square of airflow. That makes centrifugal fans ideal candidates for variable frequency drive (VFD) speed modulation.</p>
+        <p>In older constant-speed installations, operators throttle airflow using outlet dampers or inlet guide vanes. Closing an outlet damper artificially injects massive pressure drop across the louver blades while the fan wheel keeps spinning at 100 percent RPM, cutting shaft power only slightly. By contrast, reducing fan speed by just 20 percent (from 50 Hz to 40 Hz, or 60 Hz to 48 Hz) lowers airflow by 20 percent, cuts required duct pressure by 36 percent, and slashes shaft power by nearly 49 percent.</p>
+        <p>Understanding the cascade from useful air power through fan wheel efficiency, V-belt or direct-coupling drive efficiency, and electric motor efficiency also prevents costly motor undersizing during cold ambient winter startups when dense air increases fan torque directly.</p><h2 id="equations">Fan power equations and the three affinity laws</h2>
+        <pre class="formula-box">P_air (kW) = (Q_m3s * dP_Pa) / 1000
+P_shaft (kW) = P_air / (eta_fan * eta_drive)
+P_elec (kW) = P_shaft / eta_motor
+Affinity Laws (constant density &amp; duct system):
+  Q2 = Q1 * (N2/N1),   dP2 = dP1 * (N2/N1)^2,   P2 = P1 * (N2/N1)^3</pre>
+        <p>For standard US Customary calculations, air horsepower equals (CFM * static_or_total_pressure_inWG) / 6,356. Notice that whether you use total pressure (static plus velocity pressure) with total fan efficiency or static pressure with static fan efficiency, the calculated shaft power must agree; never mix total pressure with static efficiency or vice versa.</p>
+        <p>Air density plays a decisive role in fan sizing. A centrifugal fan is a constant-volume machine: at fixed RPM it delivers the exact same actual cubic meters per hour regardless of gas temperature or altitude, while developed pressure (Pa) and required shaft power (kW) vary linearly with gas density rho. A hot induced-draft (ID) boiler fan handling 180 C flue gas (density ~0.78 kg/m3) draws 35 percent less power at operating temperature than when started cold on 20 C ambient air (density ~1.20 kg/m3). Motors and dampers must accommodate cold-air test load without tripping overload relays.</p>
+        <p>Belt drive losses deserve attention during mechanical maintenance. Standard V-belts run near 94 to 96 percent efficiency when tensioned properly, whereas synchronous toothed belts reach 98 percent and direct-coupled VFD drives eliminate belt slip losses completely (100 percent transmission efficiency).</p>
+        <div class="table-wrap">
+          <table>
+            <caption class="skip-link">Typical industrial fan wheel types and peak efficiency ranges</caption>
+            <thead><tr><th>Fan Impeller Type</th><th>Typical Peak Efficiency</th><th>Dust / Particulate Tolerance</th><th>Typical Industrial Service</th></tr></thead>
+            <tbody><tr><td>Airfoil / backward-curved centrifugal</td><td>75% to 86%</td><td>Clean air only</td><td>HVAC supply, forced-draft (FD) combustion air</td></tr><tr><td>Backward-inclined flat blade</td><td>70% to 80%</td><td>Light dust / moisture</td><td>General process exhaust, fume scrubbers</td></tr><tr><td>Radial-tipped / radial blade</td><td>58% to 72%</td><td>Heavy dust / sticky gas</td><td>Induced-draft (ID) flue gas, material handling</td></tr><tr><td>Forward-curved squirrel cage</td><td>55% to 68%</td><td>Clean air only</td><td>Low-pressure packaged air handlers</td></tr><tr><td>Tube-axial / vane-axial</td><td>68% to 82%</td><td>Clean to light mist</td><td>Cooling tower fans, tunnel &amp; plant ventilation</td></tr></tbody>
+          </table>
+        </div><h2 id="examples">Worked engineering examples</h2>
+        <div class="worked-example">
+          <h3>Example 1: Forced-draft combustion air fan power and 80 percent VFD savings</h3>
+          <ul><li>Given: A backward-curved FD fan moves 25,000 m3/h (6.944 m3/s) against 1,800 Pa total pressure. Fan efficiency is 72 percent, V-belt drive efficiency is 96 percent, and motor efficiency is 93 percent.</li><li>Step 1 (Air power): P_air = (6.944 * 1,800) / 1,000 = 12.50 kW.</li><li>Step 2 (Shaft &amp; motor input power at 100% speed): P_shaft = 12.50 / (0.72 * 0.96) = 18.08 kW. Motor electrical draw P_elec = 18.08 / 0.93 = 19.45 kW.</li><li>Step 3 (At 80% VFD speed): Flow drops to 20,000 m3/h, pressure drops to 1,800 * 0.8^2 = 1,152 Pa, and electrical load plunges to 19.45 * 0.8^3 = 9.96 kW (a 9.5 kW continuous saving, or ~76,000 kWh/yr at 8,000 hours).</li></ul>
+        </div>
+        <div class="worked-example">
+          <h3>Example 2: Checking cold-start motor load on a hot exhaust fan</h3>
+          <ul><li>Given: An induced-draft fan requires 30 kW shaft power at 180 C flue gas (rho = 0.78 kg/m3). Maintenance plans a cold commissioning test at 20 C ambient air (rho = 1.20 kg/m3).</li><li>Step 1 (Density ratio): Cold-to-hot density ratio = 1.20 / 0.78 = 1.538.</li><li>Step 2 (Cold shaft power): At full open damper and full speed, cold air requires 30 * 1.538 = 46.2 kW. A 37 kW motor will trip immediately unless the inlet damper is throttled or VFD speed is capped near 85 percent during cold testing.</li></ul>
+        </div><h2 id="mistakes">Common fan system design and audit mistakes</h2>
+        <ul><li>Ignoring System Effect Factor (SEF) from elbows right at the fan outlet or inlet: Placing a tight 90-degree miter elbow directly on a fan discharge without 2 to 3 equivalent duct diameters of straight run disrupts discharge velocity recovery and can cut delivered airflow by 15 to 25 percent.</li><li>Assuming cubic power savings apply when a fixed static pressure setpoint is maintained: If a VFD controls constant duct static pressure (for example holding 500 Pa for VAV terminal boxes), power drops closer to the square of flow rather than the cube.</li><li>Neglecting altitude density correction: At 1,200 m elevation, air density is ~13 percent lower than sea level, so the fan must move 13 percent more actual volume to deliver the same combustion oxygen mass.</li><li>Allowing forward-curved fans to run wide open against low system resistance: Forward-curved fans have an overloading power curve that climbs continuously as static pressure drops, risking motor burnout if an access door blows open.</li></ul>
+        <h2 id="faq">Frequently asked questions</h2>
+        <div class="faq-list">
+          <details class="faq-item">
+          <summary>What is the difference between fan static pressure and fan total pressure?</summary>
+          <p>Total pressure equals static pressure plus outlet velocity pressure (0.5 * rho * v^2). Use total pressure with total efficiency, or static pressure with static efficiency, consistently.</p>
+        </details><details class="faq-item">
+          <summary>Why does shaft power scale with the cube of fan speed?</summary>
+          <p>Power equals volumetric flow times pressure. Because flow scales linearly with speed (N) and duct friction pressure scales with speed squared (N^2), their product scales with N^3.</p>
+        </details><details class="faq-item">
+          <summary>How do I convert Pascals (Pa) to inches of water gauge (inWG)?</summary>
+          <p>Divide Pascals by 249.089 to get inWG. For example, 1,800 Pa equals 7.23 inWG.</p>
+        </details><details class="faq-item">
+          <summary>Do VFD inverter losses erase low-speed fan energy savings?</summary>
+          <p>No. A modern VFD adds roughly 3 to 4 percent electrical loss, whereas slowing a fan by 20 percent cuts mechanical load by nearly 49 percent, leaving over 45 percent net electrical savings.</p>
+        </details>
+        </div>
+        <div class="notice-box">
+          <strong>Engineering disclaimer:</strong> Results are intended for preliminary sizing, education, and field verification. Final equipment specifications and safety relief designs must be stamped by a licensed engineer using applicable ASME, API, ISO, or IEC project codes.
+        </div>
+      </article>
+      <aside class="article-sidebar" aria-label="Page contents and related calculators">
+        <div class="sidebar-section">
+          <p class="sidebar-title">On this page</p>
+          <ul class="sidebar-links">
+            <li><a href="#overview">Why fan affinity laws make VFD speed control the highest-ROI retrofit in plants</a></li><li><a href="#equations">Fan power equations and the three affinity laws</a></li><li><a href="#examples">Worked engineering examples</a></li><li><a href="#mistakes">Common fan system design and audit mistakes</a></li><li><a href="#faq">Frequently asked questions</a></li>
+          </ul>
+        </div>
+        <div class="sidebar-section">
+          <p class="sidebar-title">Related references</p>
+          <ul class="sidebar-links">
+            <li><a href="../three-phase-motor-power/index.html">3-Phase Motor Power &amp; Amps</a></li><li><a href="../pump-power-efficiency/index.html">Centrifugal Pump Power &amp; BHP</a></li><li><a href="../boiler-efficiency-indirect/index.html">Boiler Efficiency &amp; Flue Loss</a></li>
+          </ul>
+        </div>
+        <div class="sidebar-section">
+          <p class="sidebar-title">Verification</p>
+          <ul class="sidebar-links">
+            <li><a href="../../methodology/index.html">Equations &amp; QA standards</a></li>
+            <li><a href="../../contact/index.html">Report a formula issue</a></li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <strong>EngRefDesk</strong> &copy; 2026. Technical reference tools for preliminary engineering calculations.
+      </div>
+      <div class="footer-links">
+        <a href="../../about/index.html">About</a>
+        <a href="../../methodology/index.html">Methodology</a>
+        <a href="../../contact/index.html">Contact</a>
+        <a href="../../privacy-policy/index.html">Privacy Policy</a>
+        <a href="../../terms/index.html">Terms &amp; Disclaimer</a>
+      </div>
+    </div>
+  </footer>
+  <script src="../../assets/calculators.js" defer></script>
+</body>
+</html>

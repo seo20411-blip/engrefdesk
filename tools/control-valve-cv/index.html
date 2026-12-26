@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Liquid Control Valve Cv &amp; Kv Sizing Calculator | EngRefDesk</title>
+  <meta name="description" content="Size industrial liquid control valves using ISA-75.01 / IEC 60534 equations. Compute required Cv, metric Kv, choked pressure drop limit, and cavitation or flashing warnings.">
+  <link rel="canonical" href="https://seo20411-blip.github.io/engrefdesk/tools/control-valve-cv/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="EngRefDesk">
+  <meta property="og:title" content="Liquid Control Valve Cv &amp; Kv Sizing Calculator | EngRefDesk">
+  <meta property="og:description" content="Size industrial liquid control valves using ISA-75.01 / IEC 60534 equations. Compute required Cv, metric Kv, choked pressure drop limit, and cavitation or flashing warnings.">
+  <meta property="og:url" content="https://seo20411-blip.github.io/engrefdesk/tools/control-valve-cv/">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%23164e9f'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='monospace' font-size='14' font-weight='700' fill='%23ffffff'%3EER%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/styles.css">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Liquid Control Valve Cv & Kv Sizing Calculator", "url": "https://seo20411-blip.github.io/engrefdesk/tools/control-valve-cv/", "applicationCategory": "UtilityApplication", "operatingSystem": "All", "description": "Size industrial liquid control valves using ISA-75.01 / IEC 60534 equations. Compute required Cv, metric Kv, choked pressure drop limit, and cavitation or flashing warnings."}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Liquid Control Valve Cv & Kv Sizing Calculator", "description": "Size industrial liquid control valves using ISA-75.01 / IEC 60534 equations. Compute required Cv, metric Kv, choked pressure drop limit, and cavitation or flashing warnings.", "datePublished": "2026-12-27", "dateModified": "2026-12-27", "author": {"@type": "Organization", "name": "EngRefDesk Technical Editorial Team"}, "publisher": {"@type": "Organization", "name": "EngRefDesk"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I convert between Cv and Kv?", "acceptedAnswer": {"@type": "Answer", "text": "Multiply Cv by 0.865 to obtain Kv, or divide Kv by 0.865 (multiply by 1.156) to obtain Cv. For example, a valve rated at 100 Cv equals 86.5 Kv."}}, {"@type": "Question", "name": "What is the difference between cavitation and flashing in a control valve?", "acceptedAnswer": {"@type": "Answer", "text": "Both begin when vena contracta pressure drops below liquid vapor pressure Pv. In cavitation, downstream pressure P2 recovers above Pv and bubbles implode violently. In flashing, P2 stays below Pv and vapor remains permanently in the downstream line."}}, {"@type": "Question", "name": "Why should a control valve usually be smaller than the pipe diameter?", "acceptedAnswer": {"@type": "Answer", "text": "Pipes are sized for low pressure drop (typically 1.5 to 2.5 m/s), whereas control valves need enough pressure drop authority (typically 25 to 35 percent of dynamic system friction) to control flow accurately without throttling right against the seat."}}, {"@type": "Question", "name": "Can I use this liquid Cv formula for steam or compressed air?", "acceptedAnswer": {"@type": "Answer", "text": "No. Compressible gas and steam flow requires expansion factor Y, pressure drop ratio factor xT, molecular weight or specific volume, and compressibility Z per ISA-75.01 gas sizing rules."}}]}</script>
+  
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../../index.html">
+        <span class="brand-mark" aria-hidden="true">ER</span>
+        <span>EngRefDesk</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a href="../../index.html" aria-current="page">Calculators</a>
+        <a href="../../methodology/index.html">Methodology</a>
+        <a href="../../about/index.html">About</a>
+        <a href="../../contact/index.html">Contact</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main-content">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="../../index.html">Home</a>
+      <span aria-hidden="true">/</span>
+      <span>Fluid Mechanics</span>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">Control Valve Cv &amp; Cavitation</span>
+    </nav>
+
+    <section class="page-intro">
+      <h1>Liquid Control Valve Cv &amp; Kv Sizing Calculator</h1>
+      <p class="intro-copy">Calculate required liquid flow coefficient (Cv and Kv), evaluate ISA-75.01 choked flow thresholds, and check for cavitation or flashing risk before selecting a control valve trim size.</p>
+      <p class="page-meta">Discipline: Fluid Mechanics | Reviewed by EngRefDesk Technical Editorial Team | Updated 2026-12-27</p>
+    </section>
+
+    <section class="calc-workspace" data-calc-id="control-valve-cv" aria-label="Interactive calculator">
+      <form class="calc-form-panel" novalidate>
+        <div class="unit-segmented" role="radiogroup" aria-label="Unit system">
+          <label class="is-active"><input type="radio" name="unit" value="si" checked><span>SI Metric</span></label>
+          <label><input type="radio" name="unit" value="us"><span>US Customary</span></label>
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="inp-flow">
+            <span>Design volumetric flow rate</span>
+            <span class="field-unit" data-unit-si="m3/h" data-unit-us="GPM">m3/h</span>
+          </label>
+          <input id="inp-flow" name="flow" type="number" value="35" step="0.5" min="0.1" required>
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="inp-p1">
+            <span>Upstream pressure (P1 abs)</span>
+            <span class="field-unit" data-unit-si="bar(a)" data-unit-us="psia">bar(a)</span>
+          </label>
+          <input id="inp-p1" name="p1" type="number" value="8.0" step="0.1" min="0.2" required>
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="inp-p2">
+            <span>Downstream pressure (P2 abs)</span>
+            <span class="field-unit" data-unit-si="bar(a)" data-unit-us="psia">bar(a)</span>
+          </label>
+          <input id="inp-p2" name="p2" type="number" value="5.5" step="0.1" min="0.05" required>
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="inp-pv">
+            <span>Fluid vapor pressure (Pv abs)</span>
+            <span class="field-unit" data-unit-si="bar(a)" data-unit-us="psia">bar(a)</span>
+          </label>
+          <input id="inp-pv" name="pv" type="number" value="0.05" step="0.01" min="0.001" required>
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="inp-sg">
+            <span>Fluid specific gravity (SG)</span>
+            <span class="field-unit" data-unit-si="water = 1.0" data-unit-us="water = 1.0">water = 1.0</span>
+          </label>
+          <input id="inp-sg" name="sg" type="number" value="1.0" step="0.01" min="0.4" max="2.5" required>
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="inp-fl">
+            <span>Pressure recovery factor (FL)</span>
+            <span class="field-unit" data-unit-si="0.50 to 0.98" data-unit-us="0.50 to 0.98">0.50 to 0.98</span>
+          </label>
+          <input id="inp-fl" name="fl" type="number" value="0.85" step="0.01" min="0.5" max="0.98" required>
+        </div>
+        <div class="calc-actions">
+          <button type="submit" class="btn-primary">Recalculate</button>
+          <button type="button" class="btn-reset" data-calc-reset>Reset defaults</button>
+        </div>
+      </form>
+      <div class="calc-results-panel" aria-live="polite">
+        <div class="result-status" data-result-status>Computing engineering parameters...</div>
+        <div class="results-grid" data-results-grid></div>
+        <div class="svg-stage">
+          <div data-svg-container></div>
+          <p class="svg-caption" data-svg-caption></p>
+        </div>
+      </div>
+    </section>
+
+    <div class="article-layout">
+      <article class="prose">
+        <h2 id="overview">Why proper control valve Cv sizing prevents hunting and trim damage</h2>
+        <p>A control valve is an adjustable restriction that absorbs excess pump or header pressure to regulate process flow, level, pressure, or temperature. Its hydraulic capacity is standardized by the US flow coefficient Cv, defined as the flow rate of 60 F water in US gallons per minute that produces a 1 psi pressure drop across the fully open valve. In metric standards (IEC 60534), the equivalent coefficient is Kv (cubic meters per hour of water at 1 bar pressure drop), related by Kv = 0.865 * Cv.</p>
+        <p>Sizing a control valve simply to match the line pipe diameter is one of the most expensive mistakes in process instrumentation. Line-sized valves are frequently oversized by 200 to 400 percent, forcing the valve to throttle near 10 to 15 percent open during normal operation. Near the seat, tiny stem movements produce large flow swings, causing PID control loop oscillation (hunting), poor rangeability, and accelerated wire-drawing erosion across the plug and seat ring.</p>
+        <p>Best industrial practice targets a required Cv at normal flow between 40 and 70 percent of the selected valve&#x27;s rated Cv (corresponding to roughly 50 to 75 percent travel on an equal-percentage trim), while keeping maximum design flow under 85 to 90 percent of rated Cv and minimum controllable flow above 15 to 20 percent open.</p><h2 id="equations">ISA-75.01 / IEC 60534 liquid sizing and choked flow physics</h2>
+        <pre class="formula-box">Cv = Q_GPM * sqrt( SG / dP_sizing )
+Kv = 0.865 * Cv
+dP_choked = FL^2 * (P1 - FF * Pv)
+FF = 0.96 - 0.28 * sqrt(Pv / Pc)</pre>
+        <p>As liquid accelerates through the narrowest flow area inside the valve trim (the vena contracta), static pressure drops sharply while kinetic energy rises. Downstream of the restriction, velocity slows and part of the pressure recovers. The valve&#x27;s liquid pressure recovery factor FL characterizes how much pressure is recovered: high-recovery valves like butterfly and full-port ball valves have low FL (0.55 to 0.70), meaning their vena contracta pressure dips much deeper below P2 than a low-recovery globe valve (FL = 0.85 to 0.92).</p>
+        <p>If vena contracta pressure falls below the liquid&#x27;s vapor pressure Pv, vapor bubbles nucleate inside the trim. Two distinct destructive regimes can then follow. When downstream pressure P2 recovers above Pv, those vapor bubbles violently implode against the valve body and downstream pipe wall, creating cavitation: high-pitched gravel-like noise, vibration, and rapid pitting corrosion. When downstream pressure P2 stays at or below Pv, the bubbles do not collapse and exit as a high-velocity two-phase mixture called flashing, which causes smooth, shiny sandblasting erosion.</p>
+        <p>Once vapor formation chokes the vena contracta, lowering downstream pressure P2 further no longer increases flow rate. Under ISA-75.01, the effective sizing pressure drop dP_sizing is capped at dP_choked = FL^2 * (P1 - FF * Pv). If a designer uses actual (P1 - P2) instead of dP_choked during choked conditions, the calculated Cv will be severely undersized and the valve will fail to pass design flow.</p>
+        <div class="table-wrap">
+          <table>
+            <caption class="skip-link">Typical liquid pressure recovery factor (FL) by industrial control valve style</caption>
+            <thead><tr><th>Control Valve Style</th><th>Typical FL (Full Open)</th><th>Cavitation Resistance</th><th>Common Process Applications</th></tr></thead>
+            <tbody><tr><td>Standard single-port globe (flow-to-open)</td><td>0.85 to 0.90</td><td>Moderate to good</td><td>General process flow, level, and temperature loops</td></tr><tr><td>Multistage anti-cavitation globe trim</td><td>0.94 to 0.98</td><td>Very high</td><td>Boiler feedwater, pump recirculation, high dP drops</td></tr><tr><td>Eccentric rotary plug valve</td><td>0.75 to 0.85</td><td>Moderate</td><td>Slurries, pulp, erosive utility water</td></tr><tr><td>Segmented V-notch ball valve</td><td>0.60 to 0.72</td><td>Low to moderate</td><td>High capacity low-dP throttling</td></tr><tr><td>High-performance butterfly valve (60 deg)</td><td>0.58 to 0.68</td><td>Low</td><td>Large cooling water headers, low pressure drop</td></tr></tbody>
+          </table>
+        </div><h2 id="examples">Worked engineering examples</h2>
+        <div class="worked-example">
+          <h3>Example 1: Standard cooling water throttling globe valve</h3>
+          <ul><li>Given: Water (SG = 1.0, Pv = 0.05 bar abs) flows at 35 m3/h (154.1 GPM) with upstream P1 = 8.0 bar(a) (116.0 psia) and downstream P2 = 5.5 bar(a) (79.8 psia). Selected globe valve has FL = 0.85.</li><li>Step 1 (Actual pressure drop): dP = 8.0 - 5.5 = 2.5 bar (36.26 psi).</li><li>Step 2 (Choked flow check): FF = 0.96 - 0.28 * sqrt(0.725 / 3200.1) = 0.956. Choked limit dP_choked = 0.85^2 * (116.0 - 0.956 * 0.725) = 83.3 psi (5.74 bar). Because actual dP (36.3 psi) &lt; 83.3 psi, flow is non-choked.</li><li>Step 3 (Required Cv &amp; Kv): Cv = 154.1 * sqrt(1.0 / 36.26) = 25.6. Metric Kv = 25.6 * 0.865 = 22.1 m3/h.</li><li>Step 4 (Valve selection): Targeting 70 percent capacity gives a nominal valve Cv near 25.6 / 0.70 = 36.6 Cv, typically met by a 2-inch globe valve (rated ~40 to 45 Cv), one size smaller than a 3-inch pipe.</li></ul>
+        </div>
+        <div class="worked-example">
+          <h3>Example 2: Hot boiler feedwater pressure drop with cavitation warning</h3>
+          <ul><li>Given: Hot water at 150 C (Pv = 4.76 bar abs, SG = 0.917) flows at 40 m3/h from P1 = 12.0 bar(a) down to P2 = 6.0 bar(a) through a rotary valve with FL = 0.68.</li><li>Step 1 (Actual dP): dP = 6.0 bar (87.0 psi).</li><li>Step 2 (Choked limit): With Pv = 69.0 psia, FF = 0.919, so dP_choked = 0.68^2 * (174.0 - 0.919 * 69.0) = 51.1 psi (3.53 bar).</li><li>Step 3 (Result): Actual dP (6.0 bar) exceeds dP_choked (3.53 bar) while P2 &gt; Pv. The rotary valve will suffer severe cavitation. Switching to a multistage globe valve with FL = 0.95 raises dP_choked to 6.89 bar, eliminating choked cavitation.</li></ul>
+        </div><h2 id="mistakes">Common control valve sizing mistakes</h2>
+        <ul><li>Sizing only for maximum flow without checking minimum turndown flow: Always run three cases (minimum, normal, maximum flow). Pump head rises at low flow, increasing available dP across the valve just when Cv needs to be smallest.</li><li>Ignoring piping geometry factor Fp when reducers are installed: Installing a 2-inch valve inside a 4-inch pipe introduces reducer losses that reduce effective installed Cv by 5 to 15 percent. Verify Fp from manufacturer sizing software for final purchase orders.</li><li>Forgetting high viscosity corrections (Reynolds factor FR): Heavy oils and polymers with low valve Reynolds numbers require larger Cv than turbulent water equations predict.</li><li>Selecting a linear trim when system pressure drop varies widely with flow: In pumped piping loops where friction consumes most pressure at high flow, an equal-percentage valve characteristic compensates for falling valve dP and yields near-linear installed loop gain.</li></ul>
+        <h2 id="faq">Frequently asked questions</h2>
+        <div class="faq-list">
+          <details class="faq-item">
+          <summary>How do I convert between Cv and Kv?</summary>
+          <p>Multiply Cv by 0.865 to obtain Kv, or divide Kv by 0.865 (multiply by 1.156) to obtain Cv. For example, a valve rated at 100 Cv equals 86.5 Kv.</p>
+        </details><details class="faq-item">
+          <summary>What is the difference between cavitation and flashing in a control valve?</summary>
+          <p>Both begin when vena contracta pressure drops below liquid vapor pressure Pv. In cavitation, downstream pressure P2 recovers above Pv and bubbles implode violently. In flashing, P2 stays below Pv and vapor remains permanently in the downstream line.</p>
+        </details><details class="faq-item">
+          <summary>Why should a control valve usually be smaller than the pipe diameter?</summary>
+          <p>Pipes are sized for low pressure drop (typically 1.5 to 2.5 m/s), whereas control valves need enough pressure drop authority (typically 25 to 35 percent of dynamic system friction) to control flow accurately without throttling right against the seat.</p>
+        </details><details class="faq-item">
+          <summary>Can I use this liquid Cv formula for steam or compressed air?</summary>
+          <p>No. Compressible gas and steam flow requires expansion factor Y, pressure drop ratio factor xT, molecular weight or specific volume, and compressibility Z per ISA-75.01 gas sizing rules.</p>
+        </details>
+        </div>
+        <div class="notice-box">
+          <strong>Engineering disclaimer:</strong> Results are intended for preliminary sizing, education, and field verification. Final equipment specifications and safety relief designs must be stamped by a licensed engineer using applicable ASME, API, ISO, or IEC project codes.
+        </div>
+      </article>
+      <aside class="article-sidebar" aria-label="Page contents and related calculators">
+        <div class="sidebar-section">
+          <p class="sidebar-title">On this page</p>
+          <ul class="sidebar-links">
+            <li><a href="#overview">Why proper control valve Cv sizing prevents hunting and trim damage</a></li><li><a href="#equations">ISA-75.01 / IEC 60534 liquid sizing and choked flow physics</a></li><li><a href="#examples">Worked engineering examples</a></li><li><a href="#mistakes">Common control valve sizing mistakes</a></li><li><a href="#faq">Frequently asked questions</a></li>
+          </ul>
+        </div>
+        <div class="sidebar-section">
+          <p class="sidebar-title">Related references</p>
+          <ul class="sidebar-links">
+            <li><a href="../pipe-pressure-drop/index.html">Pipe Pressure Drop (Darcy-Weisbach)</a></li><li><a href="../pump-power-efficiency/index.html">Centrifugal Pump Power &amp; BHP</a></li><li><a href="../saturated-steam-properties/index.html">Saturated Steam Properties</a></li>
+          </ul>
+        </div>
+        <div class="sidebar-section">
+          <p class="sidebar-title">Verification</p>
+          <ul class="sidebar-links">
+            <li><a href="../../methodology/index.html">Equations &amp; QA standards</a></li>
+            <li><a href="../../contact/index.html">Report a formula issue</a></li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <strong>EngRefDesk</strong> &copy; 2026. Technical reference tools for preliminary engineering calculations.
+      </div>
+      <div class="footer-links">
+        <a href="../../about/index.html">About</a>
+        <a href="../../methodology/index.html">Methodology</a>
+        <a href="../../contact/index.html">Contact</a>
+        <a href="../../privacy-policy/index.html">Privacy Policy</a>
+        <a href="../../terms/index.html">Terms &amp; Disclaimer</a>
+      </div>
+    </div>
+  </footer>
+  <script src="../../assets/calculators.js" defer></script>
+</body>
+</html>

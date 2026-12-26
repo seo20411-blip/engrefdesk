@@ -1,1 +1,1 @@
-# Pending Google AdSense publisher ID (ca-pub-XXXXXXXXXXXXXXXX)
+google.com, pub-2110784174253947, DIRECT, f08c47fec0942fa0

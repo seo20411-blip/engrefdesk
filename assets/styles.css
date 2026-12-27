@@ -440,9 +440,17 @@ h3 {
 
 .calc-actions {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 0.75rem;
   margin-top: 0.35rem;
+}
+
+.share-feedback {
+  margin: 0;
+  min-height: 1.2em;
+  font-size: var(--text-sm);
+  color: var(--ok);
 }
 
 .btn-primary {
@@ -809,5 +817,49 @@ th {
   *::before,
   *::after {
     transition-duration: 0.01ms !important;
+  }
+}
+
+/* Printable Engineering Calculation Sheet */
+@media print {
+  .site-header,
+  .site-footer,
+  .breadcrumb,
+  .calc-actions,
+  .share-feedback,
+  .article-sidebar,
+  .skip-link,
+  .unit-segmented {
+    display: none !important;
+  }
+
+  body {
+    background: #ffffff;
+    color: #000000;
+    font-size: 11pt;
+  }
+
+  .container {
+    max-width: 100%;
+    padding: 0;
+  }
+
+  .calc-workspace {
+    border: 1px solid #999999;
+    page-break-inside: avoid;
+    box-shadow: none;
+  }
+
+  .article-layout {
+    display: block;
+  }
+
+  .prose {
+    max-width: 100%;
+  }
+
+  a {
+    color: #000000;
+    text-decoration: none;
   }
 }

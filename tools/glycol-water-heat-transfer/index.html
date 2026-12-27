@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Glycol-Water Mixture Freeze Point, Density &amp; Flow Correction Calculator | EngRefDesk</title>
+  <meta name="description" content="Calculate ethylene or propylene glycol water mixture freeze point, density, specific heat capacity Cp, and required pumping flow increase % versus pure water.">
+  <link rel="canonical" href="https://engrefdesk.com/tools/glycol-water-heat-transfer/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="EngRefDesk">
+  <meta property="og:title" content="Glycol-Water Mixture Freeze Point, Density &amp; Flow Correction Calculator | EngRefDesk">
+  <meta property="og:description" content="Calculate ethylene or propylene glycol water mixture freeze point, density, specific heat capacity Cp, and required pumping flow increase % versus pure water.">
+  <meta property="og:url" content="https://engrefdesk.com/tools/glycol-water-heat-transfer/">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%23164e9f'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='monospace' font-size='14' font-weight='700' fill='%23ffffff'%3EER%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/styles.css">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Glycol-Water Mixture Freeze Point, Density & Flow Correction Calculator", "url": "https://engrefdesk.com/tools/glycol-water-heat-transfer/", "applicationCategory": "UtilityApplication", "operatingSystem": "All", "description": "Calculate ethylene or propylene glycol water mixture freeze point, density, specific heat capacity Cp, and required pumping flow increase % versus pure water."}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Glycol-Water Mixture Freeze Point, Density & Flow Correction Calculator", "description": "Calculate ethylene or propylene glycol water mixture freeze point, density, specific heat capacity Cp, and required pumping flow increase % versus pure water.", "datePublished": "2026-12-27", "dateModified": "2026-12-27", "author": {"@type": "Organization", "name": "EngRefDesk Technical Editorial Team"}, "publisher": {"@type": "Organization", "name": "EngRefDesk"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the difference between freeze point and burst protection point?", "acceptedAnswer": {"@type": "Answer", "text": "Freeze point is where ice crystals first begin forming (making fluid slushy and unpumpable). Burst protection extends 8 to 15 C colder than freeze point because glycol-water slush expands minimally without splitting steel pipes."}}, {"@type": "Question", "name": "Why should I never use more than 60 percent glycol?", "acceptedAnswer": {"@type": "Answer", "text": "Above 60 percent concentration, heat transfer capacity drops sharply, viscosity spikes, pumping power surges, and ethylene glycol's freeze point actually rises back toward -12.9 C."}}, {"@type": "Question", "name": "When is propylene glycol required over ethylene glycol?", "acceptedAnswer": {"@type": "Answer", "text": "Use propylene glycol whenever any risk of incidental human, food, pharmaceutical, or potable water contact exists, or where local environmental codes prohibit toxic ethylene glycol."}}, {"@type": "Question", "name": "Does glycol require upsizing the expansion tank?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Glycol-water mixtures have a higher thermal expansion coefficient than pure water, typically requiring a 15 to 25 percent larger closed expansion tank."}}]}</script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2110784174253947" crossorigin="anonymous"></script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-L5NRJTRZB2"></script>
+  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-L5NRJTRZB2');</script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../../index.html">
+        <span class="brand-mark" aria-hidden="true">ER</span>
+        <span>EngRefDesk</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a href="../../index.html" aria-current="page">Calculators</a>
+        <a href="../../methodology/index.html">Methodology</a>
+        <a href="../../about/index.html">About</a>
+        <a href="../../contact/index.html">Contact</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main-content">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="../../index.html">Home</a>
+      <span aria-hidden="true">/</span>
+      <span>Thermal &amp; Heat Transfer</span>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">Glycol-Water Thermal Derating</span>
+    </nav>
+
+    <section class="page-intro">
+      <h1>Glycol-Water Mixture Freeze Point, Density &amp; Flow Correction Calculator</h1>
+      <p class="intro-copy">Calculate freeze protection temperature, fluid density, specific heat capacity (Cp), viscosity impact, and required volumetric flow rate correction when replacing pure water with ethylene or propylene glycol.</p>
+      <p class="page-meta">Discipline: Thermal &amp; Heat Transfer | Reviewed by EngRefDesk Technical Editorial Team | Updated 2026-12-27</p>
+    </section>
+
+    <section class="calc-workspace" data-calc-id="glycol-water-heat-transfer" aria-label="Interactive calculator">
+      <form class="calc-form-panel" novalidate>
+        <div class="unit-segmented" role="radiogroup" aria-label="Unit system">
+          <label class="is-active"><input type="radio" name="unit" value="si" checked><span>SI Metric</span></label>
+          <label><input type="radio" name="unit" value="us"><span>US Customary</span></label>
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="inp-glycolType">
+            <span>Glycol fluid type</span>
+            <span class="field-unit" data-unit-si="Type" data-unit-us="Type">Type</span>
+          </label>
+          <select id="inp-glycolType" name="glycolType">
+            <option value="eg">Ethylene Glycol (EG, industrial)</option>
+            <option value="pg" selected>Propylene Glycol (PG, food-safe/low-tox)</option>
+          </select>
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="inp-conc">
+            <span>Glycol concentration by volume</span>
+            <span class="field-unit" data-unit-si="% vol" data-unit-us="% vol">% vol</span>
+          </label>
+          <input id="inp-conc" name="conc" type="number" value="30" step="1" min="0" max="60" required>
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="inp-waterFlow">
+            <span>Design pure-water flow rate</span>
+            <span class="field-unit" data-unit-si="m3/h" data-unit-us="GPM">m3/h</span>
+          </label>
+          <input id="inp-waterFlow" name="waterFlow" type="number" value="50" step="1" min="1" required>
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="inp-deltaT">
+            <span>Loop temperature difference (dT)</span>
+            <span class="field-unit" data-unit-si="C" data-unit-us="F">C</span>
+          </label>
+          <input id="inp-deltaT" name="deltaT" type="number" value="6.0" step="0.5" min="0.5" required>
+        </div>
+        <div class="calc-actions">
+          <button type="submit" class="btn-primary">Recalculate</button>
+          <button type="button" class="btn-reset" data-calc-share>Copy share link</button>
+          <button type="button" class="btn-reset" data-calc-print>Print / PDF sheet</button>
+          <button type="button" class="btn-reset" data-calc-reset>Reset</button>
+        </div>
+        <p class="share-feedback" data-share-feedback aria-live="polite"></p>
+      </form>
+      <div class="calc-results-panel" aria-live="polite">
+        <div class="result-status" data-result-status>Computing engineering parameters...</div>
+        <div class="results-grid" data-results-grid></div>
+        <div class="svg-stage">
+          <div data-svg-container></div>
+          <p class="svg-caption" data-svg-caption></p>
+        </div>
+      </div>
+    </section>
+
+    <div class="article-layout">
+      <article class="prose">
+        <h2 id="overview">Why adding glycol to a chilled water loop reduces thermal capacity and raises pump power</h2>
+        <p>Engineers add inhibited ethylene glycol (EG) or propylene glycol (PG) to outdoor chilled water loops, dry coolers, solar thermal loops, and heat-recovery coils to prevent catastrophic ice burst damage during winter freezes. While glycol protects piping, it degrades almost every thermophysical transport property relative to pure water: specific heat capacity Cp drops significantly, density increases slightly, and dynamic viscosity climbs sharply, especially below 5 C.</p>
+        <p>Because a glycol solution holds less heat per kilogram than pure water, carrying the exact same cooling duty Q at the same loop temperature difference dT requires pumping a higher volumetric flow rate. Simultaneously, higher density and elevated viscosity increase pipe and coil friction pressure drop, forcing centrifugal pumps to draw noticeably more shaft power while lowering heat exchanger convective film coefficients.</p>
+        <p>For that reason, ASHRAE HVAC guidelines emphasize specifying the lowest glycol concentration that safely meets local winter burst-protection or freeze-point criteria, typically 25 to 35 percent by volume, rather than casually pouring in 50 percent glycol &#x27;just to be safe&#x27;.</p><h2 id="equations">Glycol heat capacity balance and required flow correction factor</h2>
+        <pre class="formula-box">Volumetric Heat Capacity: C_vol = rho_mix * Cp_mix
+Flow Correction Factor: F_flow = (rho_water * Cp_water) / (rho_mix * Cp_mix)
+Required Glycol Flow: Q_glycol = Q_water * F_flow
+Loop Thermal Duty (kW) = (Q_m3h / 3600) * rho_mix * Cp_mix_kJ_kgK * dT_C</pre>
+        <p>Notice that volumetric heat carrying capacity depends on the product (rho * Cp), not Cp alone. Although glycol increases fluid density by 3 to 6 percent, specific heat Cp drops much faster (by 10 to 25 percent), leaving net volumetric heat capacity 6 to 18 percent lower than pure water across the 30 to 50 percent concentration range.</p>
+        <p>Choosing between Ethylene Glycol (EG) and Propylene Glycol (PG) involves a clear trade-off between thermophysical efficiency and safety. Ethylene glycol has lower viscosity and superior heat transfer performance, making it the preferred fluid for closed industrial process chillers and outdoor heat rejection, but it is toxic and prohibited near potable water or food processing. Propylene glycol is non-toxic (GRAS-rated when food-grade inhibited) and mandatory in food, beverage, pharmaceutical, and double-wall domestic water loops, at the cost of roughly 40 to 60 percent higher viscosity at cold chilled-water temperatures.</p>
+        <p>Warning on concentration ceiling: NEVER exceed 60 percent ethylene glycol or 60 percent propylene glycol by volume! Above roughly 60 to 65 percent concentration, the freeze point of ethylene glycol actually reverses and rises back upward toward -12 C (pure EG freezes at -12.9 C), while viscosity becomes syrup-like.</p>
+        <div class="table-wrap">
+          <table>
+            <caption class="skip-link">ASHRAE reference freeze point, density, and Cp at 10 C (50 F) vs concentration</caption>
+            <thead><tr><th>Glycol Type &amp; Vol %</th><th>Freeze Point (C / F)</th><th>Density at 10 C (kg/m3)</th><th>Cp at 10 C (kJ/kg*K)</th><th>Flow Correction vs Water</th></tr></thead>
+            <tbody><tr><td>Pure Water (0%)</td><td>0.0 C (32 F)</td><td>999.7</td><td>4.192</td><td>1.000x</td></tr><tr><td>Ethylene Glycol 20%</td><td>-8.5 C (17 F)</td><td>1,028</td><td>3.91</td><td>1.043x (+4.3%)</td></tr><tr><td>Ethylene Glycol 30%</td><td>-15.0 C (5 F)</td><td>1,044</td><td>3.71</td><td>1.082x (+8.2%)</td></tr><tr><td>Ethylene Glycol 40%</td><td>-24.0 C (-11 F)</td><td>1,059</td><td>3.49</td><td>1.134x (+13.4%)</td></tr><tr><td>Ethylene Glycol 50%</td><td>-36.5 C (-34 F)</td><td>1,073</td><td>3.26</td><td>1.198x (+19.8%)</td></tr><tr><td>Propylene Glycol 30%</td><td>-13.0 C (9 F)</td><td>1,032</td><td>3.85</td><td>1.055x (+5.5%)</td></tr><tr><td>Propylene Glycol 40%</td><td>-21.5 C (-7 F)</td><td>1,041</td><td>3.68</td><td>1.094x (+9.4%)</td></tr><tr><td>Propylene Glycol 50%</td><td>-33.5 C (-28 F)</td><td>1,048</td><td>3.47</td><td>1.153x (+15.3%)</td></tr></tbody>
+          </table>
+        </div><h2 id="examples">Worked engineering examples</h2>
+        <div class="worked-example">
+          <h3>Example 1: Converting a 50 m3/h chilled water loop to 30 percent propylene glycol</h3>
+          <ul><li>Given: A chilled water loop designed for 50.0 m3/h pure water at dT = 6.0 C (thermal duty 349 kW) is converted to 30 percent propylene glycol for -13 C freeze protection.</li><li>Step 1 (Fluid properties at ~10 C): 30% PG has density ~1,032 kg/m3 and Cp ~3.85 kJ/(kg*K).</li><li>Step 2 (Flow correction): F_flow = (999.7 * 4.192) / (1032 * 3.85) = 1.055 (+5.5 percent).</li><li>Step 3 (New required flow): Pump must deliver 52.75 m3/h to hold the exact same 349 kW duty at 6.0 C dT, while higher viscosity (~3.8 cP vs 1.3 cP for water at 10 C) raises loop friction head by roughly 18 to 25 percent.</li></ul>
+        </div>
+        <div class="worked-example">
+          <h3>Example 2: Derating penalty of over-concentrating to 50 percent ethylene glycol</h3>
+          <ul><li>Given: Site only needs -15 C freeze protection (30% EG), but a contractor fills the loop to 50 percent EG.</li><li>Step 1 (Flow &amp; coil loss): Flow correction jumps from +8.2 percent to +19.8 percent, and cold viscosity more than doubles, often starving chilled water coils of design cooling capacity on peak summer days.</li></ul>
+        </div><h2 id="mistakes">Common glycol system engineering mistakes</h2>
+        <ul><li>Mixing automotive antifreeze into industrial HVAC or process loops: Automotive antifreeze contains silicate inhibitors that gel and coat heat exchanger tubes, rapidly destroying chiller heat transfer. Always use industrial HVAC-grade inhibited glycol.</li><li>Using galvanized steel pipe in glycol systems: Glycol corrosion inhibitors react chemically with zinc galvanizing, stripping off the coating and forming thick sludge that plugs control valves and plate exchangers. Use black carbon steel, copper, or stainless steel.</li><li>Running below 20 to 25 percent glycol concentration: Very dilute glycol (&lt; 20 percent) actually becomes a nutrient source for bacteria rather than an inhibitor, causing biological fouling and acidic corrosion.</li><li>Forgetting refractometer maintenance checks: Automatic city makeup water valves slowly dilute glycol after minor seal leaks. Test glycol freeze point and pH annually before winter.</li></ul>
+        <h2 id="faq">Frequently asked questions</h2>
+        <div class="faq-list">
+          <details class="faq-item">
+          <summary>What is the difference between freeze point and burst protection point?</summary>
+          <p>Freeze point is where ice crystals first begin forming (making fluid slushy and unpumpable). Burst protection extends 8 to 15 C colder than freeze point because glycol-water slush expands minimally without splitting steel pipes.</p>
+        </details><details class="faq-item">
+          <summary>Why should I never use more than 60 percent glycol?</summary>
+          <p>Above 60 percent concentration, heat transfer capacity drops sharply, viscosity spikes, pumping power surges, and ethylene glycol&#x27;s freeze point actually rises back toward -12.9 C.</p>
+        </details><details class="faq-item">
+          <summary>When is propylene glycol required over ethylene glycol?</summary>
+          <p>Use propylene glycol whenever any risk of incidental human, food, pharmaceutical, or potable water contact exists, or where local environmental codes prohibit toxic ethylene glycol.</p>
+        </details><details class="faq-item">
+          <summary>Does glycol require upsizing the expansion tank?</summary>
+          <p>Yes. Glycol-water mixtures have a higher thermal expansion coefficient than pure water, typically requiring a 15 to 25 percent larger closed expansion tank.</p>
+        </details>
+        </div>
+        <div class="notice-box">
+          <strong>Engineering disclaimer:</strong> Results are intended for preliminary sizing, education, and field verification. Final equipment specifications and safety relief designs must be stamped by a licensed engineer using applicable ASME, API, ISO, or IEC project codes.
+        </div>
+      </article>
+      <aside class="article-sidebar" aria-label="Page contents and related calculators">
+        <div class="sidebar-section">
+          <p class="sidebar-title">On this page</p>
+          <ul class="sidebar-links">
+            <li><a href="#overview">Why adding glycol to a chilled water loop reduces thermal capacity and raises pump power</a></li><li><a href="#equations">Glycol heat capacity balance and required flow correction factor</a></li><li><a href="#examples">Worked engineering examples</a></li><li><a href="#mistakes">Common glycol system engineering mistakes</a></li><li><a href="#faq">Frequently asked questions</a></li>
+          </ul>
+        </div>
+        <div class="sidebar-section">
+          <p class="sidebar-title">Related references</p>
+          <ul class="sidebar-links">
+            <li><a href="../heat-exchanger-lmtd/index.html">Heat Exchanger LMTD &amp; Duty</a></li><li><a href="../pipe-pressure-drop/index.html">Pipe Pressure Drop (Darcy-Weisbach)</a></li><li><a href="../pump-power-efficiency/index.html">Centrifugal Pump Power &amp; BHP</a></li>
+          </ul>
+        </div>
+        <div class="sidebar-section">
+          <p class="sidebar-title">Verification</p>
+          <ul class="sidebar-links">
+            <li><a href="../../methodology/index.html">Equations &amp; QA standards</a></li>
+            <li><a href="../../contact/index.html">Report a formula issue</a></li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <strong>EngRefDesk</strong> &copy; 2026. Technical reference tools for preliminary engineering calculations.
+      </div>
+      <div class="footer-links">
+        <a href="../../about/index.html">About</a>
+        <a href="../../methodology/index.html">Methodology</a>
+        <a href="../../contact/index.html">Contact</a>
+        <a href="../../privacy-policy/index.html">Privacy Policy</a>
+        <a href="../../terms/index.html">Terms &amp; Disclaimer</a>
+      </div>
+    </div>
+  </footer>
+  <script src="../../assets/calculators.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Centrifugal Pump Affinity Laws Calculator (VFD Speed &amp; Impeller Trim) | EngRefDesk</title>
+  <meta name="description" content="Predict centrifugal pump flow, total dynamic head, and brake shaft power after VFD speed adjustment or impeller diameter trimming using the hydraulic affinity laws.">
+  <link rel="canonical" href="https://engrefdesk.com/tools/pump-affinity-laws/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="EngRefDesk">
+  <meta property="og:title" content="Centrifugal Pump Affinity Laws Calculator (VFD Speed &amp; Impeller Trim) | EngRefDesk">
+  <meta property="og:description" content="Predict centrifugal pump flow, total dynamic head, and brake shaft power after VFD speed adjustment or impeller diameter trimming using the hydraulic affinity laws.">
+  <meta property="og:url" content="https://engrefdesk.com/tools/pump-affinity-laws/">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%23164e9f'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='monospace' font-size='14' font-weight='700' fill='%23ffffff'%3EER%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/styles.css">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Centrifugal Pump Affinity Laws Calculator (VFD Speed & Impeller Trim)", "url": "https://engrefdesk.com/tools/pump-affinity-laws/", "applicationCategory": "UtilityApplication", "operatingSystem": "All", "description": "Predict centrifugal pump flow, total dynamic head, and brake shaft power after VFD speed adjustment or impeller diameter trimming using the hydraulic affinity laws."}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Centrifugal Pump Affinity Laws Calculator (VFD Speed & Impeller Trim)", "description": "Predict centrifugal pump flow, total dynamic head, and brake shaft power after VFD speed adjustment or impeller diameter trimming using the hydraulic affinity laws.", "datePublished": "2026-12-27", "dateModified": "2026-12-27", "author": {"@type": "Organization", "name": "EngRefDesk Technical Editorial Team"}, "publisher": {"@type": "Organization", "name": "EngRefDesk"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Should I trim an impeller or install a VFD on an oversized pump?", "acceptedAnswer": {"@type": "Answer", "text": "If the pump runs at a single steady flow rate all year and is simply oversized, trimming the impeller is far cheaper, requires zero electronics maintenance, and has zero inverter loss. If process flow varies continuously across shifts or seasons, install a VFD."}}, {"@type": "Question", "name": "Why does the affinity law fail on high-static-head pumping systems?", "acceptedAnswer": {"@type": "Answer", "text": "The affinity laws trace a parabola through the origin (H = k * Q^2). When fixed static elevation or vessel pressure shifts the system curve upward, the intersection with the reduced-speed pump curve moves to lower efficiency and smaller flow drop-off."}}, {"@type": "Question", "name": "How far can a centrifugal impeller safely be trimmed?", "acceptedAnswer": {"@type": "Answer", "text": "Most end-suction pumps allow trimming up to 15 to 20 percent below maximum impeller diameter, bounded strictly by the minimum diameter line printed on the pump curve."}}, {"@type": "Question", "name": "Does increasing pump speed with a VFD above 60 Hz require a bigger motor?", "acceptedAnswer": {"@type": "Answer", "text": "Almost always yes. Increasing speed just 10 percent raises required shaft power by 33.1 percent, which usually exceeds standard 15 percent motor design margins."}}]}</script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2110784174253947" crossorigin="anonymous"></script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-L5NRJTRZB2"></script>
+  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-L5NRJTRZB2');</script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../../index.html">
+        <span class="brand-mark" aria-hidden="true">ER</span>
+        <span>EngRefDesk</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a href="../../index.html" aria-current="page">Calculators</a>
+        <a href="../../methodology/index.html">Methodology</a>
+        <a href="../../about/index.html">About</a>
+        <a href="../../contact/index.html">Contact</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main-content">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="../../index.html">Home</a>
+      <span aria-hidden="true">/</span>
+      <span>Pumps &amp; Rotating Equipment</span>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">Pump Affinity Laws (VFD / Trim)</span>
+    </nav>
+
+    <section class="page-intro">
+      <h1>Centrifugal Pump Affinity Laws Calculator (VFD Speed &amp; Impeller Trim)</h1>
+      <p class="intro-copy">Calculate new centrifugal pump volumetric flow, total dynamic head, shaft power, and annual electricity savings when changing pump speed via a VFD or trimming impeller diameter.</p>
+      <p class="page-meta">Discipline: Pumps &amp; Rotating Equipment | Reviewed by EngRefDesk Technical Editorial Team | Updated 2026-12-27</p>
+    </section>
+
+    <section class="calc-workspace" data-calc-id="pump-affinity-laws" aria-label="Interactive calculator">
+      <form class="calc-form-panel" novalidate>
+        <div class="unit-segmented" role="radiogroup" aria-label="Unit system">
+          <label class="is-active"><input type="radio" name="unit" value="si" checked><span>SI Metric</span></label>
+          <label><input type="radio" name="unit" value="us"><span>US Customary</span></label>
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="inp-mode">
+            <span>Adjustment method</span>
+            <span class="field-unit" data-unit-si="Method" data-unit-us="Method">Method</span>
+          </label>
+          <select id="inp-mode" name="mode">
+            <option value="speed" selected>VFD speed change (N1 -&gt; N2)</option>
+            <option value="impeller">Impeller trim (D1 -&gt; D2)</option>
+          </select>
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="inp-q1">
+            <span>Initial flow rate (Q1)</span>
+            <span class="field-unit" data-unit-si="m3/h" data-unit-us="GPM">m3/h</span>
+          </label>
+          <input id="inp-q1" name="q1" type="number" value="120" step="2" min="1" required>
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="inp-h1">
+            <span>Initial total head (H1)</span>
+            <span class="field-unit" data-unit-si="m" data-unit-us="ft">m</span>
+          </label>
+          <input id="inp-h1" name="h1" type="number" value="50" step="0.5" min="1" required>
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="inp-p1">
+            <span>Initial shaft power (P1)</span>
+            <span class="field-unit" data-unit-si="kW" data-unit-us="BHP">kW</span>
+          </label>
+          <input id="inp-p1" name="p1" type="number" value="22.5" step="0.5" min="0.1" required>
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="inp-val1">
+            <span>Initial RPM or Impeller D1</span>
+            <span class="field-unit" data-unit-si="RPM / mm" data-unit-us="RPM / in">RPM / mm</span>
+          </label>
+          <input id="inp-val1" name="val1" type="number" value="1480" step="5" min="10" required>
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="inp-val2">
+            <span>New RPM or Trimmed D2</span>
+            <span class="field-unit" data-unit-si="RPM / mm" data-unit-us="RPM / in">RPM / mm</span>
+          </label>
+          <input id="inp-val2" name="val2" type="number" value="1184" step="5" min="10" required>
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="inp-hours">
+            <span>Annual operating hours</span>
+            <span class="field-unit" data-unit-si="h/yr" data-unit-us="h/yr">h/yr</span>
+          </label>
+          <input id="inp-hours" name="hours" type="number" value="6500" step="100" min="100" max="8760" required>
+        </div>
+        <div class="calc-actions">
+          <button type="submit" class="btn-primary">Recalculate</button>
+          <button type="button" class="btn-reset" data-calc-share>Copy share link</button>
+          <button type="button" class="btn-reset" data-calc-print>Print / PDF sheet</button>
+          <button type="button" class="btn-reset" data-calc-reset>Reset</button>
+        </div>
+        <p class="share-feedback" data-share-feedback aria-live="polite"></p>
+      </form>
+      <div class="calc-results-panel" aria-live="polite">
+        <div class="result-status" data-result-status>Computing engineering parameters...</div>
+        <div class="results-grid" data-results-grid></div>
+        <div class="svg-stage">
+          <div data-svg-container></div>
+          <p class="svg-caption" data-svg-caption></p>
+        </div>
+      </div>
+    </section>
+
+    <div class="article-layout">
+      <article class="prose">
+        <h2 id="overview">When pump affinity laws work accurately and when static head breaks the cubic rule</h2>
+        <p>The centrifugal pump affinity laws are dimensional similarity relationships that predict how a pump&#x27;s hydraulic performance shifts when rotational speed N is adjusted with a variable frequency drive (VFD) or when the impeller outside diameter D is machined down in a lathe. For speed changes at constant impeller diameter, volumetric flow scales linearly with speed (N2/N1), developed head scales with the square of speed (N2/N1)^2, and brake shaft power scales with the cube of speed (N2/N1)^3.</p>
+        <p>That cubic power relationship explains why trimming an oversized impeller or adding a VFD is one of the fastest energy conservation wins in industrial utilities. Reducing pump speed by just 20 percent (from 1,480 RPM to 1,184 RPM, or 50 Hz to 40 Hz) cuts shaft power to 0.80^3 = 51.2 percent of original power, eliminating nearly half of the electricity bill compared with throttling a discharge valve.</p>
+        <p>However, engineers must respect one critical caveat: the affinity laws trace points of equal efficiency along a pure parabolic friction curve (zero static elevation head). If your pump lifts water 30 meters vertically into an elevated cooling tower or feeds a pressurized 4-bar boiler drum, static head does not drop when pump speed falls. Slowing a high-static-head pump down too far causes its shutoff head to drop below static elevation, stalling flow to zero while the impeller churns hot water.</p><h2 id="equations">Speed-change and impeller-trim affinity law equations</h2>
+        <pre class="formula-box">Ratio r = N2 / N1   (or D2 / D1 for small impeller trims &lt;= 15%)
+Q2 = Q1 * r
+H2 = H1 * r^2
+P2 = P1 * r^3
+Annual Energy Delta (kWh/yr) = (P1_kW - P2_kW) * Operating_Hours</pre>
+        <p>For rotational speed changes via VFD, the exact affinity equations hold remarkably well across a wide speed band (typically 50 to 105 percent of rated speed) in closed-loop chilled water, hot water heating, and recirculating process loops where static elevation head is zero.</p>
+        <p>For impeller diameter trimming, hydraulic similarity is approximate because trimming outer shroud diameter changes blade exit angles and widens clearance between the impeller tip and volute cutwater. Consequently, Hydraulic Institute guidelines warn that impeller trims beyond 15 to 20 percent of maximum impeller diameter drop pump efficiency noticeably and yield slightly less head than the pure squared law predicts. Always confirm final trim diameters against the manufacturer&#x27;s published multi-diameter family curve.</p>
+        <p>Also remember speed increases! Boosting a 50 Hz pump to 60 Hz (+20 percent speed) multiplies required shaft power by 1.20^3 = 1.728, a 73 percent surge in shaft load that will immediately overload a standard motor unless the driver and mechanical seal pressure rating are checked first.</p>
+        <div class="table-wrap">
+          <table>
+            <caption class="skip-link">Ideal friction-only pump affinity scaling table relative to 100 percent rated speed</caption>
+            <thead><tr><th>Speed Ratio (N2 / N1)</th><th>Frequency (50 Hz / 60 Hz)</th><th>Flow (Q2 / Q1)</th><th>Head (H2 / H1)</th><th>Power (P2 / P1)</th></tr></thead>
+            <tbody><tr><td>100%</td><td>50 Hz / 60 Hz</td><td>100%</td><td>100%</td><td>100%</td></tr><tr><td>90%</td><td>45 Hz / 54 Hz</td><td>90%</td><td>81%</td><td>72.9%</td></tr><tr><td>80%</td><td>40 Hz / 48 Hz</td><td>80%</td><td>64%</td><td>51.2%</td></tr><tr><td>70%</td><td>35 Hz / 42 Hz</td><td>70%</td><td>49%</td><td>34.3%</td></tr><tr><td>60%</td><td>30 Hz / 36 Hz</td><td>60%</td><td>36%</td><td>21.6%</td></tr><tr><td>110% (Over-speed)</td><td>55 Hz / 66 Hz</td><td>110%</td><td>121%</td><td>133.1%</td></tr></tbody>
+          </table>
+        </div><h2 id="examples">Worked engineering examples</h2>
+        <div class="worked-example">
+          <h3>Example 1: Closed-loop chilled water pump slowed 20 percent by VFD</h3>
+          <ul><li>Given: A 4-pole closed-loop pump runs at 1,480 RPM delivering 120 m3/h at 50 m head and drawing 22.5 kW shaft power. A VFD lowers speed to 1,184 RPM (ratio r = 0.80) for 6,500 hours/yr.</li><li>Step 1 (New flow &amp; head): Q2 = 120 * 0.80 = 96.0 m3/h. H2 = 50 * 0.64 = 32.0 m.</li><li>Step 2 (New shaft power): P2 = 22.5 * 0.512 = 11.52 kW, cutting continuous shaft load by 10.98 kW.</li><li>Step 3 (Annual savings): 10.98 kW * 6,500 h = 71,370 kWh/yr saved (at $0.12/kWh, ~$8,564/yr).</li></ul>
+        </div>
+        <div class="worked-example">
+          <h3>Example 2: Trimming an oversized 250 mm impeller down to 225 mm</h3>
+          <ul><li>Given: A fixed-speed pump with a 250 mm impeller is permanently throttled because head is too high. Maintenance trims the impeller by 10 percent to 225 mm (r = 0.90).</li><li>Step 1 (Predicted performance): Flow scales to 90 percent, head drops 19 percent to 81 percent, and shaft power drops 27.1 percent to 72.9 percent, permanently eliminating throttling waste with zero VFD capital cost.</li></ul>
+        </div><h2 id="mistakes">Common pump affinity law mistakes</h2>
+        <ul><li>Applying the cubic power law directly to a boiler feedwater or tall cooling-tower lift pump: Static head forces the operating point leftward off the affinity parabola, reducing actual VFD energy savings compared with friction-only loops.</li><li>Running a VFD pump below minimum continuous thermal flow (MCSF): Slowing a high-static-head pump until flow hits zero turns shaft power into boiling heat inside the casing within minutes. Always program a VFD minimum speed floor above static shutoff head.</li><li>Trimming an impeller below the manufacturer&#x27;s minimum cut diameter: Excessive trim causes severe internal recirculation, vibration, and low efficiency.</li><li>Forgetting NPSHr benefits when slowing down: Lowering speed reduces NPSHr approximately with the square of speed (N2/N1)^2, often curing marginal cavitation problems simultaneously.</li></ul>
+        <h2 id="faq">Frequently asked questions</h2>
+        <div class="faq-list">
+          <details class="faq-item">
+          <summary>Should I trim an impeller or install a VFD on an oversized pump?</summary>
+          <p>If the pump runs at a single steady flow rate all year and is simply oversized, trimming the impeller is far cheaper, requires zero electronics maintenance, and has zero inverter loss. If process flow varies continuously across shifts or seasons, install a VFD.</p>
+        </details><details class="faq-item">
+          <summary>Why does the affinity law fail on high-static-head pumping systems?</summary>
+          <p>The affinity laws trace a parabola through the origin (H = k * Q^2). When fixed static elevation or vessel pressure shifts the system curve upward, the intersection with the reduced-speed pump curve moves to lower efficiency and smaller flow drop-off.</p>
+        </details><details class="faq-item">
+          <summary>How far can a centrifugal impeller safely be trimmed?</summary>
+          <p>Most end-suction pumps allow trimming up to 15 to 20 percent below maximum impeller diameter, bounded strictly by the minimum diameter line printed on the pump curve.</p>
+        </details><details class="faq-item">
+          <summary>Does increasing pump speed with a VFD above 60 Hz require a bigger motor?</summary>
+          <p>Almost always yes. Increasing speed just 10 percent raises required shaft power by 33.1 percent, which usually exceeds standard 15 percent motor design margins.</p>
+        </details>
+        </div>
+        <div class="notice-box">
+          <strong>Engineering disclaimer:</strong> Results are intended for preliminary sizing, education, and field verification. Final equipment specifications and safety relief designs must be stamped by a licensed engineer using applicable ASME, API, ISO, or IEC project codes.
+        </div>
+      </article>
+      <aside class="article-sidebar" aria-label="Page contents and related calculators">
+        <div class="sidebar-section">
+          <p class="sidebar-title">On this page</p>
+          <ul class="sidebar-links">
+            <li><a href="#overview">When pump affinity laws work accurately and when static head breaks the cubic rule</a></li><li><a href="#equations">Speed-change and impeller-trim affinity law equations</a></li><li><a href="#examples">Worked engineering examples</a></li><li><a href="#mistakes">Common pump affinity law mistakes</a></li><li><a href="#faq">Frequently asked questions</a></li>
+          </ul>
+        </div>
+        <div class="sidebar-section">
+          <p class="sidebar-title">Related references</p>
+          <ul class="sidebar-links">
+            <li><a href="../pump-power-efficiency/index.html">Centrifugal Pump Power &amp; BHP</a></li><li><a href="../npsh-available/index.html">Pump NPSHa &amp; Cavitation</a></li><li><a href="../fan-blower-power/index.html">Fan &amp; Blower Power + Affinity</a></li>
+          </ul>
+        </div>
+        <div class="sidebar-section">
+          <p class="sidebar-title">Verification</p>
+          <ul class="sidebar-links">
+            <li><a href="../../methodology/index.html">Equations &amp; QA standards</a></li>
+            <li><a href="../../contact/index.html">Report a formula issue</a></li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <strong>EngRefDesk</strong> &copy; 2026. Technical reference tools for preliminary engineering calculations.
+      </div>
+      <div class="footer-links">
+        <a href="../../about/index.html">About</a>
+        <a href="../../methodology/index.html">Methodology</a>
+        <a href="../../contact/index.html">Contact</a>
+        <a href="../../privacy-policy/index.html">Privacy Policy</a>
+        <a href="../../terms/index.html">Terms &amp; Disclaimer</a>
+      </div>
+    </div>
+  </footer>
+  <script src="../../assets/calculators.js" defer></script>
+</body>
+</html>

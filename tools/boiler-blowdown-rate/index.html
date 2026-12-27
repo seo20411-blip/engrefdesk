@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Boiler Blowdown Rate &amp; Thermal Energy Loss Calculator | EngRefDesk</title>
+  <meta name="description" content="Calculate required continuous boiler blowdown percentage, blowdown flow rate, total feedwater demand, and thermal heat loss from feedwater and boiler water TDS limits.">
+  <link rel="canonical" href="https://engrefdesk.com/tools/boiler-blowdown-rate/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="EngRefDesk">
+  <meta property="og:title" content="Boiler Blowdown Rate &amp; Thermal Energy Loss Calculator | EngRefDesk">
+  <meta property="og:description" content="Calculate required continuous boiler blowdown percentage, blowdown flow rate, total feedwater demand, and thermal heat loss from feedwater and boiler water TDS limits.">
+  <meta property="og:url" content="https://engrefdesk.com/tools/boiler-blowdown-rate/">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%23164e9f'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='monospace' font-size='14' font-weight='700' fill='%23ffffff'%3EER%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/styles.css">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Boiler Blowdown Rate & Thermal Energy Loss Calculator", "url": "https://engrefdesk.com/tools/boiler-blowdown-rate/", "applicationCategory": "UtilityApplication", "operatingSystem": "All", "description": "Calculate required continuous boiler blowdown percentage, blowdown flow rate, total feedwater demand, and thermal heat loss from feedwater and boiler water TDS limits."}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Boiler Blowdown Rate & Thermal Energy Loss Calculator", "description": "Calculate required continuous boiler blowdown percentage, blowdown flow rate, total feedwater demand, and thermal heat loss from feedwater and boiler water TDS limits.", "datePublished": "2026-12-27", "dateModified": "2026-12-27", "author": {"@type": "Organization", "name": "EngRefDesk Technical Editorial Team"}, "publisher": {"@type": "Organization", "name": "EngRefDesk"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the difference between continuous surface blowdown and intermittent bottom blowdown?", "acceptedAnswer": {"@type": "Answer", "text": "Surface blowdown skims dissolved solids continuously from just below the steam drum waterline to control TDS. Bottom blowdown opens briefly once or twice per shift to flush suspended mud and iron sludge out of the lowest header."}}, {"@type": "Question", "name": "How is boiler water conductivity related to TDS?", "acceptedAnswer": {"@type": "Answer", "text": "Neutralized boiler water conductivity in microsiemens per centimeter (uS/cm) multiplied by roughly 0.65 to 0.70 approximates TDS in ppm, allowing online conductivity probes to automate blowdown valves."}}, {"@type": "Question", "name": "Why does increasing boiler pressure lower allowable TDS?", "acceptedAnswer": {"@type": "Answer", "text": "Higher pressure reduces the density difference between steam and water, making foaming and droplet carryover much easier and accelerating high-heat-flux tube deposition."}}, {"@type": "Question", "name": "How much blowdown heat can a flash tank and heat exchanger recover?", "acceptedAnswer": {"@type": "Answer", "text": "Combining a low-pressure blowdown flash vessel with a liquid-to-liquid makeup water preheater typically recovers 70 to 80 percent of blowdown thermal energy."}}]}</script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2110784174253947" crossorigin="anonymous"></script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-L5NRJTRZB2"></script>
+  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-L5NRJTRZB2');</script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../../index.html">
+        <span class="brand-mark" aria-hidden="true">ER</span>
+        <span>EngRefDesk</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a href="../../index.html" aria-current="page">Calculators</a>
+        <a href="../../methodology/index.html">Methodology</a>
+        <a href="../../about/index.html">About</a>
+        <a href="../../contact/index.html">Contact</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main-content">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="../../index.html">Home</a>
+      <span aria-hidden="true">/</span>
+      <span>Thermal &amp; Heat Transfer</span>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">Boiler Blowdown &amp; TDS Loss</span>
+    </nav>
+
+    <section class="page-intro">
+      <h1>Boiler Blowdown Rate &amp; Thermal Energy Loss Calculator</h1>
+      <p class="intro-copy">Determine required continuous steam boiler blowdown percentage, blowdown mass flow, total feedwater requirement, and continuous sensible heat loss based on feedwater TDS and maximum boiler TDS limits.</p>
+      <p class="page-meta">Discipline: Thermal &amp; Heat Transfer | Reviewed by EngRefDesk Technical Editorial Team | Updated 2026-12-27</p>
+    </section>
+
+    <section class="calc-workspace" data-calc-id="boiler-blowdown-rate" aria-label="Interactive calculator">
+      <form class="calc-form-panel" novalidate>
+        <div class="unit-segmented" role="radiogroup" aria-label="Unit system">
+          <label class="is-active"><input type="radio" name="unit" value="si" checked><span>SI Metric</span></label>
+          <label><input type="radio" name="unit" value="us"><span>US Customary</span></label>
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="inp-steamRate">
+            <span>Boiler steam generation rate</span>
+            <span class="field-unit" data-unit-si="kg/h" data-unit-us="lb/h">kg/h</span>
+          </label>
+          <input id="inp-steamRate" name="steamRate" type="number" value="10000" step="250" min="100" required>
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="inp-fwTds">
+            <span>Feedwater TDS (after condensate return)</span>
+            <span class="field-unit" data-unit-si="ppm" data-unit-us="ppm">ppm</span>
+          </label>
+          <input id="inp-fwTds" name="fwTds" type="number" value="120" step="5" min="1" required>
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="inp-maxTds">
+            <span>Max allowable boiler water TDS</span>
+            <span class="field-unit" data-unit-si="ppm" data-unit-us="ppm">ppm</span>
+          </label>
+          <input id="inp-maxTds" name="maxTds" type="number" value="3000" step="100" min="100" required>
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="inp-pressure">
+            <span>Boiler operating gauge pressure</span>
+            <span class="field-unit" data-unit-si="barg" data-unit-us="psig">barg</span>
+          </label>
+          <input id="inp-pressure" name="pressure" type="number" value="10.0" step="0.5" min="0.5" required>
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="inp-fwTemp">
+            <span>Feedwater supply temperature</span>
+            <span class="field-unit" data-unit-si="C" data-unit-us="F">C</span>
+          </label>
+          <input id="inp-fwTemp" name="fwTemp" type="number" value="85" step="1" min="5" required>
+        </div>
+        <div class="calc-actions">
+          <button type="submit" class="btn-primary">Recalculate</button>
+          <button type="button" class="btn-reset" data-calc-share>Copy share link</button>
+          <button type="button" class="btn-reset" data-calc-print>Print / PDF sheet</button>
+          <button type="button" class="btn-reset" data-calc-reset>Reset</button>
+        </div>
+        <p class="share-feedback" data-share-feedback aria-live="polite"></p>
+      </form>
+      <div class="calc-results-panel" aria-live="polite">
+        <div class="result-status" data-result-status>Computing engineering parameters...</div>
+        <div class="results-grid" data-results-grid></div>
+        <div class="svg-stage">
+          <div data-svg-container></div>
+          <p class="svg-caption" data-svg-caption></p>
+        </div>
+      </div>
+    </section>
+
+    <div class="article-layout">
+      <article class="prose">
+        <h2 id="overview">Why controlling boiler blowdown saves both fuel and heat transfer surfaces</h2>
+        <p>As a steam boiler boils feedwater into pure vapor, nearly all dissolved mineral solids (calcium, magnesium, sodium, silica, chlorides, and treatment chemicals) remain behind in the boiler drum. Left unchecked, total dissolved solids (TDS) climb continuously until water foams inside the steam drum, causing wet carryover into steam headers, fouled superheater tubes, eroded turbine blades, and hard waterside scale.</p>
+        <p>Continuous surface blowdown removes concentrated water from just below the steam drum waterline to hold boiler TDS safely below the manufacturer&#x27;s ASME or ABMA ceiling. However, every kilogram of blowdown water exits the boiler at full saturation temperature (184 C at 10 barg), carrying away valuable sensible heat and expensive treated water. Excessive manual blowdown is one of the quietest, most expensive energy leaks in industrial boiler rooms.</p>
+        <p>Maximizing clean condensate return is the single most effective way to slash blowdown loss. Because returned steam condensate has near-zero TDS (&lt; 5 ppm), raising condensate return from 50 percent to 80 percent cuts blended feedwater TDS by 60 percent, cutting required blowdown rate and blowdown fuel loss proportionally.</p><h2 id="equations">Boiler TDS mass balance and blowdown heat loss formulas</h2>
+        <pre class="formula-box">Blowdown % of Steam: B_pct = (TDS_feed / (TDS_boiler - TDS_feed)) * 100
+Blowdown Flow: m_bd = m_steam * (TDS_feed / (TDS_boiler - TDS_feed))
+Feedwater Flow: m_fw = m_steam + m_bd
+Blowdown Heat Loss (kW) = (m_bd_kgh / 3600) * (h_f,boiler - h_f,feedwater)</pre>
+        <p>Notice the denominator (TDS_boiler - TDS_feed) rather than TDS_boiler alone. Because dissolved solids enter with total feedwater (m_steam + m_bd) and leave only in the blowdown stream m_bd, steady-state salt conservation requires (m_steam + m_bd) * TDS_feed = m_bd * TDS_boiler. Rearranging gives the exact blowdown ratio relative to steam export.</p>
+        <p>Thermal energy lost in blowdown equals the mass flow of blowdown multiplied by the enthalpy rise between incoming feedwater (approximately 4.186 * T_fw kJ/kg) and saturated boiler water h_f at drum pressure. Dividing that heat loss by total boiler steam enthalpy absorption gives the direct percentage efficiency penalty caused by unrecovered blowdown.</p>
+        <p>When continuous blowdown exceeds 3 to 5 percent of steam output on boilers larger than 5 tons/hour, installing a two-stage blowdown heat recovery package (a flash vessel feeding low-pressure steam into the deaerator, followed by a stainless-steel blowdown cooler preheating cold makeup water) routinely recovers 70 to 80 percent of blowdown thermal energy.</p>
+        <div class="table-wrap">
+          <table>
+            <caption class="skip-link">ABMA / ASME general maximum boiler water TDS guidelines by operating pressure</caption>
+            <thead><tr><th>Boiler Drum Pressure</th><th>Typical Max Boiler TDS (ppm)</th><th>Typical Max Silica (ppm)</th><th>Typical Feedwater Quality</th></tr></thead>
+            <tbody><tr><td>0 to 20 barg (0 to 300 psig)</td><td>3,000 to 3,500 ppm</td><td>125 to 150 ppm</td><td>Softened makeup + condensate</td></tr><tr><td>20 to 31 barg (300 to 450 psig)</td><td>2,500 to 3,000 ppm</td><td>90 ppm</td><td>Softened / RO makeup</td></tr><tr><td>31 to 41 barg (450 to 600 psig)</td><td>2,000 to 2,500 ppm</td><td>40 ppm</td><td>RO or partial demin</td></tr><tr><td>41 to 62 barg (600 to 900 psig)</td><td>1,000 to 1,500 ppm</td><td>20 ppm</td><td>Demineralized water</td></tr><tr><td>&gt; 62 barg (&gt; 900 psig)</td><td>50 to 500 ppm</td><td>&lt; 5 ppm</td><td>Full polishing demin</td></tr></tbody>
+          </table>
+        </div><h2 id="examples">Worked engineering examples</h2>
+        <div class="worked-example">
+          <h3>Example 1: 10 ton/h packaged steam boiler at 10 barg</h3>
+          <ul><li>Given: A boiler exports 10,000 kg/h of 10.0 barg saturated steam (hf = 781.6 kJ/kg). Blended feedwater at 85 C (hf_fw = 355.8 kJ/kg) has 120 ppm TDS, and maximum drum limit is 3,000 ppm TDS.</li><li>Step 1 (Blowdown rate): m_bd = 10,000 * (120 / (3,000 - 120)) = 416.7 kg/h (4.17 percent of steam output, 25 cycles of concentration).</li><li>Step 2 (Total feedwater): m_fw = 10,000 + 416.7 = 10,417 kg/h.</li><li>Step 3 (Thermal loss): Q_bd = (416.7 / 3600) * (781.6 - 355.8) = 49.3 kW continuous heat loss (about 0.7 percent of boiler steam duty).</li></ul>
+        </div>
+        <div class="worked-example">
+          <h3>Example 2: Penalty of running manual fixed blowdown at 10 percent instead of automated TDS control</h3>
+          <ul><li>Given: Operators leave a manual needle valve cracked open at 1,000 kg/h (10 percent blowdown) instead of the 417 kg/h actually needed.</li><li>Step 1 (Excess loss): Extra 583 kg/h of 184 C water wastes 69 kW continuously (~550 MWh/yr fuel plus 4,660 m3/yr treated water and oxygen scavenger chemical).</li><li>Step 2 (Retrofit takeaway): An automated conductivity-controlled continuous blowdown valve pays back in months.</li></ul>
+        </div><h2 id="mistakes">Common boiler blowdown control mistakes</h2>
+        <ul><li>Using raw city makeup TDS instead of blended feedwater TDS: Always weight makeup TDS by (1 - condensate_return_fraction). With 70 percent condensate return and 400 ppm raw makeup, actual feedwater TDS is only ~120 ppm.</li><li>Relying solely on intermittent bottom mud-drum blowdown to control TDS: Bottom blowdown removes settled sludge in short 5 to 10 second bursts, whereas dissolved solids concentrate near the top evaporating surface and must be controlled via continuous surface skimming.</li><li>Ignoring silica or alkalinity limits when TDS looks acceptable: On medium- and high-pressure boilers, silica volatility or caustic alkalinity often hits its allowable limit before total TDS does; always control blowdown to the tightest limiting water-chemistry parameter.</li><li>Blowing down directly into a PVC or municipal drain without cooling: Hot blowdown exceeds 100 C and flashes violently. Always route blowdown through a vented blowdown separator/quench tank cooled below 60 C (140 F).</li></ul>
+        <h2 id="faq">Frequently asked questions</h2>
+        <div class="faq-list">
+          <details class="faq-item">
+          <summary>What is the difference between continuous surface blowdown and intermittent bottom blowdown?</summary>
+          <p>Surface blowdown skims dissolved solids continuously from just below the steam drum waterline to control TDS. Bottom blowdown opens briefly once or twice per shift to flush suspended mud and iron sludge out of the lowest header.</p>
+        </details><details class="faq-item">
+          <summary>How is boiler water conductivity related to TDS?</summary>
+          <p>Neutralized boiler water conductivity in microsiemens per centimeter (uS/cm) multiplied by roughly 0.65 to 0.70 approximates TDS in ppm, allowing online conductivity probes to automate blowdown valves.</p>
+        </details><details class="faq-item">
+          <summary>Why does increasing boiler pressure lower allowable TDS?</summary>
+          <p>Higher pressure reduces the density difference between steam and water, making foaming and droplet carryover much easier and accelerating high-heat-flux tube deposition.</p>
+        </details><details class="faq-item">
+          <summary>How much blowdown heat can a flash tank and heat exchanger recover?</summary>
+          <p>Combining a low-pressure blowdown flash vessel with a liquid-to-liquid makeup water preheater typically recovers 70 to 80 percent of blowdown thermal energy.</p>
+        </details>
+        </div>
+        <div class="notice-box">
+          <strong>Engineering disclaimer:</strong> Results are intended for preliminary sizing, education, and field verification. Final equipment specifications and safety relief designs must be stamped by a licensed engineer using applicable ASME, API, ISO, or IEC project codes.
+        </div>
+      </article>
+      <aside class="article-sidebar" aria-label="Page contents and related calculators">
+        <div class="sidebar-section">
+          <p class="sidebar-title">On this page</p>
+          <ul class="sidebar-links">
+            <li><a href="#overview">Why controlling boiler blowdown saves both fuel and heat transfer surfaces</a></li><li><a href="#equations">Boiler TDS mass balance and blowdown heat loss formulas</a></li><li><a href="#examples">Worked engineering examples</a></li><li><a href="#mistakes">Common boiler blowdown control mistakes</a></li><li><a href="#faq">Frequently asked questions</a></li>
+          </ul>
+        </div>
+        <div class="sidebar-section">
+          <p class="sidebar-title">Related references</p>
+          <ul class="sidebar-links">
+            <li><a href="../boiler-efficiency-indirect/index.html">Boiler Efficiency &amp; Flue Loss</a></li><li><a href="../flash-steam-recovery/index.html">Flash Steam &amp; Recovery</a></li><li><a href="../saturated-steam-properties/index.html">Saturated Steam Properties</a></li>
+          </ul>
+        </div>
+        <div class="sidebar-section">
+          <p class="sidebar-title">Verification</p>
+          <ul class="sidebar-links">
+            <li><a href="../../methodology/index.html">Equations &amp; QA standards</a></li>
+            <li><a href="../../contact/index.html">Report a formula issue</a></li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <strong>EngRefDesk</strong> &copy; 2026. Technical reference tools for preliminary engineering calculations.
+      </div>
+      <div class="footer-links">
+        <a href="../../about/index.html">About</a>
+        <a href="../../methodology/index.html">Methodology</a>
+        <a href="../../contact/index.html">Contact</a>
+        <a href="../../privacy-policy/index.html">Privacy Policy</a>
+        <a href="../../terms/index.html">Terms &amp; Disclaimer</a>
+      </div>
+    </div>
+  </footer>
+  <script src="../../assets/calculators.js" defer></script>
+</body>
+</html>

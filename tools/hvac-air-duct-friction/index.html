@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HVAC Air Duct Friction Loss &amp; Equivalent Diameter Calculator | EngRefDesk</title>
+  <meta name="description" content="Calculate galvanized air duct friction pressure loss (Pa/m or inWG/100ft), airflow velocity, and Huebscher equivalent round diameter for rectangular HVAC ducts.">
+  <link rel="canonical" href="https://engrefdesk.com/tools/hvac-air-duct-friction/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="EngRefDesk">
+  <meta property="og:title" content="HVAC Air Duct Friction Loss &amp; Equivalent Diameter Calculator | EngRefDesk">
+  <meta property="og:description" content="Calculate galvanized air duct friction pressure loss (Pa/m or inWG/100ft), airflow velocity, and Huebscher equivalent round diameter for rectangular HVAC ducts.">
+  <meta property="og:url" content="https://engrefdesk.com/tools/hvac-air-duct-friction/">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%23164e9f'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='monospace' font-size='14' font-weight='700' fill='%23ffffff'%3EER%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/styles.css">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "HVAC Air Duct Friction Loss & Equivalent Diameter Calculator", "url": "https://engrefdesk.com/tools/hvac-air-duct-friction/", "applicationCategory": "UtilityApplication", "operatingSystem": "All", "description": "Calculate galvanized air duct friction pressure loss (Pa/m or inWG/100ft), airflow velocity, and Huebscher equivalent round diameter for rectangular HVAC ducts."}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "HVAC Air Duct Friction Loss & Equivalent Diameter Calculator", "description": "Calculate galvanized air duct friction pressure loss (Pa/m or inWG/100ft), airflow velocity, and Huebscher equivalent round diameter for rectangular HVAC ducts.", "datePublished": "2026-12-27", "dateModified": "2026-12-27", "author": {"@type": "Organization", "name": "EngRefDesk Technical Editorial Team"}, "publisher": {"@type": "Organization", "name": "EngRefDesk"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is a standard target friction rate for HVAC duct sizing?", "acceptedAnswer": {"@type": "Answer", "text": "Commercial equal-friction layouts commonly target 0.8 to 1.0 Pa/m (0.08 to 0.10 inWG per 100 ft) for quiet, energy-efficient operation."}}, {"@type": "Question", "name": "Why is Huebscher equivalent diameter different from hydraulic diameter (4A/P)?", "acceptedAnswer": {"@type": "Answer", "text": "Hydraulic diameter matches velocity, whereas Huebscher's equation matches equal volumetric airflow AND equal friction loss simultaneously, making it the ASHRAE standard for round-to-rectangular duct conversion."}}, {"@type": "Question", "name": "How do I convert Pa/m to inches of water gauge per 100 feet?", "acceptedAnswer": {"@type": "Answer", "text": "Multiply Pa/m by 0.12237 to obtain inWG per 100 ft. For example, 1.0 Pa/m equals 0.122 inWG/100 ft."}}, {"@type": "Question", "name": "What maximum velocity prevents noisy whistling in office supply ducts?", "acceptedAnswer": {"@type": "Answer", "text": "Keep main office supply trunks under 7.5 m/s (1,500 fpm), branch ducts under 5.0 m/s (1,000 fpm), and final diffuser runouts under 3.0 m/s (600 fpm)."}}]}</script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2110784174253947" crossorigin="anonymous"></script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-L5NRJTRZB2"></script>
+  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-L5NRJTRZB2');</script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../../index.html">
+        <span class="brand-mark" aria-hidden="true">ER</span>
+        <span>EngRefDesk</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a href="../../index.html" aria-current="page">Calculators</a>
+        <a href="../../methodology/index.html">Methodology</a>
+        <a href="../../about/index.html">About</a>
+        <a href="../../contact/index.html">Contact</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main-content">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="../../index.html">Home</a>
+      <span aria-hidden="true">/</span>
+      <span>Fluid Mechanics</span>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">HVAC Air Duct Friction</span>
+    </nav>
+
+    <section class="page-intro">
+      <h1>HVAC Air Duct Friction Loss &amp; Equivalent Diameter Calculator</h1>
+      <p class="intro-copy">Calculate air velocity, friction pressure loss rate (Pa/m or inWG per 100 ft), total run pressure drop, and Huebscher equivalent round diameter for round or rectangular galvanized steel HVAC ducts.</p>
+      <p class="page-meta">Discipline: Fluid Mechanics | Reviewed by EngRefDesk Technical Editorial Team | Updated 2026-12-27</p>
+    </section>
+
+    <section class="calc-workspace" data-calc-id="hvac-air-duct-friction" aria-label="Interactive calculator">
+      <form class="calc-form-panel" novalidate>
+        <div class="unit-segmented" role="radiogroup" aria-label="Unit system">
+          <label class="is-active"><input type="radio" name="unit" value="si" checked><span>SI Metric</span></label>
+          <label><input type="radio" name="unit" value="us"><span>US Customary</span></label>
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="inp-shape">
+            <span>Duct cross-section shape</span>
+            <span class="field-unit" data-unit-si="Shape" data-unit-us="Shape">Shape</span>
+          </label>
+          <select id="inp-shape" name="shape">
+            <option value="rect" selected>Rectangular duct (W x H)</option>
+            <option value="round">Circular round duct (D)</option>
+          </select>
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="inp-airflow">
+            <span>Airflow volume rate</span>
+            <span class="field-unit" data-unit-si="m3/h" data-unit-us="CFM">m3/h</span>
+          </label>
+          <input id="inp-airflow" name="airflow" type="number" value="4500" step="100" min="50" required>
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="inp-width">
+            <span>Duct width (or round diameter)</span>
+            <span class="field-unit" data-unit-si="mm" data-unit-us="in">mm</span>
+          </label>
+          <input id="inp-width" name="width" type="number" value="500" step="10" min="50" required>
+        </div>
+        <div class="field-group" data-show-when-duct="rect">
+          <label class="field-label" for="inp-height">
+            <span>Rectangular duct height</span>
+            <span class="field-unit" data-unit-si="mm" data-unit-us="in">mm</span>
+          </label>
+          <input id="inp-height" name="height" type="number" value="350" step="10" min="50" required>
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="inp-length">
+            <span>Straight duct run length</span>
+            <span class="field-unit" data-unit-si="m" data-unit-us="ft">m</span>
+          </label>
+          <input id="inp-length" name="length" type="number" value="35" step="1" min="1" required>
+        </div>
+        <div class="calc-actions">
+          <button type="submit" class="btn-primary">Recalculate</button>
+          <button type="button" class="btn-reset" data-calc-share>Copy share link</button>
+          <button type="button" class="btn-reset" data-calc-print>Print / PDF sheet</button>
+          <button type="button" class="btn-reset" data-calc-reset>Reset</button>
+        </div>
+        <p class="share-feedback" data-share-feedback aria-live="polite"></p>
+      </form>
+      <div class="calc-results-panel" aria-live="polite">
+        <div class="result-status" data-result-status>Computing engineering parameters...</div>
+        <div class="results-grid" data-results-grid></div>
+        <div class="svg-stage">
+          <div data-svg-container></div>
+          <p class="svg-caption" data-svg-caption></p>
+        </div>
+      </div>
+    </section>
+
+    <div class="article-layout">
+      <article class="prose">
+        <h2 id="overview">How the ASHRAE equal-friction method balances duct noise, space, and fan energy</h2>
+        <p>Sizing ventilation and HVAC ductwork involves balancing three competing constraints: ceiling plenum clearance, acoustic velocity noise, and lifetime supply-fan electricity. Most commercial and industrial duct layouts use the ASHRAE equal-friction method, maintaining a nearly constant frictional pressure gradient of 0.8 to 1.2 Pa/m (0.08 to 0.12 inWG per 100 ft) across main supply trunks and 0.6 to 1.0 Pa/m across branches.</p>
+        <p>Because ceiling plenums rarely allow tall circular ducts, engineers frequently convert a circular duct size into a flatter rectangular duct that produces the exact same frictional pressure drop at the same volumetric airflow. Simply matching cross-sectional area does NOT match pressure drop: a flat 4:1 rectangular duct has far more wetted perimeter steel wall per square meter of flow area than a circle, creating substantially higher friction.</p>
+        <p>Instead, ASHRAE fundamentals rely on Huebscher&#x27;s equivalent circular diameter equation, which converts any rectangular width W and height H into the exact circular diameter D_eq that carries identical airflow at identical friction rate. Keeping aspect ratio (W / H) at or below 3:1 to 4:1 minimizes both sheet-metal gauge weight and fan static pressure.</p><h2 id="equations">Huebscher equivalent diameter and Darcy-Weisbach air duct friction formulas</h2>
+        <pre class="formula-box">Huebscher Equivalent Diameter: D_eq = 1.30 * (W * H)^0.625 / (W + H)^0.25
+Mean Air Velocity: v = Q_m3s / Area_actual
+Darcy-Weisbach Friction Rate: dP/L = f * (1 / D_eq) * (0.5 * rho_air * v_eq^2)
+  Standard air (20 C, sea level): rho = 1.204 kg/m3, nu = 1.51e-5 m2/s, e = 0.09 mm (galvanized)</pre>
+        <p>Notice the subtle distinction between actual mean velocity in the rectangular duct (Q / (W * H)) and equivalent circular velocity (Q / (pi * D_eq^2 / 4)) used inside the friction correlation. Actual rectangular velocity is slightly lower than circular equivalent velocity because a rectangular duct of equal friction requires slightly larger cross-sectional area than the equivalent round duct. Always check acoustic noise limits against actual velocity.</p>
+        <p>This calculator uses galvanized sheet-metal duct roughness e = 0.09 mm (0.0003 ft, ASHRAE medium-smooth galvanized standard with longitudinal seams) with explicit Swamee-Jain friction factor so results match standard ASHRAE Ductulator slide charts across both SI (Pa/m) and US Customary (inWG/100 ft) units.</p>
+        <p>Remember that straight duct friction typically accounts for only 30 to 45 percent of total fan static pressure. Elbows, fire dampers, volume dampers, HEPA filters, cooling coils, and terminal diffusers supply the remaining 55 to 70 percent of system resistance and must be summed separately when selecting a supply fan.</p>
+        <div class="table-wrap">
+          <table>
+            <caption class="skip-link">ASHRAE recommended maximum duct air velocities to control aerodynamic noise</caption>
+            <thead><tr><th>Building / Space Type</th><th>Main Trunk Max Velocity</th><th>Branch Duct Max Velocity</th><th>Target Friction Rate</th></tr></thead>
+            <tbody><tr><td>Offices, libraries, quiet labs</td><td>6.0 to 7.5 m/s (1,200 to 1,500 fpm)</td><td>4.0 to 5.0 m/s (800 to 1,000 fpm)</td><td>0.6 to 0.9 Pa/m</td></tr><tr><td>General commercial retail / schools</td><td>7.5 to 9.0 m/s (1,500 to 1,800 fpm)</td><td>5.0 to 6.5 m/s (1,000 to 1,300 fpm)</td><td>0.8 to 1.2 Pa/m</td></tr><tr><td>Industrial plants / machine rooms</td><td>10.0 to 13.0 m/s (2,000 to 2,500 fpm)</td><td>7.0 to 9.0 m/s (1,400 to 1,800 fpm)</td><td>1.0 to 1.5 Pa/m</td></tr><tr><td>Dust / fume exhaust (transport vel)</td><td>15.0 to 20.0 m/s (3,000 to 4,000 fpm)</td><td>15.0+ m/s (prevent settling)</td><td>Velocity governed</td></tr></tbody>
+          </table>
+        </div><h2 id="examples">Worked engineering examples</h2>
+        <div class="worked-example">
+          <h3>Example 1: Sizing a 500 x 350 mm galvanized commercial supply trunk</h3>
+          <ul><li>Given: An air handling unit pushes 4,500 m3/h (1.250 m3/s, ~2,649 CFM) through 35 m of 500 x 350 mm galvanized rectangular duct (aspect ratio 1.43:1).</li><li>Step 1 (Actual velocity): Area = 0.50 * 0.35 = 0.175 m2, giving actual velocity v = 1.250 / 0.175 = 7.14 m/s (1,406 fpm), clean for a commercial main trunk.</li><li>Step 2 (Huebscher equivalent diameter): D_eq = 1.30 * (500 * 350)^0.625 / (500 + 350)^0.25 = 456.4 mm (18.0 in).</li><li>Step 3 (Friction rate &amp; total drop): Friction gradient is ~1.13 Pa/m (0.138 inWG/100 ft), giving 39.6 Pa total straight-run friction over 35 meters.</li></ul>
+        </div>
+        <div class="worked-example">
+          <h3>Example 2: Penalty of flattening the same area to an 875 x 200 mm duct</h3>
+          <ul><li>Given: Same 0.175 m2 cross-section and 4,500 m3/h airflow squeezed into a wide 875 x 200 mm duct (aspect ratio 4.38:1).</li><li>Step 1 (Smaller D_eq): Huebscher D_eq shrinks from 456 mm down to 415 mm.</li><li>Step 2 (Higher friction): Friction loss jumps nearly 60 percent to ~1.80 Pa/m while requiring 26 percent more sheet metal steel perimeter.</li></ul>
+        </div><h2 id="mistakes">Common HVAC duct design mistakes</h2>
+        <ul><li>Exceeding 4:1 rectangular aspect ratio: High-aspect flat ducts oil-can, rattle under fan pressure, cost dramatically more galvanized sheet metal, and consume excess fan kW.</li><li>Applying galvanized steel roughness to flexible insulated duct: Fully stretched flex duct has roughly 3 to 5 times higher friction than sheet metal; sagged or compressed flex duct can lose 10 times more pressure.</li><li>Ignoring duct air leakage: Unsealed SMACNA Class C ducts at high static pressure can leak 10 to 15 percent of conditioned air into ceiling voids, wasting cooling coil and fan power.</li><li>Forgetting altitude air density correction in mountain cities: Lower air density reduces pressure drop proportionally at constant actual CFM, but requires higher actual CFM to carry the same sensible heating/cooling mass.</li></ul>
+        <h2 id="faq">Frequently asked questions</h2>
+        <div class="faq-list">
+          <details class="faq-item">
+          <summary>What is a standard target friction rate for HVAC duct sizing?</summary>
+          <p>Commercial equal-friction layouts commonly target 0.8 to 1.0 Pa/m (0.08 to 0.10 inWG per 100 ft) for quiet, energy-efficient operation.</p>
+        </details><details class="faq-item">
+          <summary>Why is Huebscher equivalent diameter different from hydraulic diameter (4A/P)?</summary>
+          <p>Hydraulic diameter matches velocity, whereas Huebscher&#x27;s equation matches equal volumetric airflow AND equal friction loss simultaneously, making it the ASHRAE standard for round-to-rectangular duct conversion.</p>
+        </details><details class="faq-item">
+          <summary>How do I convert Pa/m to inches of water gauge per 100 feet?</summary>
+          <p>Multiply Pa/m by 0.12237 to obtain inWG per 100 ft. For example, 1.0 Pa/m equals 0.122 inWG/100 ft.</p>
+        </details><details class="faq-item">
+          <summary>What maximum velocity prevents noisy whistling in office supply ducts?</summary>
+          <p>Keep main office supply trunks under 7.5 m/s (1,500 fpm), branch ducts under 5.0 m/s (1,000 fpm), and final diffuser runouts under 3.0 m/s (600 fpm).</p>
+        </details>
+        </div>
+        <div class="notice-box">
+          <strong>Engineering disclaimer:</strong> Results are intended for preliminary sizing, education, and field verification. Final equipment specifications and safety relief designs must be stamped by a licensed engineer using applicable ASME, API, ISO, or IEC project codes.
+        </div>
+      </article>
+      <aside class="article-sidebar" aria-label="Page contents and related calculators">
+        <div class="sidebar-section">
+          <p class="sidebar-title">On this page</p>
+          <ul class="sidebar-links">
+            <li><a href="#overview">How the ASHRAE equal-friction method balances duct noise, space, and fan energy</a></li><li><a href="#equations">Huebscher equivalent diameter and Darcy-Weisbach air duct friction formulas</a></li><li><a href="#examples">Worked engineering examples</a></li><li><a href="#mistakes">Common HVAC duct design mistakes</a></li><li><a href="#faq">Frequently asked questions</a></li>
+          </ul>
+        </div>
+        <div class="sidebar-section">
+          <p class="sidebar-title">Related references</p>
+          <ul class="sidebar-links">
+            <li><a href="../fan-blower-power/index.html">Fan &amp; Blower Power + Affinity</a></li><li><a href="../compressed-air-pipe/index.html">Compressed Air Pipe Sizing</a></li><li><a href="../pipe-pressure-drop/index.html">Pipe Pressure Drop (Darcy-Weisbach)</a></li>
+          </ul>
+        </div>
+        <div class="sidebar-section">
+          <p class="sidebar-title">Verification</p>
+          <ul class="sidebar-links">
+            <li><a href="../../methodology/index.html">Equations &amp; QA standards</a></li>
+            <li><a href="../../contact/index.html">Report a formula issue</a></li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <strong>EngRefDesk</strong> &copy; 2026. Technical reference tools for preliminary engineering calculations.
+      </div>
+      <div class="footer-links">
+        <a href="../../about/index.html">About</a>
+        <a href="../../methodology/index.html">Methodology</a>
+        <a href="../../contact/index.html">Contact</a>
+        <a href="../../privacy-policy/index.html">Privacy Policy</a>
+        <a href="../../terms/index.html">Terms &amp; Disclaimer</a>
+      </div>
+    </div>
+  </footer>
+  <script src="../../assets/calculators.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Flash Steam Percentage &amp; Condensate Heat Recovery Calculator | EngRefDesk</title>
+  <meta name="description" content="Calculate flash steam percentage, recovered low-pressure flash steam flow (kg/h or lb/h), residual condensate flow, and recoverable thermal duty from high-pressure condensate.">
+  <link rel="canonical" href="https://engrefdesk.com/tools/flash-steam-recovery/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="EngRefDesk">
+  <meta property="og:title" content="Flash Steam Percentage &amp; Condensate Heat Recovery Calculator | EngRefDesk">
+  <meta property="og:description" content="Calculate flash steam percentage, recovered low-pressure flash steam flow (kg/h or lb/h), residual condensate flow, and recoverable thermal duty from high-pressure condensate.">
+  <meta property="og:url" content="https://engrefdesk.com/tools/flash-steam-recovery/">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%23164e9f'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='monospace' font-size='14' font-weight='700' fill='%23ffffff'%3EER%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/styles.css">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Flash Steam Percentage & Condensate Heat Recovery Calculator", "url": "https://engrefdesk.com/tools/flash-steam-recovery/", "applicationCategory": "UtilityApplication", "operatingSystem": "All", "description": "Calculate flash steam percentage, recovered low-pressure flash steam flow (kg/h or lb/h), residual condensate flow, and recoverable thermal duty from high-pressure condensate."}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Flash Steam Percentage & Condensate Heat Recovery Calculator", "description": "Calculate flash steam percentage, recovered low-pressure flash steam flow (kg/h or lb/h), residual condensate flow, and recoverable thermal duty from high-pressure condensate.", "datePublished": "2026-12-27", "dateModified": "2026-12-27", "author": {"@type": "Organization", "name": "EngRefDesk Technical Editorial Team"}, "publisher": {"@type": "Organization", "name": "EngRefDesk"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is flash steam chemically or thermally different from live boiler steam at the same pressure?", "acceptedAnswer": {"@type": "Answer", "text": "No. Once separated cleanly from condensate droplets in a properly sized flash drum, 1.0 barg flash steam has the exact same temperature (120.2 C), enthalpy, and heating performance as 1.0 barg steam reduced from the main boiler header."}}, {"@type": "Question", "name": "Why does condensate return piping hammer when high-pressure and low-pressure traps share a header?", "acceptedAnswer": {"@type": "Answer", "text": "High-pressure flash steam bubbles collapsing violently inside cooler subcooled condensate pockets create rapid pressure implosions (thermal water hammer). Separate high-pressure condensate runs to a flash vessel whenever feasible."}}, {"@type": "Question", "name": "What if condensate enters the trap subcooled rather than saturated?", "acceptedAnswer": {"@type": "Answer", "text": "Subcooled condensate contains less sensible enthalpy hf, so less flash steam forms. Roughly every 10 C of subcooling cuts flash percentage by about 1.9 percentage points."}}, {"@type": "Question", "name": "How is flash vessel diameter sized?", "acceptedAnswer": {"@type": "Answer", "text": "Divide flash steam volumetric flow (m3/s) by a maximum vertical separation velocity of 2.5 to 3.0 m/s to find minimum cross-sectional area, then add a bottom condensate level buffer and outlet float trap."}}]}</script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2110784174253947" crossorigin="anonymous"></script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-L5NRJTRZB2"></script>
+  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-L5NRJTRZB2');</script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../../index.html">
+        <span class="brand-mark" aria-hidden="true">ER</span>
+        <span>EngRefDesk</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a href="../../index.html" aria-current="page">Calculators</a>
+        <a href="../../methodology/index.html">Methodology</a>
+        <a href="../../about/index.html">About</a>
+        <a href="../../contact/index.html">Contact</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main-content">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="../../index.html">Home</a>
+      <span aria-hidden="true">/</span>
+      <span>Thermal &amp; Heat Transfer</span>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">Flash Steam &amp; Recovery</span>
+    </nav>
+
+    <section class="page-intro">
+      <h1>Flash Steam Percentage &amp; Condensate Heat Recovery Calculator</h1>
+      <p class="intro-copy">Calculate the exact mass fraction of flash steam formed when pressurized saturated condensate discharges across a steam trap into a lower-pressure flash vessel or atmospheric receiver.</p>
+      <p class="page-meta">Discipline: Thermal &amp; Heat Transfer | Reviewed by EngRefDesk Technical Editorial Team | Updated 2026-12-27</p>
+    </section>
+
+    <section class="calc-workspace" data-calc-id="flash-steam-recovery" aria-label="Interactive calculator">
+      <form class="calc-form-panel" novalidate>
+        <div class="unit-segmented" role="radiogroup" aria-label="Unit system">
+          <label class="is-active"><input type="radio" name="unit" value="si" checked><span>SI Metric</span></label>
+          <label><input type="radio" name="unit" value="us"><span>US Customary</span></label>
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="inp-pHigh">
+            <span>High-pressure condensate (gauge)</span>
+            <span class="field-unit" data-unit-si="barg" data-unit-us="psig">barg</span>
+          </label>
+          <input id="inp-pHigh" name="pHigh" type="number" value="10.0" step="0.2" min="0.5" required>
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="inp-pLow">
+            <span>Flash vessel / receiver pressure (gauge)</span>
+            <span class="field-unit" data-unit-si="barg" data-unit-us="psig">barg</span>
+          </label>
+          <input id="inp-pLow" name="pLow" type="number" value="1.0" step="0.1" min="0" required>
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="inp-condFlow">
+            <span>High-pressure condensate flow</span>
+            <span class="field-unit" data-unit-si="kg/h" data-unit-us="lb/h">kg/h</span>
+          </label>
+          <input id="inp-condFlow" name="condFlow" type="number" value="4000" step="100" min="10" required>
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="inp-hours">
+            <span>Annual operating hours</span>
+            <span class="field-unit" data-unit-si="h/yr" data-unit-us="h/yr">h/yr</span>
+          </label>
+          <input id="inp-hours" name="hours" type="number" value="7200" step="100" min="100" max="8760" required>
+        </div>
+        <div class="calc-actions">
+          <button type="submit" class="btn-primary">Recalculate</button>
+          <button type="button" class="btn-reset" data-calc-share>Copy share link</button>
+          <button type="button" class="btn-reset" data-calc-print>Print / PDF sheet</button>
+          <button type="button" class="btn-reset" data-calc-reset>Reset</button>
+        </div>
+        <p class="share-feedback" data-share-feedback aria-live="polite"></p>
+      </form>
+      <div class="calc-results-panel" aria-live="polite">
+        <div class="result-status" data-result-status>Computing engineering parameters...</div>
+        <div class="results-grid" data-results-grid></div>
+        <div class="svg-stage">
+          <div data-svg-container></div>
+          <p class="svg-caption" data-svg-caption></p>
+        </div>
+      </div>
+    </section>
+
+    <div class="article-layout">
+      <article class="prose">
+        <h2 id="overview">Why unrecovered flash steam is one of the largest visible energy leaks in plants</h2>
+        <p>Whenever hot saturated condensate formed inside a high-pressure reboiler, jacketed reactor, or steam main drip leg passes through a steam trap into a lower-pressure return line, the liquid suddenly carries more sensible enthalpy than water can hold at the lower saturation temperature. Because throttling across a steam trap is an adiabatic, constant-enthalpy process, that excess thermal energy immediately boils a portion of the liquid into low-pressure flash steam.</p>
+        <p>Many plants mistakenly vent condensate receivers straight to the atmosphere, watching thick white plumes billow from rooftop vent stacks all year. That plume is not harmless mist: every kilogram of vented flash steam represents roughly 2,256 kJ of high-grade fuel energy plus treated, demineralized boiler makeup water that had to be softened, chemically dosed, and heated from ambient supply temperature.</p>
+        <p>Installing a properly sized flash steam recovery vessel separates the flashed vapor from residual liquid condensate and routes the low-pressure steam (commonly 0.5 to 2.0 barg) directly into a boiler feedwater deaerator, low-pressure space heating coils, or domestic hot water exchangers. In industrial plants operating more than 5,000 hours per year, flash recovery systems routinely achieve simple payback periods of 6 to 18 months.</p><h2 id="equations">Adiabatic flash steam mass and energy balance equations</h2>
+        <pre class="formula-box">Flash Fraction f = (h_f,high - h_f,low) / h_fg,low
+Flash Steam Mass Flow = m_condensate * f
+Residual Condensate = m_condensate * (1 - f)
+Recoverable Latent Duty (kW) = (m_flash_kgh / 3600) * h_fg,low</pre>
+        <p>The thermodynamics of flash steam formation follow directly from the First Law of Thermodynamics for an adiabatic throttling valve: inlet liquid enthalpy h_f,high must equal the total enthalpy of the two-phase outlet mixture h_f,low + f * h_fg,low. Solving for flash mass fraction f gives the exact expression above.</p>
+        <p>Notice that even a modest mass fraction of 10 to 15 percent flash steam creates an enormous volumetric expansion. At atmospheric pressure (0 barg), 1 kg of flash steam occupies 1.673 m3 while 1 kg of liquid condensate occupies only 0.00104 m3, a volume expansion ratio exceeding 1,600:1. At 12 percent flash by mass, vapor occupies over 99 percent of the cross-sectional volume inside the condensate return pipe, which is why sizing condensate lines for liquid water alone triggers high backpressure and violent water hammer.</p>
+        <p>This calculator uses IAPWS-97 saturated steam enthalpy anchor tables across both the high-pressure upstream condition and the low-pressure flash vessel condition, accounting automatically for gauge-to-absolute pressure conversion (+1.01325 bar or +14.696 psi).</p>
+        <div class="table-wrap">
+          <table>
+            <caption class="skip-link">Flash steam percentage formed when throttling saturated condensate to 0 barg (atmospheric) vs 1.0 barg</caption>
+            <thead><tr><th>Upstream Condensate Pressure</th><th>Sat. Temp (C)</th><th>Flash % to 0 barg (Atm)</th><th>Flash % to 1.0 barg Vessel</th><th>Volume Expansion at 0 barg</th></tr></thead>
+            <tbody><tr><td>3.0 barg (43.5 psig)</td><td>143.7 C</td><td>8.2%</td><td>4.6%</td><td>High two-phase</td></tr><tr><td>6.0 barg (87.0 psig)</td><td>165.0 C</td><td>12.4%</td><td>8.7%</td><td>Very high</td></tr><tr><td>10.0 barg (145 psig)</td><td>184.1 C</td><td>16.0%</td><td>12.3%</td><td>Strong flash recovery case</td></tr><tr><td>15.0 barg (218 psig)</td><td>201.4 C</td><td>19.5%</td><td>15.8%</td><td>High ROI vessel target</td></tr><tr><td>25.0 barg (363 psig)</td><td>226.0 C</td><td>24.5%</td><td>20.8%</td><td>Multi-stage flash option</td></tr></tbody>
+          </table>
+        </div><h2 id="examples">Worked engineering examples</h2>
+        <div class="worked-example">
+          <h3>Example 1: Recovering 1.0 barg flash steam from 10.0 barg process condensate</h3>
+          <ul><li>Given: A process unit drains 4,000 kg/h of saturated condensate at 10.0 barg (11.013 bar abs, hf = 781.6 kJ/kg) into a flash vessel held at 1.0 barg (2.013 bar abs, hf = 505.6 kJ/kg, hfg = 2,201 kJ/kg).</li><li>Step 1 (Flash fraction): f = (781.6 - 505.6) / 2,201 = 0.1254 (12.54 percent).</li><li>Step 2 (Recovered flash steam flow): m_flash = 4,000 * 0.1254 = 502 kg/h of usable 1.0 barg low-pressure steam, leaving 3,498 kg/h of 120 C liquid condensate drained out the vessel bottom trap.</li><li>Step 3 (Recovered thermal power): Q = (502 / 3600) * 2,201 = 307 kW continuous heat recovery (2,210 MWh/yr over 7,200 operating hours).</li></ul>
+        </div>
+        <div class="worked-example">
+          <h3>Example 2: Impact of subcooled condensate upstream of the trap</h3>
+          <ul><li>Given: Condensate cools by 15 C below saturation inside a long uninsulated leg before reaching the trap (sensible enthalpy drops by ~63 kJ/kg).</li><li>Step 1 (Reduced flash): Numerator shrinks from 276 kJ/kg to 213 kJ/kg, cutting flash percentage from 12.5 percent down to 9.7 percent.</li><li>Step 2 (Design lesson): Insulating high-pressure condensate lines ahead of a flash vessel preserves usable flash steam output.</li></ul>
+        </div><h2 id="mistakes">Common flash vessel design and troubleshooting mistakes</h2>
+        <ul><li>Mismatching flash steam supply with a steady low-pressure consumer: Flash steam is only worth recovering if a continuous low-pressure load (such as a deaerator or preheater) exists whenever the high-pressure unit runs. Install a backpressure relief valve on the flash vessel to vent surplus safely during low-load periods.</li><li>Forgetting the effect of flash vessel backpressure on upstream steam traps: Raising flash vessel pressure from 0 barg to 2.0 barg reduces the differential pressure across upstream traps by 2.0 bar, lowering trap capacity and potentially stalling low-pressure heaters tied into the same header.</li><li>Undersizing flash vessel vertical diameter: Keep upward steam velocity inside the vertical flash drum below 3.0 m/s so liquid condensate droplets settle cleanly instead of carrying wet mist into the low-pressure steam header.</li><li>Assuming a steam plume always means failed live-steam traps: Even 100 percent healthy traps discharging 10 barg condensate to an atmospheric tank will flash 16 percent by mass and create a dense white vent cloud. Check trap acoustic/ultrasonic signatures before replacing traps unnecessarily.</li></ul>
+        <h2 id="faq">Frequently asked questions</h2>
+        <div class="faq-list">
+          <details class="faq-item">
+          <summary>Is flash steam chemically or thermally different from live boiler steam at the same pressure?</summary>
+          <p>No. Once separated cleanly from condensate droplets in a properly sized flash drum, 1.0 barg flash steam has the exact same temperature (120.2 C), enthalpy, and heating performance as 1.0 barg steam reduced from the main boiler header.</p>
+        </details><details class="faq-item">
+          <summary>Why does condensate return piping hammer when high-pressure and low-pressure traps share a header?</summary>
+          <p>High-pressure flash steam bubbles collapsing violently inside cooler subcooled condensate pockets create rapid pressure implosions (thermal water hammer). Separate high-pressure condensate runs to a flash vessel whenever feasible.</p>
+        </details><details class="faq-item">
+          <summary>What if condensate enters the trap subcooled rather than saturated?</summary>
+          <p>Subcooled condensate contains less sensible enthalpy hf, so less flash steam forms. Roughly every 10 C of subcooling cuts flash percentage by about 1.9 percentage points.</p>
+        </details><details class="faq-item">
+          <summary>How is flash vessel diameter sized?</summary>
+          <p>Divide flash steam volumetric flow (m3/s) by a maximum vertical separation velocity of 2.5 to 3.0 m/s to find minimum cross-sectional area, then add a bottom condensate level buffer and outlet float trap.</p>
+        </details>
+        </div>
+        <div class="notice-box">
+          <strong>Engineering disclaimer:</strong> Results are intended for preliminary sizing, education, and field verification. Final equipment specifications and safety relief designs must be stamped by a licensed engineer using applicable ASME, API, ISO, or IEC project codes.
+        </div>
+      </article>
+      <aside class="article-sidebar" aria-label="Page contents and related calculators">
+        <div class="sidebar-section">
+          <p class="sidebar-title">On this page</p>
+          <ul class="sidebar-links">
+            <li><a href="#overview">Why unrecovered flash steam is one of the largest visible energy leaks in plants</a></li><li><a href="#equations">Adiabatic flash steam mass and energy balance equations</a></li><li><a href="#examples">Worked engineering examples</a></li><li><a href="#mistakes">Common flash vessel design and troubleshooting mistakes</a></li><li><a href="#faq">Frequently asked questions</a></li>
+          </ul>
+        </div>
+        <div class="sidebar-section">
+          <p class="sidebar-title">Related references</p>
+          <ul class="sidebar-links">
+            <li><a href="../saturated-steam-properties/index.html">Saturated Steam Properties</a></li><li><a href="../steam-trap-load/index.html">Steam Trap Load &amp; Sizing</a></li><li><a href="../boiler-blowdown-rate/index.html">Boiler Blowdown &amp; TDS Loss</a></li>
+          </ul>
+        </div>
+        <div class="sidebar-section">
+          <p class="sidebar-title">Verification</p>
+          <ul class="sidebar-links">
+            <li><a href="../../methodology/index.html">Equations &amp; QA standards</a></li>
+            <li><a href="../../contact/index.html">Report a formula issue</a></li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <strong>EngRefDesk</strong> &copy; 2026. Technical reference tools for preliminary engineering calculations.
+      </div>
+      <div class="footer-links">
+        <a href="../../about/index.html">About</a>
+        <a href="../../methodology/index.html">Methodology</a>
+        <a href="../../contact/index.html">Contact</a>
+        <a href="../../privacy-policy/index.html">Privacy Policy</a>
+        <a href="../../terms/index.html">Terms &amp; Disclaimer</a>
+      </div>
+    </div>
+  </footer>
+  <script src="../../assets/calculators.js" defer></script>
+</body>
+</html>

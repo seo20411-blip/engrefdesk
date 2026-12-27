@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Motor Starting Voltage Dip Calculator (DOL, Star-Delta &amp; Soft Starter) | EngRefDesk</title>
+  <meta name="description" content="Calculate industrial bus voltage dip during three-phase motor startup across DOL, Star-Delta, Auto-transformer, Soft-Starter, and VFD methods using transformer kVA and %Z.">
+  <link rel="canonical" href="https://engrefdesk.com/tools/motor-starting-voltage-dip/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="EngRefDesk">
+  <meta property="og:title" content="Motor Starting Voltage Dip Calculator (DOL, Star-Delta &amp; Soft Starter) | EngRefDesk">
+  <meta property="og:description" content="Calculate industrial bus voltage dip during three-phase motor startup across DOL, Star-Delta, Auto-transformer, Soft-Starter, and VFD methods using transformer kVA and %Z.">
+  <meta property="og:url" content="https://engrefdesk.com/tools/motor-starting-voltage-dip/">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%23164e9f'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='monospace' font-size='14' font-weight='700' fill='%23ffffff'%3EER%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/styles.css">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Motor Starting Voltage Dip Calculator (DOL, Star-Delta & Soft Starter)", "url": "https://engrefdesk.com/tools/motor-starting-voltage-dip/", "applicationCategory": "UtilityApplication", "operatingSystem": "All", "description": "Calculate industrial bus voltage dip during three-phase motor startup across DOL, Star-Delta, Auto-transformer, Soft-Starter, and VFD methods using transformer kVA and %Z."}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Motor Starting Voltage Dip Calculator (DOL, Star-Delta & Soft Starter)", "description": "Calculate industrial bus voltage dip during three-phase motor startup across DOL, Star-Delta, Auto-transformer, Soft-Starter, and VFD methods using transformer kVA and %Z.", "datePublished": "2026-12-27", "dateModified": "2026-12-27", "author": {"@type": "Organization", "name": "EngRefDesk Technical Editorial Team"}, "publisher": {"@type": "Organization", "name": "EngRefDesk"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the maximum acceptable bus voltage dip during motor starting?", "acceptedAnswer": {"@type": "Answer", "text": "Standard plant practice limits bus voltage dip to 10 percent (90 percent bus voltage) for normal frequent starts and 15 percent absolute maximum for infrequent starts, provided sensitive lighting or PLC loads are not affected."}}, {"@type": "Question", "name": "Why does starting torque drop so sharply when voltage dips?", "acceptedAnswer": {"@type": "Answer", "text": "Induction motor electromagnetic torque is proportional to the square of applied stator voltage. A 15 percent voltage drop (0.85 pu) leaves only 0.85^2 = 72.3 percent of rated starting torque."}}, {"@type": "Question", "name": "What is the rule of thumb for largest DOL motor on a transformer?", "acceptedAnswer": {"@type": "Answer", "text": "On standard 5 to 6 percent impedance industrial transformers, DOL motors up to roughly 15 to 20 percent of transformer kVA rating normally keep bus dip under 10 percent."}}, {"@type": "Question", "name": "Does a VFD completely eliminate motor starting voltage dip?", "acceptedAnswer": {"@type": "Answer", "text": "Virtually yes. Because a VFD accelerates the motor gently from 0 Hz while keeping current near 1.0x to 1.3x FLA, bus voltage dip is usually under 1 to 2 percent."}}]}</script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2110784174253947" crossorigin="anonymous"></script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-L5NRJTRZB2"></script>
+  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-L5NRJTRZB2');</script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../../index.html">
+        <span class="brand-mark" aria-hidden="true">ER</span>
+        <span>EngRefDesk</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a href="../../index.html" aria-current="page">Calculators</a>
+        <a href="../../methodology/index.html">Methodology</a>
+        <a href="../../about/index.html">About</a>
+        <a href="../../contact/index.html">Contact</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main-content">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="../../index.html">Home</a>
+      <span aria-hidden="true">/</span>
+      <span>Electrical &amp; Motors</span>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">Motor Starting Voltage Dip</span>
+    </nav>
+
+    <section class="page-intro">
+      <h1>Motor Starting Voltage Dip Calculator (DOL, Star-Delta &amp; Soft Starter)</h1>
+      <p class="intro-copy">Calculate transient substation bus voltage dip percentage when starting a large three-phase induction motor from a supply transformer across DOL, Star-Delta, Soft-Starter, and VFD starting methods.</p>
+      <p class="page-meta">Discipline: Electrical &amp; Motors | Reviewed by EngRefDesk Technical Editorial Team | Updated 2026-12-27</p>
+    </section>
+
+    <section class="calc-workspace" data-calc-id="motor-starting-voltage-dip" aria-label="Interactive calculator">
+      <form class="calc-form-panel" novalidate>
+        
+        <div class="field-group">
+          <label class="field-label" for="inp-txKva">
+            <span>Supply transformer rating</span>
+            <span class="field-unit" data-unit-si="kVA" data-unit-us="kVA">kVA</span>
+          </label>
+          <input id="inp-txKva" name="txKva" type="number" value="1000" step="50" min="50" required>
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="inp-txZ">
+            <span>Transformer impedance (%Z)</span>
+            <span class="field-unit" data-unit-si="%" data-unit-us="%">%</span>
+          </label>
+          <input id="inp-txZ" name="txZ" type="number" value="6.0" step="0.2" min="2.0" max="15.0" required>
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="inp-motorKw">
+            <span>Motor rated shaft power</span>
+            <span class="field-unit" data-unit-si="kW" data-unit-us="kW">kW</span>
+          </label>
+          <input id="inp-motorKw" name="motorKw" type="number" value="110" step="5" min="5" required>
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="inp-lrcMult">
+            <span>Motor DOL locked-rotor ratio (LRC/FLA)</span>
+            <span class="field-unit" data-unit-si="x FLA" data-unit-us="x FLA">x FLA</span>
+          </label>
+          <input id="inp-lrcMult" name="lrcMult" type="number" value="6.5" step="0.2" min="3.0" max="10.0" required>
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="inp-starter">
+            <span>Motor starting method</span>
+            <span class="field-unit" data-unit-si="Starter" data-unit-us="Starter">Starter</span>
+          </label>
+          <select id="inp-starter" name="starter">
+            <option value="dol" selected>Direct-on-Line (DOL, 100% LRC)</option>
+            <option value="yd">Star-Delta (Y-Delta, ~33% LRC)</option>
+            <option value="soft">Soft Starter (current limit 3.5x FLA)</option>
+            <option value="auto80">Autotransformer 80% tap (~64% LRC)</option>
+            <option value="vfd">VFD Inverter (~1.2x FLA soft ramp)</option>
+          </select>
+        </div>
+        <div class="calc-actions">
+          <button type="submit" class="btn-primary">Recalculate</button>
+          <button type="button" class="btn-reset" data-calc-share>Copy share link</button>
+          <button type="button" class="btn-reset" data-calc-print>Print / PDF sheet</button>
+          <button type="button" class="btn-reset" data-calc-reset>Reset</button>
+        </div>
+        <p class="share-feedback" data-share-feedback aria-live="polite"></p>
+      </form>
+      <div class="calc-results-panel" aria-live="polite">
+        <div class="result-status" data-result-status>Computing engineering parameters...</div>
+        <div class="results-grid" data-results-grid></div>
+        <div class="svg-stage">
+          <div data-svg-container></div>
+          <p class="svg-caption" data-svg-caption></p>
+        </div>
+      </div>
+    </section>
+
+    <div class="article-layout">
+      <article class="prose">
+        <h2 id="overview">Why large motor direct-on-line startups trip adjacent plant equipment</h2>
+        <p>When a squirrel-cage induction motor starts Direct-on-Line (DOL) at full voltage, rotor slip is momentarily 100 percent and the motor draws locked-rotor inrush current equal to 6 to 8 times its normal full-load current at a low inductive power factor of 0.25 to 0.35. Pulling that massive reactive current surge through the upstream transformer impedance (%Z) causes an immediate voltage sag across the entire motor control center (MCC) bus.</p>
+        <p>If transient bus voltage dip exceeds 10 to 15 percent, three costly failures follow simultaneously. First, magnetic starter contactors on neighboring running motors can drop out (typically around 70 to 75 percent rated coil voltage), tripping healthy process units offline. Second, PLC power supplies and sensitive instrumentation flicker or reboot. Third, because motor starting torque scales with the square of terminal voltage (V^2), a 20 percent voltage dip slashes motor accelerating torque by 36 percent, potentially stalling a high-inertia fan or loaded compressor and tripping thermal overload protection.</p>
+        <p>IEEE Standard 399 (Brown Book) and utility interconnection standards generally target transformer bus voltage dip below 10 percent for frequent startups (or &lt;= 15 percent maximum for infrequent industrial starts), while keeping motor terminal voltage during startup at or above 80 to 85 percent of nominal.</p><h2 id="equations">Short-circuit kVA and transformer voltage dip equations</h2>
+        <pre class="formula-box">S_sc,tx (kVA) = S_tx_kVA / (%Z / 100)
+S_motor,rated (kVA) ~= P_kW / (eta * PF)   [~1.20 * P_kW typical]
+S_start,DOL (kVA) = S_motor,rated * LRC_mult
+S_start,eff (kVA) = Starter_Factor * S_start,DOL
+Bus Voltage Dip (%) = [ S_start,eff / (S_sc,tx + S_start,eff) ] * 100</pre>
+        <p>The reactive voltage-divider expression S_start / (S_sc + S_start) is the classic IEEE/IEC screening formula for transformer bus voltage sag because both transformer impedance and locked-rotor motor impedance are overwhelmingly inductive (X &gt;&gt; R). Notice that higher transformer %Z limits fault current safely during short circuits, but increases motor starting voltage dip proportionally.</p>
+        <p>Reduced-voltage starters trade lower starting current for lower starting torque. A Star-Delta starter cuts line starting current to one-third (33 percent) of DOL inrush, dramatically cutting bus dip, but also cuts starting torque to one-third, making it suitable only for lightly loaded centrifugal pumps or unloaded compressors, never for loaded conveyors or crushers. A modern VFD ramps frequency and voltage together from 0 Hz, delivering over 100 to 150 percent rated torque while drawing barely 1.1 to 1.3 times full-load current and creating virtually zero bus voltage sag.</p>
+        <p>For long feeder cables (&gt; 50 m) between the substation bus and motor terminals, add the separate cable starting voltage drop (using our Cable Voltage Drop calculator at locked-rotor current and PF ~0.35) to this transformer bus dip to verify total motor terminal voltage stays above 80 percent.</p>
+        <div class="table-wrap">
+          <table>
+            <caption class="skip-link">Comparison of three-phase motor starting methods: inrush current vs starting torque</caption>
+            <thead><tr><th>Starting Method</th><th>Typical Line Inrush Current</th><th>Starting Torque (% DOL)</th><th>Best Industrial Application</th></tr></thead>
+            <tbody><tr><td>Direct-on-Line (DOL)</td><td>6.0x to 7.5x FLA (100%)</td><td>100%</td><td>Small-to-medium motors on strong plant transformers</td></tr><tr><td>Autotransformer (80% tap)</td><td>4.0x to 4.8x FLA (~64%)</td><td>64%</td><td>High-inertia fans and loaded compressors</td></tr><tr><td>Soft Starter (3.5x limit)</td><td>3.0x to 4.0x FLA (~50%)</td><td>35% to 55%</td><td>Pumps (reduces water hammer) and medium fans</td></tr><tr><td>Star-Delta (Y-Delta)</td><td>2.0x to 2.5x FLA (~33%)</td><td>33%</td><td>Unloaded compressors, centrifugal pumps, blowers</td></tr><tr><td>VFD Inverter</td><td>1.0x to 1.5x FLA (~20%)</td><td>100% to 150%</td><td>Weak grids, generators, variable-flow energy savings</td></tr></tbody>
+          </table>
+        </div><h2 id="examples">Worked engineering examples</h2>
+        <div class="worked-example">
+          <h3>Example 1: Starting a 110 kW pump motor DOL on a 1,000 kVA transformer</h3>
+          <ul><li>Given: A 1,000 kVA substation transformer (%Z = 6.0%) feeds a 110 kW motor (rated ~132 kVA, DOL LRC = 6.5x FLA).</li><li>Step 1 (Transformer short-circuit kVA): S_sc = 1,000 / 0.06 = 16,667 kVA.</li><li>Step 2 (DOL starting kVA): S_start = 132 * 6.5 = 858 kVA.</li><li>Step 3 (Bus voltage dip): Dip = 858 / (16,667 + 858) * 100 = 4.90 percent (bus voltage holds at 95.1 percent). Safe for DOL starting without disturbing neighboring MCC loads.</li></ul>
+        </div>
+        <div class="worked-example">
+          <h3>Example 2: Same 110 kW motor fed from a 500 kVA standby diesel generator (%Xd&#x27;&#x27; = 15%)</h3>
+          <ul><li>Given: On backup generator power (500 kVA, subtransient impedance ~15%), S_sc drops sharply to 3,333 kVA.</li><li>Step 1 (DOL dip): 858 / (3,333 + 858) = 20.5 percent dip, severe enough to drop out contactors and stall the generator.</li><li>Step 2 (Soft starter / VFD solution): Switching to a VFD cuts starting kVA to ~158 kVA, shrinking generator dip down to 4.5 percent.</li></ul>
+        </div><h2 id="mistakes">Common motor starting engineering mistakes</h2>
+        <ul><li>Ignoring upstream utility grid impedance: This formula assumes a stiff primary utility bus. On weak rural overhead feeders, add utility source impedance to transformer %Z (1/S_sc,total = 1/S_sc,grid + 1/S_sc,tx).</li><li>Forgetting open-transition current spikes in Star-Delta starters: When a mechanical Y-Delta contactor opens briefly to switch from Star to Delta, out-of-phase residual rotor voltage can trigger a brief 10x to 15x current transient unless closed-transition resistors or a soft starter are used.</li><li>Using Star-Delta on a high-static-torque load: If load breakaway torque exceeds 33 percent of DOL torque, the motor stalls in Star, overheats, and slams into full DOL inrush when the timer forces Delta transition.</li><li>Evaluating bus dip without checking existing bus preload: If the transformer is already carrying 80 percent base load at 0.85 PF, bus voltage starts slightly below 100 percent before the motor even energizes.</li></ul>
+        <h2 id="faq">Frequently asked questions</h2>
+        <div class="faq-list">
+          <details class="faq-item">
+          <summary>What is the maximum acceptable bus voltage dip during motor starting?</summary>
+          <p>Standard plant practice limits bus voltage dip to 10 percent (90 percent bus voltage) for normal frequent starts and 15 percent absolute maximum for infrequent starts, provided sensitive lighting or PLC loads are not affected.</p>
+        </details><details class="faq-item">
+          <summary>Why does starting torque drop so sharply when voltage dips?</summary>
+          <p>Induction motor electromagnetic torque is proportional to the square of applied stator voltage. A 15 percent voltage drop (0.85 pu) leaves only 0.85^2 = 72.3 percent of rated starting torque.</p>
+        </details><details class="faq-item">
+          <summary>What is the rule of thumb for largest DOL motor on a transformer?</summary>
+          <p>On standard 5 to 6 percent impedance industrial transformers, DOL motors up to roughly 15 to 20 percent of transformer kVA rating normally keep bus dip under 10 percent.</p>
+        </details><details class="faq-item">
+          <summary>Does a VFD completely eliminate motor starting voltage dip?</summary>
+          <p>Virtually yes. Because a VFD accelerates the motor gently from 0 Hz while keeping current near 1.0x to 1.3x FLA, bus voltage dip is usually under 1 to 2 percent.</p>
+        </details>
+        </div>
+        <div class="notice-box">
+          <strong>Engineering disclaimer:</strong> Results are intended for preliminary sizing, education, and field verification. Final equipment specifications and safety relief designs must be stamped by a licensed engineer using applicable ASME, API, ISO, or IEC project codes.
+        </div>
+      </article>
+      <aside class="article-sidebar" aria-label="Page contents and related calculators">
+        <div class="sidebar-section">
+          <p class="sidebar-title">On this page</p>
+          <ul class="sidebar-links">
+            <li><a href="#overview">Why large motor direct-on-line startups trip adjacent plant equipment</a></li><li><a href="#equations">Short-circuit kVA and transformer voltage dip equations</a></li><li><a href="#examples">Worked engineering examples</a></li><li><a href="#mistakes">Common motor starting engineering mistakes</a></li><li><a href="#faq">Frequently asked questions</a></li>
+          </ul>
+        </div>
+        <div class="sidebar-section">
+          <p class="sidebar-title">Related references</p>
+          <ul class="sidebar-links">
+            <li><a href="../three-phase-motor-power/index.html">3-Phase Motor Power &amp; Amps</a></li><li><a href="../cable-voltage-drop/index.html">Cable Voltage Drop (IEC/NEC)</a></li><li><a href="../capacitor-pf-correction/index.html">Power Factor Capacitor Sizing</a></li>
+          </ul>
+        </div>
+        <div class="sidebar-section">
+          <p class="sidebar-title">Verification</p>
+          <ul class="sidebar-links">
+            <li><a href="../../methodology/index.html">Equations &amp; QA standards</a></li>
+            <li><a href="../../contact/index.html">Report a formula issue</a></li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <strong>EngRefDesk</strong> &copy; 2026. Technical reference tools for preliminary engineering calculations.
+      </div>
+      <div class="footer-links">
+        <a href="../../about/index.html">About</a>
+        <a href="../../methodology/index.html">Methodology</a>
+        <a href="../../contact/index.html">Contact</a>
+        <a href="../../privacy-policy/index.html">Privacy Policy</a>
+        <a href="../../terms/index.html">Terms &amp; Disclaimer</a>
+      </div>
+    </div>
+  </footer>
+  <script src="../../assets/calculators.js" defer></script>
+</body>
+</html>

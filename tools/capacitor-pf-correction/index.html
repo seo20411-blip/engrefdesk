@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Power Factor Correction Capacitor Bank (kVAR) Sizing Calculator | EngRefDesk</title>
+  <meta name="description" content="Calculate required capacitor bank reactive power (kVAR) to raise plant power factor from current PF1 to target PF2, plus apparent kVA demand and line current reduction.">
+  <link rel="canonical" href="https://engrefdesk.com/tools/capacitor-pf-correction/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="EngRefDesk">
+  <meta property="og:title" content="Power Factor Correction Capacitor Bank (kVAR) Sizing Calculator | EngRefDesk">
+  <meta property="og:description" content="Calculate required capacitor bank reactive power (kVAR) to raise plant power factor from current PF1 to target PF2, plus apparent kVA demand and line current reduction.">
+  <meta property="og:url" content="https://engrefdesk.com/tools/capacitor-pf-correction/">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%23164e9f'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='monospace' font-size='14' font-weight='700' fill='%23ffffff'%3EER%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/styles.css">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Power Factor Correction Capacitor Bank (kVAR) Sizing Calculator", "url": "https://engrefdesk.com/tools/capacitor-pf-correction/", "applicationCategory": "UtilityApplication", "operatingSystem": "All", "description": "Calculate required capacitor bank reactive power (kVAR) to raise plant power factor from current PF1 to target PF2, plus apparent kVA demand and line current reduction."}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Power Factor Correction Capacitor Bank (kVAR) Sizing Calculator", "description": "Calculate required capacitor bank reactive power (kVAR) to raise plant power factor from current PF1 to target PF2, plus apparent kVA demand and line current reduction.", "datePublished": "2026-12-27", "dateModified": "2026-12-27", "author": {"@type": "Organization", "name": "EngRefDesk Technical Editorial Team"}, "publisher": {"@type": "Organization", "name": "EngRefDesk"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why should target power factor usually be 0.95 instead of 1.00?", "acceptedAnswer": {"@type": "Answer", "text": "Raising PF from 0.95 to 1.00 requires disproportionately large extra kVAR for tiny kVA savings and risks pushing the system into leading power factor over-voltage when loads drop."}}, {"@type": "Question", "name": "Does power factor correction lower my kWh energy consumption directly?", "acceptedAnswer": {"@type": "Answer", "text": "It does not reduce the kW used by motors themselves, but it immediately eliminates utility PF/kVA demand penalties and cuts upstream transformer and feeder cable I^2*R distribution losses by 20 to 40 percent."}}, {"@type": "Question", "name": "What is a 7 percent detuned capacitor bank?", "acceptedAnswer": {"@type": "Answer", "text": "It pairs each capacitor stage in series with an iron-core reactor tuned to 189 Hz (for 50 Hz grids, or 227 Hz for 60 Hz), placing the resonant point safely below the dominant 5th harmonic (250/300 Hz) so harmonics cannot amplify."}}, {"@type": "Question", "name": "How do I size capacitor current for breaker and cable selection?", "acceptedAnswer": {"@type": "Answer", "text": "Per IEC 60831 and NEC 460, size capacitor feeder cables and circuit breakers for at least 1.35 to 1.50 times nominal capacitor current to handle harmonic current and capacitance tolerance."}}]}</script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2110784174253947" crossorigin="anonymous"></script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-L5NRJTRZB2"></script>
+  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-L5NRJTRZB2');</script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../../index.html">
+        <span class="brand-mark" aria-hidden="true">ER</span>
+        <span>EngRefDesk</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a href="../../index.html" aria-current="page">Calculators</a>
+        <a href="../../methodology/index.html">Methodology</a>
+        <a href="../../about/index.html">About</a>
+        <a href="../../contact/index.html">Contact</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main-content">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="../../index.html">Home</a>
+      <span aria-hidden="true">/</span>
+      <span>Electrical &amp; Motors</span>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">Power Factor Capacitor Sizing</span>
+    </nav>
+
+    <section class="page-intro">
+      <h1>Power Factor Correction Capacitor Bank (kVAR) Sizing Calculator</h1>
+      <p class="intro-copy">Calculate required power factor correction capacitor bank size (kVAR), apparent power (kVA) demand reduction, and feeder current relief when improving inductive plant power factor.</p>
+      <p class="page-meta">Discipline: Electrical &amp; Motors | Reviewed by EngRefDesk Technical Editorial Team | Updated 2026-12-27</p>
+    </section>
+
+    <section class="calc-workspace" data-calc-id="capacitor-pf-correction" aria-label="Interactive calculator">
+      <form class="calc-form-panel" novalidate>
+        
+        <div class="field-group">
+          <label class="field-label" for="inp-realKw">
+            <span>Active real load power (P)</span>
+            <span class="field-unit" data-unit-si="kW" data-unit-us="kW">kW</span>
+          </label>
+          <input id="inp-realKw" name="realKw" type="number" value="350" step="10" min="5" required>
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="inp-pf1">
+            <span>Existing power factor (PF1)</span>
+            <span class="field-unit" data-unit-si="0.40 to 0.98" data-unit-us="0.40 to 0.98">0.40 to 0.98</span>
+          </label>
+          <input id="inp-pf1" name="pf1" type="number" value="0.76" step="0.01" min="0.40" max="0.98" required>
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="inp-pf2">
+            <span>Target power factor (PF2)</span>
+            <span class="field-unit" data-unit-si="0.80 to 0.99" data-unit-us="0.80 to 0.99">0.80 to 0.99</span>
+          </label>
+          <input id="inp-pf2" name="pf2" type="number" value="0.95" step="0.01" min="0.75" max="0.99" required>
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="inp-voltage">
+            <span>3-phase line-to-line voltage</span>
+            <span class="field-unit" data-unit-si="Volts (V)" data-unit-us="Volts (V)">Volts (V)</span>
+          </label>
+          <input id="inp-voltage" name="voltage" type="number" value="400" step="10" min="200" required>
+        </div>
+        <div class="calc-actions">
+          <button type="submit" class="btn-primary">Recalculate</button>
+          <button type="button" class="btn-reset" data-calc-share>Copy share link</button>
+          <button type="button" class="btn-reset" data-calc-print>Print / PDF sheet</button>
+          <button type="button" class="btn-reset" data-calc-reset>Reset</button>
+        </div>
+        <p class="share-feedback" data-share-feedback aria-live="polite"></p>
+      </form>
+      <div class="calc-results-panel" aria-live="polite">
+        <div class="result-status" data-result-status>Computing engineering parameters...</div>
+        <div class="results-grid" data-results-grid></div>
+        <div class="svg-stage">
+          <div data-svg-container></div>
+          <p class="svg-caption" data-svg-caption></p>
+        </div>
+      </div>
+    </section>
+
+    <div class="article-layout">
+      <article class="prose">
+        <h2 id="overview">How power factor correction eliminates utility penalties and frees transformer capacity</h2>
+        <p>Industrial facilities filled with lightly loaded induction motors, welding transformers, and fluorescent or HID ballasts draw substantial inductive reactive power (kVAR) alongside real working power (kW). Because utility transformers, switchgear, and distribution cables must carry the total vector apparent power (kVA = kW / PF), running a 350 kW plant at 0.76 power factor consumes 460.5 kVA of transformer capacity, nearly 100 kVA more than the same plant running at 0.95 power factor.</p>
+        <p>Most electric utilities penalize commercial and industrial customers whenever monthly power factor drops below 0.90 or 0.92, either through direct reactive surcharge multipliers or by billing peak demand in kVA rather than kW. Installing automatic stepped capacitor banks near the main low-voltage switchboard supplies leading reactive kVAR locally, canceling lagging motor kVAR so the utility feeder only delivers real work plus minimal reactive current.</p>
+        <p>Beyond wiping out monthly power factor surcharges (typically achieving a 12-to-24 month payback), raising plant power factor from 0.76 to 0.95 cuts line current by 20 percent and reduces I^2 * R copper heat losses across upstream cables and transformers by roughly 36 percent, freeing spare transformer kVA for plant expansion without buying a new substation.</p><h2 id="equations">Reactive power cancellation and capacitor kVAR sizing equations</h2>
+        <pre class="formula-box">Q_c (kVAR) = P_kW * ( tan(acos(PF1)) - tan(acos(PF2)) )
+S1 (kVA) = P_kW / PF1,   S2 (kVA) = P_kW / PF2
+Current Reduction (%) = (1 - PF1 / PF2) * 100
+Upstream Copper Loss Reduction (%) = (1 - (PF1 / PF2)^2) * 100</pre>
+        <p>The factor [tan(phi1) - tan(phi2)] is the classic kVAR multiplier found in IEEE and IEC capacitor selection handbooks. Notice why industrial designers almost always target 0.95 to 0.97 rather than 1.00 unity power factor: lifting PF from 0.75 to 0.95 requires 0.553 kVAR per kW and slashes apparent kVA by 21 percent, whereas pushing the final step from 0.95 to 1.00 requires an extra 0.329 kVAR per kW (60 percent more capacitors!) for barely 5 percent extra kVA reduction, while risking dangerous leading power factor over-voltage during light night loads.</p>
+        <p>Crucial harmonic check: in modern plants where more than 20 to 25 percent of transformer load consists of variable frequency drives (VFDs), rectifiers, or UPS systems, NEVER install bare un-detuned capacitor banks. Capacitors form a parallel LC resonant circuit with transformer inductance that can amplify 5th and 7th harmonic currents, blowing fuses and exploding capacitor cans. Always specify detuned capacitor banks with 7 percent (189 Hz at 50 Hz) or 5.67 percent series iron-core reactors when nonlinear loads are present.</p>
+        <p>For automatic main-bus banks, divide total required kVAR into stepped contactor stages (for example 12.5 + 25 + 25 + 50 kVAR) controlled by a reactive power factor relay sensing CTs on the main incomer so stages drop off automatically when motors shut down.</p>
+        <div class="table-wrap">
+          <table>
+            <caption class="skip-link">Quick kVAR multiplier table (kVAR required per 1 kW of real load)</caption>
+            <thead><tr><th>Existing PF1</th><th>To Target 0.90</th><th>To Target 0.92</th><th>To Target 0.95</th><th>To Target 0.98</th></tr></thead>
+            <tbody><tr><td>0.65</td><td>0.685</td><td>0.743</td><td>0.840</td><td>0.966</td></tr><tr><td>0.70</td><td>0.536</td><td>0.594</td><td>0.691</td><td>0.817</td></tr><tr><td>0.75</td><td>0.398</td><td>0.456</td><td>0.553</td><td>0.679</td></tr><tr><td>0.80</td><td>0.266</td><td>0.324</td><td>0.421</td><td>0.547</td></tr><tr><td>0.85</td><td>0.135</td><td>0.194</td><td>0.291</td><td>0.417</td></tr><tr><td>0.90</td><td>0.000</td><td>0.058</td><td>0.156</td><td>0.281</td></tr></tbody>
+          </table>
+        </div><h2 id="examples">Worked engineering examples</h2>
+        <div class="worked-example">
+          <h3>Example 1: Sizing an automatic capacitor bank for a 350 kW manufacturing plant</h3>
+          <ul><li>Given: Utility bill shows 350 kW peak active load at 0.76 power factor on a 400 V 3-phase main bus. Target is 0.95 PF to eliminate monthly utility surcharges.</li><li>Step 1 (Reactive power before &amp; after): tan(acos(0.76)) = 0.8551 -&gt; Q1 = 299.3 kVAR. tan(acos(0.95)) = 0.3287 -&gt; Q2 = 115.0 kVAR.</li><li>Step 2 (Required capacitor bank): Qc = 299.3 - 115.0 = 184.3 kVAR -&gt; specify a standard 200 kVAR automatic detuned stepped capacitor bank (e.g., 4 x 50 kVAR or 25+25+50+50+50).</li><li>Step 3 (Capacity &amp; current savings): Apparent demand falls from 460.5 kVA to 368.4 kVA (freeing 92.1 kVA of transformer capacity!), and main bus line current drops 20.0 percent from 665 A down to 532 A.</li></ul>
+        </div>
+        <div class="worked-example">
+          <h3>Example 2: Individual fixed capacitor on a single large constant-speed motor</h3>
+          <ul><li>Given: A 75 kW motor runs at PF 0.85. Never size a fixed motor-terminal capacitor larger than 90 percent of the motor&#x27;s no-load magnetizing kVAR (typically ~25 to 30 percent of motor kW, ~20 kVAR max), or self-excitation when the breaker opens will generate dangerous over-voltage.</li></ul>
+        </div><h2 id="mistakes">Common power factor correction design mistakes</h2>
+        <ul><li>Installing un-detuned standard capacitors on a bus with VFDs: Harmonic resonance rapidly overheats capacitor dielectric film and trips switchgear breakers. Always measure THD-V / THD-I and specify 7 percent detuned reactors on VFD-heavy panels.</li><li>Placing capacitors on the output (motor) side of a VFD: Never connect capacitors between a VFD and a motor; high-frequency PWM pulses short-circuit through the capacitor and destroy the inverter IGBT bridge.</li><li>Over-compensating to leading power factor during weekend light loads: Fixed banks left energized with no motors running raise bus voltage and can trigger leading-PF utility penalties.</li><li>Forgetting voltage rating derating on detuned banks: A 7 percent detuning reactor raises steady-state voltage across the capacitor cans by ~7.5 percent, so 400 V systems require 440 V or 480 V rated capacitors (and actual delivered kVAR scales with (V_system / V_rated)^2).</li></ul>
+        <h2 id="faq">Frequently asked questions</h2>
+        <div class="faq-list">
+          <details class="faq-item">
+          <summary>Why should target power factor usually be 0.95 instead of 1.00?</summary>
+          <p>Raising PF from 0.95 to 1.00 requires disproportionately large extra kVAR for tiny kVA savings and risks pushing the system into leading power factor over-voltage when loads drop.</p>
+        </details><details class="faq-item">
+          <summary>Does power factor correction lower my kWh energy consumption directly?</summary>
+          <p>It does not reduce the kW used by motors themselves, but it immediately eliminates utility PF/kVA demand penalties and cuts upstream transformer and feeder cable I^2*R distribution losses by 20 to 40 percent.</p>
+        </details><details class="faq-item">
+          <summary>What is a 7 percent detuned capacitor bank?</summary>
+          <p>It pairs each capacitor stage in series with an iron-core reactor tuned to 189 Hz (for 50 Hz grids, or 227 Hz for 60 Hz), placing the resonant point safely below the dominant 5th harmonic (250/300 Hz) so harmonics cannot amplify.</p>
+        </details><details class="faq-item">
+          <summary>How do I size capacitor current for breaker and cable selection?</summary>
+          <p>Per IEC 60831 and NEC 460, size capacitor feeder cables and circuit breakers for at least 1.35 to 1.50 times nominal capacitor current to handle harmonic current and capacitance tolerance.</p>
+        </details>
+        </div>
+        <div class="notice-box">
+          <strong>Engineering disclaimer:</strong> Results are intended for preliminary sizing, education, and field verification. Final equipment specifications and safety relief designs must be stamped by a licensed engineer using applicable ASME, API, ISO, or IEC project codes.
+        </div>
+      </article>
+      <aside class="article-sidebar" aria-label="Page contents and related calculators">
+        <div class="sidebar-section">
+          <p class="sidebar-title">On this page</p>
+          <ul class="sidebar-links">
+            <li><a href="#overview">How power factor correction eliminates utility penalties and frees transformer capacity</a></li><li><a href="#equations">Reactive power cancellation and capacitor kVAR sizing equations</a></li><li><a href="#examples">Worked engineering examples</a></li><li><a href="#mistakes">Common power factor correction design mistakes</a></li><li><a href="#faq">Frequently asked questions</a></li>
+          </ul>
+        </div>
+        <div class="sidebar-section">
+          <p class="sidebar-title">Related references</p>
+          <ul class="sidebar-links">
+            <li><a href="../three-phase-motor-power/index.html">3-Phase Motor Power &amp; Amps</a></li><li><a href="../cable-voltage-drop/index.html">Cable Voltage Drop (IEC/NEC)</a></li><li><a href="../motor-starting-voltage-dip/index.html">Motor Starting Voltage Dip</a></li>
+          </ul>
+        </div>
+        <div class="sidebar-section">
+          <p class="sidebar-title">Verification</p>
+          <ul class="sidebar-links">
+            <li><a href="../../methodology/index.html">Equations &amp; QA standards</a></li>
+            <li><a href="../../contact/index.html">Report a formula issue</a></li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <strong>EngRefDesk</strong> &copy; 2026. Technical reference tools for preliminary engineering calculations.
+      </div>
+      <div class="footer-links">
+        <a href="../../about/index.html">About</a>
+        <a href="../../methodology/index.html">Methodology</a>
+        <a href="../../contact/index.html">Contact</a>
+        <a href="../../privacy-policy/index.html">Privacy Policy</a>
+        <a href="../../terms/index.html">Terms &amp; Disclaimer</a>
+      </div>
+    </div>
+  </footer>
+  <script src="../../assets/calculators.js" defer></script>
+</body>
+</html>

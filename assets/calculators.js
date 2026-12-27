@@ -1101,6 +1101,589 @@
     };
   }
 
+  /* 16. Flash Steam Percentage & Recovery */
+  function calcFlashSteam(inputs) {
+    const isUS = inputs.unit === "us";
+    const pHighAbs = (isUS ? inputs.pHigh / 14.50377 : inputs.pHigh) + 1.01325;
+    const pLowAbs = (isUS ? inputs.pLow / 14.50377 : inputs.pLow) + 1.01325;
+    const mCondKgh = isUS ? inputs.condFlow * 0.453592 : inputs.condFlow;
+
+    if (pHighAbs <= pLowAbs) {
+      return {
+        statusText: "Upstream condensate pressure must be higher than flash vessel pressure to generate flash steam.",
+        statusClass: "is-danger",
+        metrics: [
+          { label: "Flash steam %", value: "0.0%", sub: "P_high must exceed P_low" },
+          { label: "Flash steam flow", value: "0", sub: "No pressure drop" },
+          { label: "Residual condensate", value: fmt(inputs.condFlow, 0), sub: "100% liquid" },
+          { label: "Recoverable duty", value: "0 kW", sub: "Check pressures" },
+        ],
+        svg: `<svg viewBox="0 0 460 110"><text x="20" y="55" font-size="13" fill="#a62626" font-family="IBM Plex Sans, sans-serif">Invalid pressure drop: upstream pressure must exceed flash vessel pressure.</text></svg>`,
+        caption: "Flash steam requires a positive pressure drop across the trap.",
+      };
+    }
+
+    const hi = steamTempFromBarAbs(pHighAbs);
+    const lo = steamTempFromBarAbs(pLowAbs);
+    const flashFrac = clamp((hi.hf - lo.hf) / Math.max(lo.hfg, 1), 0, 0.5);
+    const flashKgh = mCondKgh * flashFrac;
+    const residKgh = mCondKgh - flashKgh;
+    const dutyKw = (flashKgh / 3600) * lo.hfg;
+    const annualMwh = (dutyKw * inputs.hours) / 1000;
+
+    const statusText = "Flashing " + fmt(flashFrac * 100, 2) + "% by mass yields " + (isUS ? fmt(flashKgh * 2.20462, 0) + " lb/h" : fmt(flashKgh, 0) + " kg/h") + " of recoverable low-pressure steam (" + fmt(dutyKw, 0) + " kW).";
+    const wFlash = Math.round(clamp(flashFrac / 0.35, 0.08, 1.0) * 320);
+
+    const svg = `
+      <svg viewBox="0 0 460 155" role="img" aria-label="Flash steam recovery mass split">
+        <text x="60" y="28" font-size="12" fill="#0f1d2e" font-family="IBM Plex Sans, sans-serif" font-weight="600">Condensate Split: Flash Steam vs Residual Liquid</text>
+        <rect x="60" y="42" width="${wFlash}" height="30" fill="#164e9f"/>
+        <rect x="${60 + wFlash}" y="42" width="${320 - wFlash}" height="30" fill="#b6c6d8"/>
+        <text x="60" y="92" font-size="11" fill="#164e9f" font-family="IBM Plex Mono, monospace">Flash Steam: ${fmt(flashFrac * 100, 1)}% (${isUS ? fmt(flashKgh * 2.20462, 0) + " lb/h" : fmt(flashKgh, 0) + " kg/h"})</text>
+        <text x="60" y="116" font-size="12" fill="#425466" font-family="IBM Plex Mono, monospace">hf_high = ${fmt(hi.hf, 1)} | hf_low = ${fmt(lo.hf, 1)} | hfg_low = ${fmt(lo.hfg, 1)} kJ/kg</text>
+        <text x="60" y="138" font-size="12" fill="#425466" font-family="IBM Plex Mono, monospace">Recoverable energy: ${fmt(dutyKw, 1)} kW (${fmt(annualMwh, 0)} MWh/yr)</text>
+      </svg>`;
+
+    return {
+      statusText,
+      statusClass: flashFrac >= 0.1 ? "" : "is-warn",
+      metrics: [
+        { label: "Flash steam percentage", value: fmt(flashFrac * 100, 2) + "%", sub: "T_drop " + fmt(hi.tempC, 1) + " C -> " + fmt(lo.tempC, 1) + " C" },
+        { label: "Flash steam flow", value: isUS ? fmt(flashKgh * 2.20462, 0) + " lb/h" : fmt(flashKgh, 0) + " kg/h", sub: "At " + fmt(pLowAbs - 1.01325, 1) + " barg" },
+        { label: "Residual condensate", value: isUS ? fmt(residKgh * 2.20462, 0) + " lb/h" : fmt(residKgh, 0) + " kg/h", sub: fmt((1 - flashFrac) * 100, 1) + "% liquid return" },
+        { label: "Recoverable latent duty", value: fmt(dutyKw, 1) + " kW", sub: fmt(annualMwh, 0) + " MWh/yr (" + fmt(inputs.hours, 0) + " h)" },
+      ],
+      svg,
+      caption: "Adiabatic flash split across IAPWS-97 saturated enthalpy anchor values.",
+    };
+  }
+
+  /* 17. Boiler Blowdown Rate & Heat Loss */
+  function calcBoilerBlowdown(inputs) {
+    const isUS = inputs.unit === "us";
+    const steamKgh = isUS ? inputs.steamRate * 0.453592 : inputs.steamRate;
+    const pAbs = (isUS ? inputs.pressure / 14.50377 : inputs.pressure) + 1.01325;
+    const fwTempC = isUS ? (inputs.fwTemp - 32) * (5 / 9) : inputs.fwTemp;
+
+    if (inputs.maxTds <= inputs.fwTds) {
+      return {
+        statusText: "Max boiler TDS must be strictly greater than feedwater TDS.",
+        statusClass: "is-danger",
+        metrics: [
+          { label: "Blowdown %", value: "Invalid", sub: "Check TDS inputs" },
+          { label: "Blowdown flow", value: "Invalid", sub: "Check TDS inputs" },
+          { label: "Feedwater flow", value: "Invalid", sub: "Check TDS inputs" },
+          { label: "Heat loss", value: "Invalid", sub: "Check TDS inputs" },
+        ],
+        svg: `<svg viewBox="0 0 460 110"><text x="20" y="55" font-size="13" fill="#a62626" font-family="IBM Plex Sans, sans-serif">Boiler TDS ceiling must exceed incoming feedwater TDS.</text></svg>`,
+        caption: "Invalid TDS limits.",
+      };
+    }
+
+    const bdRatio = inputs.fwTds / (inputs.maxTds - inputs.fwTds);
+    const bdPct = bdRatio * 100;
+    const bdKgh = steamKgh * bdRatio;
+    const fwKgh = steamKgh + bdKgh;
+    const coc = inputs.maxTds / inputs.fwTds;
+    const props = steamTempFromBarAbs(pAbs);
+    const hfFw = 4.186 * fwTempC;
+    const lossKw = (bdKgh / 3600) * Math.max(props.hf - hfFw, 0);
+    const steamDutyKw = (steamKgh / 3600) * Math.max(props.hg - hfFw, 1);
+    const effPenaltyPct = (lossKw / (steamDutyKw + lossKw)) * 100;
+
+    let statusText = "Required continuous blowdown is " + fmt(bdPct, 2) + "% of steam (" + fmt(coc, 1) + " cycles), losing " + fmt(lossKw, 1) + " kW.";
+    let statusClass = "";
+    if (bdPct > 6.0) {
+      statusText = "High blowdown rate (" + fmt(bdPct, 1) + "% > 6%): evaluate condensate return upgrade or blowdown heat recovery.";
+      statusClass = "is-warn";
+    }
+
+    const barW = Math.round(clamp(bdPct / 12, 0.05, 1.0) * 320);
+    const svg = `
+      <svg viewBox="0 0 460 155" role="img" aria-label="Boiler blowdown percentage and thermal heat loss">
+        <text x="60" y="28" font-size="12" fill="#0f1d2e" font-family="IBM Plex Sans, sans-serif" font-weight="600">Continuous Blowdown % of Steam Export</text>
+        <rect x="60" y="42" width="320" height="30" rx="4" fill="#edf2f7" stroke="#b6c6d8"/>
+        <rect x="60" y="42" width="${barW}" height="30" rx="4" fill="${bdPct > 6 ? "#945200" : "#164e9f"}"/>
+        <text x="60" y="96" font-size="12" fill="#425466" font-family="IBM Plex Mono, monospace">Cycles of Conc: ${fmt(coc, 1)}x | Drum hf = ${fmt(props.hf, 0)} kJ/kg</text>
+        <text x="60" y="118" font-size="12" fill="#425466" font-family="IBM Plex Mono, monospace">Blowdown loss: ${fmt(lossKw, 1)} kW (${fmt(effPenaltyPct, 2)}% fuel penalty)</text>
+        <text x="60" y="140" font-size="12" fill="#425466" font-family="IBM Plex Mono, monospace">75% heat recovery potential: ${fmt(lossKw * 0.75, 1)} kW</text>
+      </svg>`;
+
+    return {
+      statusText,
+      statusClass,
+      metrics: [
+        { label: "Blowdown % of steam", value: fmt(bdPct, 2) + "%", sub: fmt(coc, 1) + " cycles of concentration" },
+        { label: "Blowdown mass flow", value: isUS ? fmt(bdKgh * 2.20462, 0) + " lb/h" : fmt(bdKgh, 0) + " kg/h", sub: "Continuous surface skim" },
+        { label: "Total feedwater flow", value: isUS ? fmt(fwKgh * 2.20462, 0) + " lb/h" : fmt(fwKgh, 0) + " kg/h", sub: "Steam + blowdown" },
+        { label: "Blowdown heat loss", value: fmt(lossKw, 1) + " kW", sub: fmt(effPenaltyPct, 2) + "% efficiency penalty" },
+      ],
+      svg,
+      caption: "Steady-state TDS balance and continuous sensible blowdown energy loss.",
+    };
+  }
+
+  /* 18. Steam Trap Condensate Load & Sizing */
+  function calcSteamTrapLoad(inputs) {
+    const isUS = inputs.unit === "us";
+    const dutyKw = isUS ? inputs.dutyKw * 293.071 : inputs.dutyKw;
+    const pSteamG = isUS ? inputs.pSteam / 14.50377 : inputs.pSteam;
+    const pBackG = isUS ? inputs.pBack / 14.50377 : inputs.pBack;
+    const sf = Number(inputs.trapType);
+    const props = steamTempFromBarAbs(pSteamG + 1.01325);
+
+    const opKgh = (dutyKw * 3600) / Math.max(props.hfg, 1);
+    const sizeKgh = opKgh * sf;
+    const dpBar = pSteamG - pBackG;
+    const dpPsi = dpBar * 14.50377;
+
+    let statusText = "Select a trap rated for >= " + (isUS ? fmt(sizeKgh * 2.20462, 0) + " lb/h" : fmt(sizeKgh, 0) + " kg/h") + " at " + (isUS ? fmt(dpPsi, 1) + " psi" : fmt(dpBar, 1) + " bar") + " differential.";
+    let statusClass = "";
+    if (dpBar <= 0) {
+      statusText = "Condensate stall warning (dP <= 0)! Standard traps cannot discharge; install a mechanical pump-trap (APT).";
+      statusClass = "is-danger";
+    } else if (dpBar < 0.5) {
+      statusText = "Very low differential pressure (< 0.5 bar): verify modulating coil part-load stall risk.";
+      statusClass = "is-warn";
+    }
+
+    const wOp = Math.round((1 / sf) * 300);
+    const svg = `
+      <svg viewBox="0 0 460 155" role="img" aria-label="Steam trap operating load versus safety-factored sizing capacity">
+        <text x="20" y="28" font-size="12" fill="#0f1d2e" font-family="IBM Plex Sans, sans-serif" font-weight="600">Operating Load vs Factored Trap Capacity (${fmt(sf, 1)}x SF)</text>
+        <rect x="20" y="42" width="${wOp}" height="24" rx="3" fill="#164e9f"/>
+        <text x="${28 + wOp}" y="58" font-size="11" fill="#0f1d2e" font-family="IBM Plex Mono, monospace">Running: ${isUS ? fmt(opKgh * 2.20462, 0) + " lb/h" : fmt(opKgh, 0) + " kg/h"}</text>
+        <rect x="20" y="76" width="300" height="24" rx="3" fill="${dpBar <= 0 ? "#a62626" : "#126b46"}"/>
+        <text x="328" y="92" font-size="11" fill="#0f1d2e" font-family="IBM Plex Mono, monospace">${isUS ? fmt(sizeKgh * 2.20462, 0) + " lb/h" : fmt(sizeKgh, 0) + " kg/h"}</text>
+        <text x="20" y="130" font-size="12" fill="#425466" font-family="IBM Plex Mono, monospace">Available dP = ${isUS ? fmt(dpPsi, 1) + " psi" : fmt(dpBar, 2) + " bar"} | hfg = ${fmt(props.hfg, 0)} kJ/kg | Tsat = ${fmt(props.tempC, 1)} C</text>
+      </svg>`;
+
+    return {
+      statusText,
+      statusClass,
+      metrics: [
+        { label: "Running condensate load", value: isUS ? fmt(opKgh * 2.20462, 0) + " lb/h" : fmt(opKgh, 0) + " kg/h", sub: "Steady full-load rate" },
+        { label: "Factored sizing capacity", value: isUS ? fmt(sizeKgh * 2.20462, 0) + " lb/h" : fmt(sizeKgh, 0) + " kg/h", sub: "Safety factor " + fmt(sf, 1) + "x" },
+        { label: "Available trap dP", value: isUS ? fmt(dpPsi, 1) + " psi" : fmt(dpBar, 2) + " bar", sub: dpBar <= 0 ? "STALL CONDITION" : "Positive drainage" },
+        { label: "Minimum trap PMO", value: isUS ? fmt((pSteamG + 1) * 14.50377, 0) + " psig" : fmt(pSteamG + 1, 1) + " barg", sub: "Exceeds max inlet pressure" },
+      ],
+      svg,
+      caption: "Condensate sizing capacity including warm-up safety factor and available trap differential pressure.",
+    };
+  }
+
+  /* 19. Heat Exchanger Fouling Factor & Overdesign Area */
+  function calcFoulingFactor(inputs) {
+    const isUS = inputs.unit === "us";
+    const uClean = isUS ? inputs.uClean * 5.678263 : inputs.uClean;
+    const rfHot = isUS ? inputs.rfHot * 0.17611 : inputs.rfHot;
+    const rfCold = isUS ? inputs.rfCold * 0.17611 : inputs.rfCold;
+    const cleanA = isUS ? inputs.cleanArea * 0.092903 : inputs.cleanArea;
+
+    const rClean = 1 / Math.max(uClean, 1);
+    const rfTotal = rfHot + rfCold;
+    const rTotal = rClean + rfTotal;
+    const uFouled = 1 / rTotal;
+    const foulShare = (rfTotal / rTotal) * 100;
+    const overdesignPct = (uClean / uFouled - 1) * 100;
+    const fouledA = cleanA * (uClean / uFouled);
+
+    let statusText = "Fouling consumes " + fmt(foulShare, 1) + "% of total thermal resistance, requiring " + fmt(overdesignPct, 1) + "% extra surface area.";
+    let statusClass = "";
+    if (overdesignPct > 65) {
+      statusText = "High fouling area penalty (+" + fmt(overdesignPct, 1) + "%): check if TEMA fouling factors are overly conservative for this U-value.";
+      statusClass = "is-warn";
+    }
+
+    const wClean = Math.round((rClean / rTotal) * 340);
+    const wHot = Math.round((rfHot / rTotal) * 340);
+    const wCold = Math.max(4, 340 - wClean - wHot);
+
+    const svg = `
+      <svg viewBox="0 0 460 155" role="img" aria-label="Thermal resistance breakdown clean versus fouling layers">
+        <text x="20" y="26" font-size="12" fill="#0f1d2e" font-family="IBM Plex Sans, sans-serif" font-weight="600">Series Thermal Resistance Breakdown (1 / U_fouled)</text>
+        <rect x="20" y="40" width="${wClean}" height="32" fill="#126b46"/>
+        <rect x="${20 + wClean}" y="40" width="${wHot}" height="32" fill="#945200"/>
+        <rect x="${20 + wClean + wHot}" y="40" width="${wCold}" height="32" fill="#a62626"/>
+        <text x="20" y="96" font-size="11" fill="#126b46" font-family="IBM Plex Mono, monospace">Clean Film+Wall: ${fmt((rClean / rTotal) * 100, 1)}%</text>
+        <text x="210" y="96" font-size="11" fill="#a62626" font-family="IBM Plex Mono, monospace">Total Fouling: ${fmt(foulShare, 1)}%</text>
+        <text x="20" y="122" font-size="12" fill="#425466" font-family="IBM Plex Mono, monospace">U_clean = ${fmt(isUS ? inputs.uClean : uClean, 0)} -> U_fouled = ${fmt(isUS ? uFouled / 5.678263 : uFouled, 0)} ${isUS ? "BTU/h-ft2-F" : "W/m2-K"}</text>
+        <text x="20" y="144" font-size="12" fill="#425466" font-family="IBM Plex Mono, monospace">Surface Area: ${fmt(isUS ? inputs.cleanArea : cleanA, 1)} -> ${fmt(isUS ? fouledA / 0.092903 : fouledA, 1)} ${isUS ? "ft2" : "m2"} (+${fmt(overdesignPct, 1)}%)</text>
+      </svg>`;
+
+    return {
+      statusText,
+      statusClass,
+      metrics: [
+        { label: "Fouled U-value", value: isUS ? fmt(uFouled / 5.678263, 1) + " BTU/h·ft2·F" : fmt(uFouled, 0) + " W/(m2·K)", sub: fmt((1 - uFouled / uClean) * 100, 1) + "% drop vs clean" },
+        { label: "Area overdesign penalty", value: "+" + fmt(overdesignPct, 1) + "%", sub: "Target typically 15 to 35%" },
+        { label: "Required fouled area", value: isUS ? fmt(fouledA / 0.092903, 1) + " ft2" : fmt(fouledA, 1) + " m2", sub: "From " + fmt(inputs.cleanArea, 1) + (isUS ? " ft2" : " m2") + " clean" },
+        { label: "Fouling resistance share", value: fmt(foulShare, 1) + "%", sub: "Rf_tot = " + fmt(rfTotal * 1000, 3) + "e-3 m2·K/W" },
+      ],
+      svg,
+      caption: "Series thermal resistance share showing how much heat transfer is impeded by inside and outside fouling layers.",
+    };
+  }
+
+  /* 20. Pipe Thermal Expansion */
+  function calcPipeExpansion(inputs) {
+    const isUS = inputs.unit === "us";
+    const alphas = { cs: 12.3e-6, ss304: 17.0e-6, ss316: 16.5e-6, cu: 17.0e-6, pvc: 54.0e-6, cpvc: 68.0e-6, hdpe: 160.0e-6 };
+    const alpha = alphas[inputs.material] || 12.3e-6;
+    const lenM = isUS ? inputs.length * 0.3048 : inputs.length;
+    const t1C = isUS ? (inputs.tInstall - 32) * (5 / 9) : inputs.tInstall;
+    const t2C = isUS ? (inputs.tOper - 32) * (5 / 9) : inputs.tOper;
+    const odMm = isUS ? inputs.pipeOd * 25.4 : inputs.pipeOd;
+    const dtC = t2C - t1C;
+
+    const dlMm = alpha * (lenM * 1000) * dtC;
+    const dlIn = dlMm / 25.4;
+    const per100mMm = alpha * 100000 * dtC;
+    const isPlastic = inputs.material === "pvc" || inputs.material === "cpvc" || inputs.material === "hdpe";
+    const legM = (isPlastic ? 0.08 : 0.145) * Math.sqrt(odMm * Math.abs(dlMm));
+    const legFt = legM * 3.28084;
+
+    let statusText = (dtC >= 0 ? "Linear expansion: +" : "Thermal contraction: ") + (isUS ? fmt(dlIn, 2) + " in" : fmt(dlMm, 1) + " mm") + " over " + fmt(inputs.length, 0) + (isUS ? " ft." : " m.");
+    let statusClass = "";
+    if (Math.abs(dlMm) > 50) {
+      statusText += " Significant movement (> 50 mm): verify L-bend/U-loop flexibility and pipe shoe length.";
+      statusClass = "is-warn";
+    }
+    if (isPlastic && t2C > (inputs.material === "cpvc" ? 85 : 55)) {
+      statusText = "Temperature warning: " + fmt(t2C, 0) + " C approaches or exceeds standard " + inputs.material.toUpperCase() + " pressure-derating ceiling!";
+      statusClass = "is-danger";
+    }
+
+    const growPx = Math.round(clamp(Math.abs(dlMm) / 180, 0.08, 1.0) * 110);
+    const svg = `
+      <svg viewBox="0 0 460 155" role="img" aria-label="Pipe linear thermal growth between anchor and moving guide">
+        <rect x="28" y="34" width="12" height="58" fill="#0f1d2e"/>
+        <rect x="40" y="50" width="260" height="26" fill="#edf2f7" stroke="#0f1d2e" stroke-width="2"/>
+        <rect x="300" y="50" width="${growPx}" height="26" fill="${dtC >= 0 ? "#dce8f8" : "#fdecec"}" stroke="${dtC >= 0 ? "#164e9f" : "#a62626"}" stroke-width="2" stroke-dasharray="4 3"/>
+        <text x="24" y="24" font-size="11" fill="#0f1d2e" font-family="IBM Plex Sans, sans-serif" font-weight="600">Fixed Anchor</text>
+        <text x="300" y="24" font-size="11" fill="#164e9f" font-family="IBM Plex Mono, monospace">dL = ${dtC >= 0 ? "+" : ""}${isUS ? fmt(dlIn, 2) + " in" : fmt(dlMm, 1) + " mm"}</text>
+        <text x="28" y="118" font-size="12" fill="#425466" font-family="IBM Plex Mono, monospace">dT = ${fmt(isUS ? dtC * 1.8 : dtC, 1)} ${isUS ? "F" : "C"} | alpha = ${fmt(alpha * 1e6, 1)}e-6 /C</text>
+        <text x="28" y="140" font-size="12" fill="#425466" font-family="IBM Plex Mono, monospace">Rate: ${fmt(per100mMm, 1)} mm per 100 m | Est. L-bend leg: ${isUS ? fmt(legFt, 1) + " ft" : fmt(legM, 1) + " m"}</text>
+      </svg>`;
+
+    return {
+      statusText,
+      statusClass,
+      metrics: [
+        { label: "Total linear growth (dL)", value: (dlMm >= 0 ? "+" : "") + (isUS ? fmt(dlIn, 2) + " in" : fmt(dlMm, 1) + " mm"), sub: isUS ? fmt(dlMm, 1) + " mm" : fmt(dlIn, 2) + " in" },
+        { label: "Expansion rate", value: fmt(per100mMm, 1) + " mm/100m", sub: "alpha = " + fmt(alpha * 1e6, 1) + " x 10^-6 /C" },
+        { label: "Temperature swing (dT)", value: fmt(isUS ? dtC * 1.8 : dtC, 1) + (isUS ? " F" : " C"), sub: fmt(t1C, 0) + " C -> " + fmt(t2C, 0) + " C" },
+        { label: "Preliminary L-bend leg", value: isUS ? fmt(legFt, 1) + " ft" : fmt(legM, 1) + " m", sub: "Guided cantilever screening" },
+      ],
+      svg,
+      caption: "Linear thermal growth between a fixed anchor and free moving end with ASME B31.3 leg screening.",
+    };
+  }
+
+  /* 21. Pump Affinity Laws */
+  function calcPumpAffinity(inputs) {
+    const isUS = inputs.unit === "us";
+    const r = inputs.val2 / Math.max(inputs.val1, 0.01);
+    const q2 = inputs.q1 * r;
+    const h2 = inputs.h1 * r * r;
+    const p2 = inputs.p1 * r * r * r;
+    const p1Kw = isUS ? inputs.p1 * 0.7457 : inputs.p1;
+    const p2Kw = isUS ? p2 * 0.7457 : p2;
+    const savedKw = p1Kw - p2Kw;
+    const savedKwh = savedKw * inputs.hours;
+
+    let statusText = "At ratio " + fmt(r * 100, 1) + "%, flow scales to " + fmt(q2, 1) + ", head to " + fmt(h2, 1) + ", and shaft power changes by " + (savedKw >= 0 ? "-" : "+") + fmt(Math.abs((1 - r * r * r) * 100), 1) + "%.";
+    let statusClass = "";
+    if (inputs.mode === "impeller" && r < 0.8) {
+      statusText = "Large impeller trim (" + fmt(r * 100, 1) + "% < 80%): check manufacturer minimum cut diameter for efficiency loss.";
+      statusClass = "is-warn";
+    } else if (r > 1.05) {
+      statusText = "Speed/diameter increase (" + fmt(r * 100, 1) + "%): shaft power surges +" + fmt((r * r * r - 1) * 100, 1) + "%! Verify motor overload rating.";
+      statusClass = "is-danger";
+    }
+
+    const maxP = Math.max(p1Kw, p2Kw, 0.1);
+    const w1 = Math.round((p1Kw / maxP) * 250);
+    const w2 = Math.round((p2Kw / maxP) * 250);
+    const svg = `
+      <svg viewBox="0 0 460 155" role="img" aria-label="Pump shaft power before and after affinity law adjustment">
+        <text x="16" y="34" font-size="12" fill="#0f1d2e" font-family="IBM Plex Sans, sans-serif" font-weight="600">Original P1</text>
+        <rect x="115" y="18" width="${w1}" height="24" rx="3" fill="#425466"/>
+        <text x="${123 + w1}" y="34" font-size="12" fill="#0f1d2e" font-family="IBM Plex Mono, monospace">${fmt(inputs.p1, 2)} ${isUS ? "BHP" : "kW"}</text>
+        <text x="16" y="76" font-size="12" fill="#0f1d2e" font-family="IBM Plex Sans, sans-serif" font-weight="600">New P2</text>
+        <rect x="115" y="60" width="${Math.max(w2, 6)}" height="24" rx="3" fill="${r > 1 ? "#a62626" : "#126b46"}"/>
+        <text x="${123 + Math.max(w2, 6)}" y="76" font-size="12" fill="#0f1d2e" font-family="IBM Plex Mono, monospace">${fmt(p2, 2)} ${isUS ? "BHP" : "kW"}</text>
+        <text x="16" y="118" font-size="12" fill="#425466" font-family="IBM Plex Mono, monospace">Ratio r = ${fmt(r, 3)} | Q2 = ${fmt(q2, 1)} ${isUS ? "GPM" : "m3/h"} | H2 = ${fmt(h2, 1)} ${isUS ? "ft" : "m"}</text>
+        <text x="16" y="140" font-size="12" fill="#425466" font-family="IBM Plex Mono, monospace">Annual energy delta: ${savedKwh >= 0 ? "-" : "+"}${fmt(Math.abs(savedKwh), 0)} kWh/yr</text>
+      </svg>`;
+
+    return {
+      statusText,
+      statusClass,
+      metrics: [
+        { label: "New flow rate (Q2)", value: fmt(q2, 1) + (isUS ? " GPM" : " m3/h"), sub: fmt(r * 100, 1) + "% of original" },
+        { label: "New total head (H2)", value: fmt(h2, 1) + (isUS ? " ft" : " m"), sub: fmt(r * r * 100, 1) + "% of original" },
+        { label: "New shaft power (P2)", value: fmt(p2, 2) + (isUS ? " BHP" : " kW"), sub: fmt(r * r * r * 100, 1) + "% of original" },
+        { label: "Annual energy change", value: (savedKwh >= 0 ? "-" : "+") + fmt(Math.abs(savedKwh), 0) + " kWh", sub: "Delta " + fmt(Math.abs(savedKw), 2) + " kW x " + fmt(inputs.hours, 0) + " h" },
+      ],
+      svg,
+      caption: "Ideal affinity-law scaling (friction-dominated loop without static elevation offset).",
+    };
+  }
+
+  /* 22. HVAC Air Duct Friction & Huebscher Equivalent Diameter */
+  function calcHvacDuct(inputs) {
+    const isUS = inputs.unit === "us";
+    const qM3s = isUS ? inputs.airflow * 0.0004719474 : inputs.airflow / 3600;
+    const wMm = isUS ? inputs.width * 25.4 : inputs.width;
+    const hMm = isUS ? inputs.height * 25.4 : inputs.height;
+    const lenM = isUS ? inputs.length * 0.3048 : inputs.length;
+
+    let dEqMm, areaM2, aspect;
+    if (inputs.shape === "round") {
+      dEqMm = wMm;
+      areaM2 = (Math.PI * (wMm / 1000) * (wMm / 1000)) / 4;
+      aspect = 1.0;
+    } else {
+      dEqMm = (1.3 * Math.pow(wMm * hMm, 0.625)) / Math.pow(wMm + hMm, 0.25);
+      areaM2 = (wMm / 1000) * (hMm / 1000);
+      aspect = Math.max(wMm, hMm) / Math.max(Math.min(wMm, hMm), 1);
+    }
+
+    const dEqM = dEqMm / 1000;
+    const velActual = qM3s / areaM2;
+    const velEq = qM3s / ((Math.PI * dEqM * dEqM) / 4);
+    const rho = 1.204;
+    const nu = 1.51e-5;
+    const re = (velEq * dEqM) / nu;
+    const epsM = 0.00009; // galvanized steel
+    const f = re < 2300 ? 64 / Math.max(re, 1) : 0.25 / Math.pow(Math.log10(epsM / (3.7 * dEqM) + 5.74 / Math.pow(re, 0.9)), 2);
+    const paPerM = f * (1 / dEqM) * 0.5 * rho * velEq * velEq;
+    const inWgPer100ft = paPerM * 0.12237;
+    const totalPa = paPerM * lenM;
+    const totalInWg = totalPa / 249.089;
+    const fpm = velActual * 196.85;
+
+    let statusText = "Friction rate " + (isUS ? fmt(inWgPer100ft, 3) + " inWG/100ft" : fmt(paPerM, 2) + " Pa/m") + " and velocity " + (isUS ? fmt(fpm, 0) + " fpm" : fmt(velActual, 2) + " m/s") + " align with ASHRAE duct design.";
+    let statusClass = "";
+    if (aspect > 4.0) {
+      statusText = "High rectangular aspect ratio (" + fmt(aspect, 1) + ":1 > 4:1): excess sheet metal and friction penalty.";
+      statusClass = "is-warn";
+    } else if (paPerM > 1.5 || velActual > 10.0) {
+      statusText = "Elevated friction (> 1.5 Pa/m) or velocity (> 10 m/s): watch acoustic noise in occupied spaces.";
+      statusClass = "is-warn";
+    }
+
+    const barW = Math.round(clamp(paPerM / 2.5, 0.06, 1.0) * 320);
+    const limX = Math.round(60 + (1.0 / 2.5) * 320);
+    const svg = `
+      <svg viewBox="0 0 460 155" role="img" aria-label="HVAC duct friction gradient versus 1.0 Pa per meter ASHRAE guideline">
+        <text x="60" y="28" font-size="12" fill="#0f1d2e" font-family="IBM Plex Sans, sans-serif" font-weight="600">Duct Friction Rate vs 1.0 Pa/m (0.12 inWG/100ft) Target</text>
+        <rect x="60" y="42" width="320" height="30" rx="4" fill="#edf2f7" stroke="#b6c6d8"/>
+        <rect x="60" y="42" width="${barW}" height="30" rx="4" fill="${paPerM > 1.5 ? "#945200" : "#164e9f"}"/>
+        <line x1="${limX}" y1="34" x2="${limX}" y2="82" stroke="#126b46" stroke-width="2" stroke-dasharray="4 3"/>
+        <text x="${limX - 24}" y="98" font-size="11" fill="#126b46" font-family="IBM Plex Mono, monospace">1.0 Pa/m</text>
+        <text x="60" y="124" font-size="12" fill="#425466" font-family="IBM Plex Mono, monospace">D_eq = ${isUS ? fmt(dEqMm / 25.4, 1) + " in" : fmt(dEqMm, 1) + " mm"} | Aspect = ${fmt(aspect, 2)}:1</text>
+        <text x="60" y="144" font-size="12" fill="#425466" font-family="IBM Plex Mono, monospace">Actual vel = ${isUS ? fmt(fpm, 0) + " fpm" : fmt(velActual, 2) + " m/s"} | Total dP = ${isUS ? fmt(totalInWg, 3) + " inWG" : fmt(totalPa, 1) + " Pa"}</text>
+      </svg>`;
+
+    return {
+      statusText,
+      statusClass,
+      metrics: [
+        { label: "Friction pressure rate", value: isUS ? fmt(inWgPer100ft, 3) + " inWG/100ft" : fmt(paPerM, 2) + " Pa/m", sub: isUS ? fmt(paPerM, 2) + " Pa/m" : fmt(inWgPer100ft, 3) + " inWG/100ft" },
+        { label: "Mean air velocity", value: isUS ? fmt(fpm, 0) + " fpm" : fmt(velActual, 2) + " m/s", sub: isUS ? fmt(velActual, 2) + " m/s" : fmt(fpm, 0) + " fpm" },
+        { label: "Equivalent round dia", value: isUS ? fmt(dEqMm / 25.4, 1) + " in" : fmt(dEqMm, 1) + " mm", sub: "Aspect ratio " + fmt(aspect, 2) + ":1" },
+        { label: "Total run friction drop", value: isUS ? fmt(totalInWg, 3) + " inWG" : fmt(totalPa, 1) + " Pa", sub: "Over " + fmt(inputs.length, 0) + (isUS ? " ft" : " m") + " straight duct" },
+      ],
+      svg,
+      caption: "Galvanized sheet-metal duct friction using Huebscher equivalent diameter and Darcy-Weisbach.",
+    };
+  }
+
+  /* 23. Motor Starting Voltage Dip */
+  function calcMotorStartDip(inputs) {
+    const sSc = inputs.txKva / (inputs.txZ / 100);
+    const sMotorRated = inputs.motorKw / (0.93 * 0.86); // ~1.25 kVA per kW
+    const sDol = sMotorRated * inputs.lrcMult;
+    const factors = { dol: 1.0, yd: 0.333, soft: 3.5 / Math.max(inputs.lrcMult, 1), auto80: 0.64, vfd: 1.2 / Math.max(inputs.lrcMult, 1) };
+    const mult = factors[inputs.starter] || 1.0;
+    const sEff = sDol * mult;
+    const dipPct = (sEff / (sSc + sEff)) * 100;
+    const busVpct = 100 - dipPct;
+    const torquePct = Math.pow(busVpct / 100, 2) * (inputs.starter === "yd" ? 33.3 : inputs.starter === "auto80" ? 64 : inputs.starter === "vfd" ? 120 : inputs.starter === "soft" ? Math.min(100, mult * mult * 100) : 100);
+
+    let statusText = "Bus voltage dip is " + fmt(dipPct, 2) + "% (within 10% IEEE/IEC standard industrial guideline).";
+    let statusClass = "";
+    if (dipPct > 15) {
+      statusText = "Severe bus voltage dip (" + fmt(dipPct, 1) + "% > 15%): risk of contactor dropout and motor stall. Use Soft Starter or VFD.";
+      statusClass = "is-danger";
+    } else if (dipPct > 10) {
+      statusText = "Elevated voltage dip (" + fmt(dipPct, 1) + "%): exceeds 10% frequent-start limit; check sensitive MCC loads.";
+      statusClass = "is-warn";
+    }
+
+    const barW = Math.round(clamp(dipPct / 20, 0.05, 1.0) * 320);
+    const lim10 = Math.round(60 + (10 / 20) * 320);
+    const lim15 = Math.round(60 + (15 / 20) * 320);
+    const svg = `
+      <svg viewBox="0 0 460 155" role="img" aria-label="Transformer bus voltage dip during motor startup">
+        <text x="60" y="28" font-size="12" fill="#0f1d2e" font-family="IBM Plex Sans, sans-serif" font-weight="600">MCC Bus Voltage Dip vs 10% / 15% IEEE Guidelines</text>
+        <rect x="60" y="42" width="320" height="30" rx="4" fill="#edf2f7" stroke="#b6c6d8"/>
+        <rect x="60" y="42" width="${barW}" height="30" rx="4" fill="${dipPct > 15 ? "#a62626" : dipPct > 10 ? "#945200" : "#126b46"}"/>
+        <line x1="${lim10}" y1="34" x2="${lim10}" y2="82" stroke="#945200" stroke-width="2" stroke-dasharray="4 3"/>
+        <line x1="${lim15}" y1="34" x2="${lim15}" y2="82" stroke="#a62626" stroke-width="2" stroke-dasharray="4 3"/>
+        <text x="${lim10 - 14}" y="98" font-size="11" fill="#945200" font-family="IBM Plex Mono, monospace">10%</text>
+        <text x="${lim15 - 14}" y="98" font-size="11" fill="#a62626" font-family="IBM Plex Mono, monospace">15%</text>
+        <text x="60" y="124" font-size="12" fill="#425466" font-family="IBM Plex Mono, monospace">Tx S_sc = ${fmt(sSc, 0)} kVA | Starting kVA = ${fmt(sEff, 0)} kVA</text>
+        <text x="60" y="144" font-size="12" fill="#425466" font-family="IBM Plex Mono, monospace">Retained bus V = ${fmt(busVpct, 1)}% | Est. start torque ~${fmt(torquePct, 0)}% DOL</text>
+      </svg>`;
+
+    return {
+      statusText,
+      statusClass,
+      metrics: [
+        { label: "Bus voltage dip", value: fmt(dipPct, 2) + "%", sub: "Retained bus V = " + fmt(busVpct, 1) + "%" },
+        { label: "Effective starting kVA", value: fmt(sEff, 0) + " kVA", sub: "DOL baseline " + fmt(sDol, 0) + " kVA" },
+        { label: "Transformer fault kVA", value: fmt(sSc, 0) + " kVA", sub: fmt(inputs.txKva, 0) + " kVA @ " + fmt(inputs.txZ, 1) + "% Z" },
+        { label: "Relative starting torque", value: "~" + fmt(torquePct, 0) + "%", sub: "Of rated DOL torque" },
+      ],
+      svg,
+      caption: "Substation transformer voltage divider dip benchmarked against IEEE 399 starting thresholds.",
+    };
+  }
+
+  /* 24. Power Factor Correction Capacitor Bank */
+  function calcCapacitorPf(inputs) {
+    const p = inputs.realKw;
+    const pf1 = clamp(inputs.pf1, 0.4, 0.99);
+    const pf2 = clamp(inputs.pf2, 0.5, 0.995);
+
+    if (pf2 <= pf1) {
+      return {
+        statusText: "Target power factor PF2 must be higher than existing power factor PF1.",
+        statusClass: "is-warn",
+        metrics: [
+          { label: "Required capacitor", value: "0 kVAR", sub: "Already at target" },
+          { label: "Demand kVA saved", value: "0 kVA", sub: "PF2 <= PF1" },
+          { label: "Line current drop", value: "0%", sub: "No change" },
+          { label: "Copper loss drop", value: "0%", sub: "No change" },
+        ],
+        svg: `<svg viewBox="0 0 460 110"><text x="20" y="55" font-size="13" fill="#945200" font-family="IBM Plex Sans, sans-serif">Target power factor must exceed existing power factor.</text></svg>`,
+        caption: "No reactive compensation required.",
+      };
+    }
+
+    const q1 = p * Math.tan(Math.acos(pf1));
+    const q2 = p * Math.tan(Math.acos(pf2));
+    const qc = q1 - q2;
+    const s1 = p / pf1;
+    const s2 = p / pf2;
+    const i1 = (s1 * 1000) / (Math.sqrt(3) * inputs.voltage);
+    const i2 = (s2 * 1000) / (Math.sqrt(3) * inputs.voltage);
+    const iDropPct = (1 - pf1 / pf2) * 100;
+    const lossDropPct = (1 - Math.pow(pf1 / pf2, 2)) * 100;
+
+    const statusText = "Install " + fmt(qc, 1) + " kVAR to free " + fmt(s1 - s2, 1) + " kVA of transformer capacity and cut upstream cable losses by " + fmt(lossDropPct, 1) + "%.";
+    const wS1 = 260;
+    const wS2 = Math.round((s2 / s1) * 260);
+    const svg = `
+      <svg viewBox="0 0 460 155" role="img" aria-label="Apparent power kVA before and after capacitor bank installation">
+        <text x="16" y="34" font-size="12" fill="#0f1d2e" font-family="IBM Plex Sans, sans-serif" font-weight="600">Before (${fmt(pf1, 2)})</text>
+        <rect x="125" y="18" width="${wS1}" height="24" rx="3" fill="#945200"/>
+        <text x="${133 + wS1}" y="34" font-size="12" fill="#0f1d2e" font-family="IBM Plex Mono, monospace">${fmt(s1, 0)} kVA</text>
+        <text x="16" y="76" font-size="12" fill="#0f1d2e" font-family="IBM Plex Sans, sans-serif" font-weight="600">After (${fmt(pf2, 2)})</text>
+        <rect x="125" y="60" width="${wS2}" height="24" rx="3" fill="#126b46"/>
+        <text x="${133 + wS2}" y="76" font-size="12" fill="#0f1d2e" font-family="IBM Plex Mono, monospace">${fmt(s2, 0)} kVA</text>
+        <text x="16" y="118" font-size="12" fill="#425466" font-family="IBM Plex Mono, monospace">Required Qc = ${fmt(qc, 1)} kVAR (Q1 ${fmt(q1, 0)} -> Q2 ${fmt(q2, 0)} kVAR)</text>
+        <text x="16" y="140" font-size="12" fill="#425466" font-family="IBM Plex Mono, monospace">Line Current: ${fmt(i1, 0)} A -> ${fmt(i2, 0)} A (-${fmt(iDropPct, 1)}%)</text>
+      </svg>`;
+
+    return {
+      statusText,
+      statusClass: pf2 > 0.98 ? "is-warn" : "",
+      metrics: [
+        { label: "Required capacitor bank", value: fmt(qc, 1) + " kVAR", sub: fmt(qc / p, 3) + " kVAR per kW" },
+        { label: "Transformer kVA freed", value: fmt(s1 - s2, 1) + " kVA", sub: fmt(s1, 0) + " -> " + fmt(s2, 0) + " kVA" },
+        { label: "Line current reduction", value: "-" + fmt(iDropPct, 1) + "%", sub: fmt(i1, 0) + " A -> " + fmt(i2, 0) + " A" },
+        { label: "Feeder I2R loss drop", value: "-" + fmt(lossDropPct, 1) + "%", sub: "Upstream copper heat savings" },
+      ],
+      svg,
+      caption: "Apparent kVA demand relief and line current reduction via local reactive power compensation.",
+    };
+  }
+
+  /* 25. Glycol-Water Thermal Derating */
+  function calcGlycolWater(inputs) {
+    const isUS = inputs.unit === "us";
+    const c = clamp(inputs.conc, 0, 60);
+    // ASHRAE 10 C reference anchor tables: [vol%, freezeC, rho kg/m3, cp kJ/kgK]
+    const egTable = [
+      [0, 0.0, 999.7, 4.192], [10, -3.5, 1014, 4.06], [20, -8.5, 1028, 3.91], [30, -15.0, 1044, 3.71],
+      [40, -24.0, 1059, 3.49], [50, -36.5, 1073, 3.26], [60, -51.0, 1085, 3.02],
+    ];
+    const pgTable = [
+      [0, 0.0, 999.7, 4.192], [10, -3.0, 1011, 4.10], [20, -7.5, 1022, 3.99], [30, -13.0, 1032, 3.85],
+      [40, -21.5, 1041, 3.68], [50, -33.5, 1048, 3.47], [60, -48.0, 1054, 3.22],
+    ];
+    const tbl = inputs.glycolType === "eg" ? egTable : pgTable;
+    let freezeC = 0, rho = 999.7, cp = 4.192;
+    for (let i = 0; i < tbl.length - 1; i++) {
+      const a = tbl[i], b = tbl[i + 1];
+      if (c >= a[0] && c <= b[0]) {
+        const t = (c - a[0]) / (b[0] - a[0]);
+        freezeC = a[1] + t * (b[1] - a[1]);
+        rho = a[2] + t * (b[2] - a[2]);
+        cp = a[3] + t * (b[3] - a[3]);
+        break;
+      }
+    }
+
+    const fFlow = (999.7 * 4.192) / (rho * cp);
+    const reqFlow = inputs.waterFlow * fFlow;
+    const qWaterM3h = isUS ? inputs.waterFlow * 0.2271247 : inputs.waterFlow;
+    const dtC = isUS ? inputs.deltaT / 1.8 : inputs.deltaT;
+    const dutyKw = (qWaterM3h / 3600) * 999.7 * 4.192 * dtC;
+    const freezeF = freezeC * 1.8 + 32;
+
+    let statusText = fmt(c, 0) + "% " + (inputs.glycolType === "eg" ? "Ethylene" : "Propylene") + " Glycol protects down to " + (isUS ? fmt(freezeF, 1) + " F" : fmt(freezeC, 1) + " C") + " and requires +" + fmt((fFlow - 1) * 100, 1) + "% extra flow.";
+    let statusClass = "";
+    if (c > 0 && c < 20) {
+      statusText = "Low concentration (" + fmt(c, 0) + "% < 20%): risk of bacterial growth and depleted corrosion inhibitors. Raise to >= 25% or use pure water.";
+      statusClass = "is-warn";
+    } else if (c > 50) {
+      statusText = "High concentration (" + fmt(c, 0) + "% > 50%): steep viscosity & pumping penalty; verify if lower % meets local burst limit.";
+      statusClass = "is-warn";
+    }
+
+    const wWater = 250;
+    const wMix = Math.round((1 / fFlow) * 250);
+    const svg = `
+      <svg viewBox="0 0 460 155" role="img" aria-label="Volumetric heat capacity comparison pure water versus glycol mixture">
+        <text x="16" y="34" font-size="12" fill="#0f1d2e" font-family="IBM Plex Sans, sans-serif" font-weight="600">Pure Water</text>
+        <rect x="125" y="18" width="${wWater}" height="24" rx="3" fill="#164e9f"/>
+        <text x="${133 + wWater}" y="34" font-size="12" fill="#0f1d2e" font-family="IBM Plex Mono, monospace">100%</text>
+        <text x="16" y="76" font-size="12" fill="#0f1d2e" font-family="IBM Plex Sans, sans-serif" font-weight="600">${fmt(c, 0)}% ${inputs.glycolType.toUpperCase()} Mix</text>
+        <rect x="125" y="60" width="${wMix}" height="24" rx="3" fill="#126b46"/>
+        <text x="${133 + wMix}" y="76" font-size="12" fill="#0f1d2e" font-family="IBM Plex Mono, monospace">${fmt((1 / fFlow) * 100, 1)}%</text>
+        <text x="16" y="118" font-size="12" fill="#425466" font-family="IBM Plex Mono, monospace">Freeze Pt: ${isUS ? fmt(freezeF, 1) + " F" : fmt(freezeC, 1) + " C"} | rho = ${fmt(rho, 0)} kg/m3 | Cp = ${fmt(cp, 2)} kJ/kg-K</text>
+        <text x="16" y="140" font-size="12" fill="#425466" font-family="IBM Plex Mono, monospace">Loop Duty: ${fmt(dutyKw, 1)} kW -> Required Flow: ${fmt(reqFlow, 1)} ${isUS ? "GPM" : "m3/h"}</text>
+      </svg>`;
+
+    return {
+      statusText,
+      statusClass,
+      metrics: [
+        { label: "Freeze point", value: isUS ? fmt(freezeF, 1) + " F" : fmt(freezeC, 1) + " C", sub: isUS ? fmt(freezeC, 1) + " C" : fmt(freezeF, 1) + " F" },
+        { label: "Required glycol flow", value: fmt(reqFlow, 1) + (isUS ? " GPM" : " m3/h"), sub: "+" + fmt((fFlow - 1) * 100, 1) + "% vs pure water" },
+        { label: "Specific heat (Cp)", value: fmt(cp, 2) + " kJ/(kg·K)", sub: "Density " + fmt(rho, 0) + " kg/m3" },
+        { label: "Preserved thermal duty", value: fmt(dutyKw, 1) + " kW", sub: "At dT = " + fmt(inputs.deltaT, 1) + (isUS ? " F" : " C") },
+      ],
+      svg,
+      caption: "Volumetric heat carrying capacity (rho x Cp) of glycol mixture compared with pure water at 10 C.",
+    };
+  }
+
   const ENGINE_MAP = {
     "pipe-pressure-drop": calcPipePressureDrop,
     "pump-power-efficiency": calcPumpPower,
@@ -1117,6 +1700,16 @@
     "npsh-available": calcNpshAvailable,
     "fan-blower-power": calcFanBlowerPower,
     "cable-voltage-drop": calcCableVoltageDrop,
+    "flash-steam-recovery": calcFlashSteam,
+    "boiler-blowdown-rate": calcBoilerBlowdown,
+    "steam-trap-load": calcSteamTrapLoad,
+    "plate-heat-exchanger": calcFoulingFactor,
+    "pipe-thermal-expansion": calcPipeExpansion,
+    "pump-affinity-laws": calcPumpAffinity,
+    "hvac-air-duct-friction": calcHvacDuct,
+    "motor-starting-voltage-dip": calcMotorStartDip,
+    "capacitor-pf-correction": calcCapacitorPf,
+    "glycol-water-heat-transfer": calcGlycolWater,
   };
 
   function initCalculator() {
@@ -1166,6 +1759,12 @@
       "CFM->m3/h": (v) => v / 0.588578,
       "Pa->inWG": (v) => v / 249.089,
       "inWG->Pa": (v) => v * 249.089,
+      "kW->MMBtu/h": (v) => v / 293.071,
+      "MMBtu/h->kW": (v) => v * 293.071,
+      "m2*K/W->h*ft2*F/BTU": (v) => v / 0.17611,
+      "h*ft2*F/BTU->m2*K/W": (v) => v * 0.17611,
+      "kW->BHP": (v) => v / 0.7457,
+      "BHP->kW": (v) => v * 0.7457,
     };
 
     let activeUnitMode = "si";
@@ -1211,6 +1810,43 @@
           wrap.style.display = (fromAmps && target === "from_amps") || (!fromAmps && target === "from_power") ? "" : "none";
         });
       }
+      // Optional shape toggle visibility for HVAC duct height
+      const ductSel = form.querySelector('select[name="shape"]');
+      if (ductSel) {
+        const isRect = ductSel.value === "rect";
+        form.querySelectorAll("[data-show-when-duct]").forEach((wrap) => {
+          wrap.style.display = isRect ? "" : "none";
+        });
+      }
+    }
+
+    function applyUrlParams() {
+      const params = new URLSearchParams(window.location.search);
+      if (!Array.from(params.keys()).length) return;
+      const unitParam = params.get("unit");
+      if (unitParam === "us" || unitParam === "si") {
+        const radio = form.querySelector(`input[name="unit"][value="${unitParam}"]`);
+        if (radio) {
+          radio.checked = true;
+          activeUnitMode = unitParam;
+        }
+      }
+      for (const [k, v] of params.entries()) {
+        if (k === "unit") continue;
+        const field = form.querySelector(`[name="${k}"]`);
+        if (field && (field.tagName === "INPUT" || field.tagName === "SELECT")) {
+          field.value = v;
+        }
+      }
+    }
+
+    function buildShareUrl() {
+      const fd = new FormData(form);
+      const params = new URLSearchParams();
+      for (const [k, v] of fd.entries()) {
+        params.set(k, String(v));
+      }
+      return window.location.origin + window.location.pathname + "?" + params.toString();
     }
 
     function readInputs() {
@@ -1245,13 +1881,47 @@
       e.preventDefault();
       render();
     });
+    const shareBtn = root.querySelector("[data-calc-share]");
+    const printBtn = root.querySelector("[data-calc-print]");
+    const shareFeedback = root.querySelector("[data-share-feedback]");
+
+    if (shareBtn) {
+      shareBtn.addEventListener("click", function () {
+        const url = buildShareUrl();
+        try {
+          window.history.replaceState(null, "", url);
+        } catch (_) {}
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(url).then(
+            () => {
+              if (shareFeedback) shareFeedback.textContent = "Shareable calculation link copied to clipboard.";
+            },
+            () => {
+              if (shareFeedback) shareFeedback.textContent = "Shareable URL updated in browser address bar.";
+            }
+          );
+        } else if (shareFeedback) {
+          shareFeedback.textContent = "Shareable URL updated in browser address bar.";
+        }
+      });
+    }
+    if (printBtn) {
+      printBtn.addEventListener("click", function () {
+        window.print();
+      });
+    }
     if (resetBtn) {
       resetBtn.addEventListener("click", function () {
         form.reset();
         activeUnitMode = "si";
+        try {
+          window.history.replaceState(null, "", window.location.pathname);
+        } catch (_) {}
+        if (shareFeedback) shareFeedback.textContent = "";
         render();
       });
     }
+    applyUrlParams();
     render();
   }
 

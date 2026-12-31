@@ -15,9 +15,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../../assets/styles.css">
+  <link rel="stylesheet" href="/assets/styles.css">
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Motor Starting Voltage Dip Calculator (DOL, Star-Delta & Soft Starter)", "url": "https://engrefdesk.com/tools/motor-starting-voltage-dip/", "applicationCategory": "UtilityApplication", "operatingSystem": "All", "description": "Calculate industrial bus voltage dip during three-phase motor startup across DOL, Star-Delta, Auto-transformer, Soft-Starter, and VFD methods using transformer kVA and %Z."}</script>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Motor Starting Voltage Dip Calculator (DOL, Star-Delta & Soft Starter)", "description": "Calculate industrial bus voltage dip during three-phase motor startup across DOL, Star-Delta, Auto-transformer, Soft-Starter, and VFD methods using transformer kVA and %Z.", "datePublished": "2026-12-27", "dateModified": "2026-12-27", "author": {"@type": "Organization", "name": "EngRefDesk Technical Editorial Team"}, "publisher": {"@type": "Organization", "name": "EngRefDesk"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Motor Starting Voltage Dip Calculator (DOL, Star-Delta & Soft Starter)", "description": "Calculate industrial bus voltage dip during three-phase motor startup across DOL, Star-Delta, Auto-transformer, Soft-Starter, and VFD methods using transformer kVA and %Z.", "datePublished": "2026-12-27", "dateModified": "2026-12-31", "author": {"@type": "Organization", "name": "EngRefDesk Technical Editorial Team"}, "publisher": {"@type": "Organization", "name": "EngRefDesk"}}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the maximum acceptable bus voltage dip during motor starting?", "acceptedAnswer": {"@type": "Answer", "text": "Standard plant practice limits bus voltage dip to 10 percent (90 percent bus voltage) for normal frequent starts and 15 percent absolute maximum for infrequent starts, provided sensitive lighting or PLC loads are not affected."}}, {"@type": "Question", "name": "Why does starting torque drop so sharply when voltage dips?", "acceptedAnswer": {"@type": "Answer", "text": "Induction motor electromagnetic torque is proportional to the square of applied stator voltage. A 15 percent voltage drop (0.85 pu) leaves only 0.85^2 = 72.3 percent of rated starting torque."}}, {"@type": "Question", "name": "What is the rule of thumb for largest DOL motor on a transformer?", "acceptedAnswer": {"@type": "Answer", "text": "On standard 5 to 6 percent impedance industrial transformers, DOL motors up to roughly 15 to 20 percent of transformer kVA rating normally keep bus dip under 10 percent."}}, {"@type": "Question", "name": "Does a VFD completely eliminate motor starting voltage dip?", "acceptedAnswer": {"@type": "Answer", "text": "Virtually yes. Because a VFD accelerates the motor gently from 0 Hz while keeping current near 1.0x to 1.3x FLA, bus voltage dip is usually under 1 to 2 percent."}}]}</script>
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2110784174253947" crossorigin="anonymous"></script>
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-L5NRJTRZB2"></script>
@@ -27,22 +27,22 @@
   <a class="skip-link" href="#main-content">Skip to main content</a>
   <header class="site-header">
     <div class="container header-inner">
-      <a class="brand" href="../../index.html">
+      <a class="brand" href="/">
         <span class="brand-mark" aria-hidden="true">ER</span>
         <span>EngRefDesk</span>
       </a>
       <nav class="site-nav" aria-label="Primary navigation">
-        <a href="../../index.html" aria-current="page">Calculators</a>
-        <a href="../../methodology/index.html">Methodology</a>
-        <a href="../../about/index.html">About</a>
-        <a href="../../contact/index.html">Contact</a>
+        <a href="/" aria-current="page">Calculators</a>
+        <a href="/methodology/">Methodology</a>
+        <a href="/about/">About</a>
+        <a href="/contact/">Contact</a>
       </nav>
     </div>
   </header>
   <main id="main-content">
     <div class="container">
       <nav class="breadcrumb" aria-label="Breadcrumb">
-      <a href="../../index.html">Home</a>
+      <a href="/">Home</a>
       <span aria-hidden="true">/</span>
       <span>Electrical &amp; Motors</span>
       <span aria-hidden="true">/</span>
@@ -52,7 +52,7 @@
     <section class="page-intro">
       <h1>Motor Starting Voltage Dip Calculator (DOL, Star-Delta &amp; Soft Starter)</h1>
       <p class="intro-copy">Calculate transient substation bus voltage dip percentage when starting a large three-phase induction motor from a supply transformer across DOL, Star-Delta, Soft-Starter, and VFD starting methods.</p>
-      <p class="page-meta">Discipline: Electrical &amp; Motors | Reviewed by EngRefDesk Technical Editorial Team | Updated 2026-12-27</p>
+      <p class="page-meta">Discipline: Electrical &amp; Motors | Reviewed by EngRefDesk Technical Editorial Team | Updated 2026-12-31</p>
     </section>
 
     <section class="calc-workspace" data-calc-id="motor-starting-voltage-dip" aria-label="Interactive calculator">
@@ -177,14 +177,14 @@ Bus Voltage Dip (%) = [ S_start,eff / (S_sc,tx + S_start,eff) ] * 100</pre>
         <div class="sidebar-section">
           <p class="sidebar-title">Related references</p>
           <ul class="sidebar-links">
-            <li><a href="../three-phase-motor-power/index.html">3-Phase Motor Power &amp; Amps</a></li><li><a href="../cable-voltage-drop/index.html">Cable Voltage Drop (IEC/NEC)</a></li><li><a href="../capacitor-pf-correction/index.html">Power Factor Capacitor Sizing</a></li>
+            <li><a href="/tools/three-phase-motor-power/">3-Phase Motor Power &amp; Amps</a></li><li><a href="/tools/cable-voltage-drop/">Cable Voltage Drop (IEC/NEC)</a></li><li><a href="/tools/capacitor-pf-correction/">Power Factor Capacitor Sizing</a></li>
           </ul>
         </div>
         <div class="sidebar-section">
           <p class="sidebar-title">Verification</p>
           <ul class="sidebar-links">
-            <li><a href="../../methodology/index.html">Equations &amp; QA standards</a></li>
-            <li><a href="../../contact/index.html">Report a formula issue</a></li>
+            <li><a href="/methodology/">Equations &amp; QA standards</a></li>
+            <li><a href="/contact/">Report a formula issue</a></li>
           </ul>
         </div>
       </aside>
@@ -197,14 +197,14 @@ Bus Voltage Dip (%) = [ S_start,eff / (S_sc,tx + S_start,eff) ] * 100</pre>
         <strong>EngRefDesk</strong> &copy; 2026. Technical reference tools for preliminary engineering calculations.
       </div>
       <div class="footer-links">
-        <a href="../../about/index.html">About</a>
-        <a href="../../methodology/index.html">Methodology</a>
-        <a href="../../contact/index.html">Contact</a>
-        <a href="../../privacy-policy/index.html">Privacy Policy</a>
-        <a href="../../terms/index.html">Terms &amp; Disclaimer</a>
+        <a href="/about/">About</a>
+        <a href="/methodology/">Methodology</a>
+        <a href="/contact/">Contact</a>
+        <a href="/privacy-policy/">Privacy Policy</a>
+        <a href="/terms/">Terms &amp; Disclaimer</a>
       </div>
     </div>
   </footer>
-  <script src="../../assets/calculators.js" defer></script>
+  <script src="/assets/calculators.js" defer></script>
 </body>
 </html>

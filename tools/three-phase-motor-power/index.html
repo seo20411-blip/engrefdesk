@@ -15,9 +15,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../../assets/styles.css">
+  <link rel="stylesheet" href="/assets/styles.css">
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Three-Phase AC Motor kW, HP, Amps & Power Factor Calculator", "url": "https://engrefdesk.com/tools/three-phase-motor-power/", "applicationCategory": "UtilityApplication", "operatingSystem": "All", "description": "Convert between three-phase AC motor shaft kW/HP, line current (FLA), real power (kW), apparent power (kVA), and reactive power (kVAR) with power triangle visualization."}</script>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Three-Phase AC Motor kW, HP, Amps & Power Factor Calculator", "description": "Convert between three-phase AC motor shaft kW/HP, line current (FLA), real power (kW), apparent power (kVA), and reactive power (kVAR) with power triangle visualization.", "datePublished": "2026-12-27", "dateModified": "2026-12-27", "author": {"@type": "Organization", "name": "EngRefDesk Technical Editorial Team"}, "publisher": {"@type": "Organization", "name": "EngRefDesk"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Three-Phase AC Motor kW, HP, Amps & Power Factor Calculator", "description": "Convert between three-phase AC motor shaft kW/HP, line current (FLA), real power (kW), apparent power (kVA), and reactive power (kVAR) with power triangle visualization.", "datePublished": "2026-12-27", "dateModified": "2026-12-31", "author": {"@type": "Organization", "name": "EngRefDesk Technical Editorial Team"}, "publisher": {"@type": "Organization", "name": "EngRefDesk"}}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why does a 480 V motor draw fewer amps than a 400 V motor of the same kW?", "acceptedAnswer": {"@type": "Answer", "text": "Power equals sqrt(3) * V * I * PF. At higher line voltage, less current is needed to deliver the same kW, allowing smaller copper conductors and lower cable voltage drop."}}, {"@type": "Question", "name": "How does motor load affect power factor?", "acceptedAnswer": {"@type": "Answer", "text": "Magnetizing current stays nearly constant regardless of shaft torque. When a motor runs below 50 percent load, real kW drops while reactive kVAR stays high, pulling power factor down sharply."}}, {"@type": "Question", "name": "Can I use this calculator for a VFD-driven motor?", "acceptedAnswer": {"@type": "Answer", "text": "Use it on the VFD input side with input voltage and true input power factor (typically 0.94 to 0.97 for modern 6-pulse drives with DC chokes). On the VFD output side, voltage and frequency vary with speed, so standard sinusoidal clamp meters can misread PWM waveforms."}}, {"@type": "Question", "name": "What is the relationship between kW, kVA, and kVAR?", "acceptedAnswer": {"@type": "Answer", "text": "They form a right triangle: kVA^2 = kW^2 + kVAR^2, and Power Factor equals kW / kVA. Real kW performs mechanical work while kVAR sustains magnetic fields."}}]}</script>
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2110784174253947" crossorigin="anonymous"></script>
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-L5NRJTRZB2"></script>
@@ -27,22 +27,22 @@
   <a class="skip-link" href="#main-content">Skip to main content</a>
   <header class="site-header">
     <div class="container header-inner">
-      <a class="brand" href="../../index.html">
+      <a class="brand" href="/">
         <span class="brand-mark" aria-hidden="true">ER</span>
         <span>EngRefDesk</span>
       </a>
       <nav class="site-nav" aria-label="Primary navigation">
-        <a href="../../index.html" aria-current="page">Calculators</a>
-        <a href="../../methodology/index.html">Methodology</a>
-        <a href="../../about/index.html">About</a>
-        <a href="../../contact/index.html">Contact</a>
+        <a href="/" aria-current="page">Calculators</a>
+        <a href="/methodology/">Methodology</a>
+        <a href="/about/">About</a>
+        <a href="/contact/">Contact</a>
       </nav>
     </div>
   </header>
   <main id="main-content">
     <div class="container">
       <nav class="breadcrumb" aria-label="Breadcrumb">
-      <a href="../../index.html">Home</a>
+      <a href="/">Home</a>
       <span aria-hidden="true">/</span>
       <span>Electrical &amp; Motors</span>
       <span aria-hidden="true">/</span>
@@ -52,7 +52,7 @@
     <section class="page-intro">
       <h1>Three-Phase AC Motor kW, HP, Amps &amp; Power Factor Calculator</h1>
       <p class="intro-copy">Calculate balanced three-phase induction motor full-load current (FLA), electrical input kW, mechanical shaft output kW/HP, apparent kVA, and reactive kVAR with a live AC power triangle.</p>
-      <p class="page-meta">Discipline: Electrical &amp; Motors | Reviewed by EngRefDesk Technical Editorial Team | Updated 2026-12-27</p>
+      <p class="page-meta">Discipline: Electrical &amp; Motors | Reviewed by EngRefDesk Technical Editorial Team | Updated 2026-12-31</p>
     </section>
 
     <section class="calc-workspace" data-calc-id="three-phase-motor-power" aria-label="Interactive calculator">
@@ -190,14 +190,14 @@ S (kVA) = P_elec / PF,   Q (kVAR) = sqrt(S^2 - P_elec^2)</pre>
         <div class="sidebar-section">
           <p class="sidebar-title">Related references</p>
           <ul class="sidebar-links">
-            <li><a href="../pump-power-efficiency/index.html">Centrifugal Pump Power &amp; BHP</a></li><li><a href="../pipe-pressure-drop/index.html">Pipe Pressure Drop (Darcy-Weisbach)</a></li><li><a href="../control-valve-cv/index.html">Control Valve Cv &amp; Cavitation</a></li>
+            <li><a href="/tools/pump-power-efficiency/">Centrifugal Pump Power &amp; BHP</a></li><li><a href="/tools/pipe-pressure-drop/">Pipe Pressure Drop (Darcy-Weisbach)</a></li><li><a href="/tools/control-valve-cv/">Control Valve Cv &amp; Cavitation</a></li>
           </ul>
         </div>
         <div class="sidebar-section">
           <p class="sidebar-title">Verification</p>
           <ul class="sidebar-links">
-            <li><a href="../../methodology/index.html">Equations &amp; QA standards</a></li>
-            <li><a href="../../contact/index.html">Report a formula issue</a></li>
+            <li><a href="/methodology/">Equations &amp; QA standards</a></li>
+            <li><a href="/contact/">Report a formula issue</a></li>
           </ul>
         </div>
       </aside>
@@ -210,14 +210,14 @@ S (kVA) = P_elec / PF,   Q (kVAR) = sqrt(S^2 - P_elec^2)</pre>
         <strong>EngRefDesk</strong> &copy; 2026. Technical reference tools for preliminary engineering calculations.
       </div>
       <div class="footer-links">
-        <a href="../../about/index.html">About</a>
-        <a href="../../methodology/index.html">Methodology</a>
-        <a href="../../contact/index.html">Contact</a>
-        <a href="../../privacy-policy/index.html">Privacy Policy</a>
-        <a href="../../terms/index.html">Terms &amp; Disclaimer</a>
+        <a href="/about/">About</a>
+        <a href="/methodology/">Methodology</a>
+        <a href="/contact/">Contact</a>
+        <a href="/privacy-policy/">Privacy Policy</a>
+        <a href="/terms/">Terms &amp; Disclaimer</a>
       </div>
     </div>
   </footer>
-  <script src="../../assets/calculators.js" defer></script>
+  <script src="/assets/calculators.js" defer></script>
 </body>
 </html>

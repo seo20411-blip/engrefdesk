@@ -15,9 +15,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../../assets/styles.css">
+  <link rel="stylesheet" href="/assets/styles.css">
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Pipe Pressure Drop & Velocity Calculator", "url": "https://engrefdesk.com/tools/pipe-pressure-drop/", "applicationCategory": "UtilityApplication", "operatingSystem": "All", "description": "Calculate liquid pipe pressure drop, friction head loss, Reynolds number, and flow velocity using the Darcy-Weisbach equation and Swamee-Jain friction factor."}</script>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Pipe Pressure Drop & Velocity Calculator", "description": "Calculate liquid pipe pressure drop, friction head loss, Reynolds number, and flow velocity using the Darcy-Weisbach equation and Swamee-Jain friction factor.", "datePublished": "2026-12-27", "dateModified": "2026-12-27", "author": {"@type": "Organization", "name": "EngRefDesk Technical Editorial Team"}, "publisher": {"@type": "Organization", "name": "EngRefDesk"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Pipe Pressure Drop & Velocity Calculator", "description": "Calculate liquid pipe pressure drop, friction head loss, Reynolds number, and flow velocity using the Darcy-Weisbach equation and Swamee-Jain friction factor.", "datePublished": "2026-12-27", "dateModified": "2026-12-31", "author": {"@type": "Organization", "name": "EngRefDesk Technical Editorial Team"}, "publisher": {"@type": "Organization", "name": "EngRefDesk"}}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "When should I use Darcy-Weisbach instead of Hazen-Williams?", "acceptedAnswer": {"@type": "Answer", "text": "Use Darcy-Weisbach for all process liquids, oils, brines, hot water, chemical streams, and laminar or transitional flows. Hazen-Williams is valid only for clean water near 15 to 20 C in turbulent flow and cannot account for viscosity changes."}}, {"@type": "Question", "name": "How do I include elbows, tees, and valves in this calculator?", "acceptedAnswer": {"@type": "Answer", "text": "Convert each fitting to its equivalent straight pipe length (Le = K * D / f) or sum standard Crane TP-410 L/D equivalents, then add that total equivalent length to the straight pipe length input."}}, {"@type": "Question", "name": "Why does roughness have no effect when Reynolds number drops below 2,300?", "acceptedAnswer": {"@type": "Answer", "text": "In laminar flow, fluid moves in smooth concentric shear layers with a thick viscous sublayer covering wall imperfections. Wall shear stress depends solely on fluid viscosity, giving exact analytical f = 64 / Re."}}, {"@type": "Question", "name": "What is a safe maximum velocity for carbon steel water piping?", "acceptedAnswer": {"@type": "Answer", "text": "Standard plant practice limits continuous clean-water velocity in carbon steel to 2.5 to 3.0 m/s (8 to 10 ft/s) on pump discharge lines and 1.0 to 1.5 m/s on pump suction lines to avoid erosion, water hammer severity, and cavitation."}}]}</script>
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2110784174253947" crossorigin="anonymous"></script>
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-L5NRJTRZB2"></script>
@@ -27,22 +27,22 @@
   <a class="skip-link" href="#main-content">Skip to main content</a>
   <header class="site-header">
     <div class="container header-inner">
-      <a class="brand" href="../../index.html">
+      <a class="brand" href="/">
         <span class="brand-mark" aria-hidden="true">ER</span>
         <span>EngRefDesk</span>
       </a>
       <nav class="site-nav" aria-label="Primary navigation">
-        <a href="../../index.html" aria-current="page">Calculators</a>
-        <a href="../../methodology/index.html">Methodology</a>
-        <a href="../../about/index.html">About</a>
-        <a href="../../contact/index.html">Contact</a>
+        <a href="/" aria-current="page">Calculators</a>
+        <a href="/methodology/">Methodology</a>
+        <a href="/about/">About</a>
+        <a href="/contact/">Contact</a>
       </nav>
     </div>
   </header>
   <main id="main-content">
     <div class="container">
       <nav class="breadcrumb" aria-label="Breadcrumb">
-      <a href="../../index.html">Home</a>
+      <a href="/">Home</a>
       <span aria-hidden="true">/</span>
       <span>Fluid Mechanics</span>
       <span aria-hidden="true">/</span>
@@ -52,7 +52,7 @@
     <section class="page-intro">
       <h1>Pipe Pressure Drop &amp; Velocity Calculator</h1>
       <p class="intro-copy">Estimate straight-run frictional pressure loss, mean fluid velocity, Reynolds flow regime, and equivalent head loss for single-phase liquid piping using the Darcy-Weisbach equation.</p>
-      <p class="page-meta">Discipline: Fluid Mechanics | Reviewed by EngRefDesk Technical Editorial Team | Updated 2026-12-27</p>
+      <p class="page-meta">Discipline: Fluid Mechanics | Reviewed by EngRefDesk Technical Editorial Team | Updated 2026-12-31</p>
     </section>
 
     <section class="calc-workspace" data-calc-id="pipe-pressure-drop" aria-label="Interactive calculator">
@@ -187,14 +187,14 @@ f_turbulent = 0.25 / [ log10( (e / (3.7 * D)) + (5.74 / Re^0.9) ) ]^2</pre>
         <div class="sidebar-section">
           <p class="sidebar-title">Related references</p>
           <ul class="sidebar-links">
-            <li><a href="../pump-power-efficiency/index.html">Centrifugal Pump Power &amp; BHP</a></li><li><a href="../control-valve-cv/index.html">Control Valve Cv &amp; Cavitation</a></li><li><a href="../heat-exchanger-lmtd/index.html">Heat Exchanger LMTD &amp; Duty</a></li>
+            <li><a href="/tools/pump-power-efficiency/">Centrifugal Pump Power &amp; BHP</a></li><li><a href="/tools/control-valve-cv/">Control Valve Cv &amp; Cavitation</a></li><li><a href="/tools/heat-exchanger-lmtd/">Heat Exchanger LMTD &amp; Duty</a></li>
           </ul>
         </div>
         <div class="sidebar-section">
           <p class="sidebar-title">Verification</p>
           <ul class="sidebar-links">
-            <li><a href="../../methodology/index.html">Equations &amp; QA standards</a></li>
-            <li><a href="../../contact/index.html">Report a formula issue</a></li>
+            <li><a href="/methodology/">Equations &amp; QA standards</a></li>
+            <li><a href="/contact/">Report a formula issue</a></li>
           </ul>
         </div>
       </aside>
@@ -207,14 +207,14 @@ f_turbulent = 0.25 / [ log10( (e / (3.7 * D)) + (5.74 / Re^0.9) ) ]^2</pre>
         <strong>EngRefDesk</strong> &copy; 2026. Technical reference tools for preliminary engineering calculations.
       </div>
       <div class="footer-links">
-        <a href="../../about/index.html">About</a>
-        <a href="../../methodology/index.html">Methodology</a>
-        <a href="../../contact/index.html">Contact</a>
-        <a href="../../privacy-policy/index.html">Privacy Policy</a>
-        <a href="../../terms/index.html">Terms &amp; Disclaimer</a>
+        <a href="/about/">About</a>
+        <a href="/methodology/">Methodology</a>
+        <a href="/contact/">Contact</a>
+        <a href="/privacy-policy/">Privacy Policy</a>
+        <a href="/terms/">Terms &amp; Disclaimer</a>
       </div>
     </div>
   </footer>
-  <script src="../../assets/calculators.js" defer></script>
+  <script src="/assets/calculators.js" defer></script>
 </body>
 </html>

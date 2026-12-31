@@ -15,9 +15,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../../assets/styles.css">
+  <link rel="stylesheet" href="/assets/styles.css">
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Power Factor Correction Capacitor Bank (kVAR) Sizing Calculator", "url": "https://engrefdesk.com/tools/capacitor-pf-correction/", "applicationCategory": "UtilityApplication", "operatingSystem": "All", "description": "Calculate required capacitor bank reactive power (kVAR) to raise plant power factor from current PF1 to target PF2, plus apparent kVA demand and line current reduction."}</script>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Power Factor Correction Capacitor Bank (kVAR) Sizing Calculator", "description": "Calculate required capacitor bank reactive power (kVAR) to raise plant power factor from current PF1 to target PF2, plus apparent kVA demand and line current reduction.", "datePublished": "2026-12-27", "dateModified": "2026-12-27", "author": {"@type": "Organization", "name": "EngRefDesk Technical Editorial Team"}, "publisher": {"@type": "Organization", "name": "EngRefDesk"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Power Factor Correction Capacitor Bank (kVAR) Sizing Calculator", "description": "Calculate required capacitor bank reactive power (kVAR) to raise plant power factor from current PF1 to target PF2, plus apparent kVA demand and line current reduction.", "datePublished": "2026-12-27", "dateModified": "2026-12-31", "author": {"@type": "Organization", "name": "EngRefDesk Technical Editorial Team"}, "publisher": {"@type": "Organization", "name": "EngRefDesk"}}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why should target power factor usually be 0.95 instead of 1.00?", "acceptedAnswer": {"@type": "Answer", "text": "Raising PF from 0.95 to 1.00 requires disproportionately large extra kVAR for tiny kVA savings and risks pushing the system into leading power factor over-voltage when loads drop."}}, {"@type": "Question", "name": "Does power factor correction lower my kWh energy consumption directly?", "acceptedAnswer": {"@type": "Answer", "text": "It does not reduce the kW used by motors themselves, but it immediately eliminates utility PF/kVA demand penalties and cuts upstream transformer and feeder cable I^2*R distribution losses by 20 to 40 percent."}}, {"@type": "Question", "name": "What is a 7 percent detuned capacitor bank?", "acceptedAnswer": {"@type": "Answer", "text": "It pairs each capacitor stage in series with an iron-core reactor tuned to 189 Hz (for 50 Hz grids, or 227 Hz for 60 Hz), placing the resonant point safely below the dominant 5th harmonic (250/300 Hz) so harmonics cannot amplify."}}, {"@type": "Question", "name": "How do I size capacitor current for breaker and cable selection?", "acceptedAnswer": {"@type": "Answer", "text": "Per IEC 60831 and NEC 460, size capacitor feeder cables and circuit breakers for at least 1.35 to 1.50 times nominal capacitor current to handle harmonic current and capacitance tolerance."}}]}</script>
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2110784174253947" crossorigin="anonymous"></script>
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-L5NRJTRZB2"></script>
@@ -27,22 +27,22 @@
   <a class="skip-link" href="#main-content">Skip to main content</a>
   <header class="site-header">
     <div class="container header-inner">
-      <a class="brand" href="../../index.html">
+      <a class="brand" href="/">
         <span class="brand-mark" aria-hidden="true">ER</span>
         <span>EngRefDesk</span>
       </a>
       <nav class="site-nav" aria-label="Primary navigation">
-        <a href="../../index.html" aria-current="page">Calculators</a>
-        <a href="../../methodology/index.html">Methodology</a>
-        <a href="../../about/index.html">About</a>
-        <a href="../../contact/index.html">Contact</a>
+        <a href="/" aria-current="page">Calculators</a>
+        <a href="/methodology/">Methodology</a>
+        <a href="/about/">About</a>
+        <a href="/contact/">Contact</a>
       </nav>
     </div>
   </header>
   <main id="main-content">
     <div class="container">
       <nav class="breadcrumb" aria-label="Breadcrumb">
-      <a href="../../index.html">Home</a>
+      <a href="/">Home</a>
       <span aria-hidden="true">/</span>
       <span>Electrical &amp; Motors</span>
       <span aria-hidden="true">/</span>
@@ -52,7 +52,7 @@
     <section class="page-intro">
       <h1>Power Factor Correction Capacitor Bank (kVAR) Sizing Calculator</h1>
       <p class="intro-copy">Calculate required power factor correction capacitor bank size (kVAR), apparent power (kVA) demand reduction, and feeder current relief when improving inductive plant power factor.</p>
-      <p class="page-meta">Discipline: Electrical &amp; Motors | Reviewed by EngRefDesk Technical Editorial Team | Updated 2026-12-27</p>
+      <p class="page-meta">Discipline: Electrical &amp; Motors | Reviewed by EngRefDesk Technical Editorial Team | Updated 2026-12-31</p>
     </section>
 
     <section class="calc-workspace" data-calc-id="capacitor-pf-correction" aria-label="Interactive calculator">
@@ -163,14 +163,14 @@ Upstream Copper Loss Reduction (%) = (1 - (PF1 / PF2)^2) * 100</pre>
         <div class="sidebar-section">
           <p class="sidebar-title">Related references</p>
           <ul class="sidebar-links">
-            <li><a href="../three-phase-motor-power/index.html">3-Phase Motor Power &amp; Amps</a></li><li><a href="../cable-voltage-drop/index.html">Cable Voltage Drop (IEC/NEC)</a></li><li><a href="../motor-starting-voltage-dip/index.html">Motor Starting Voltage Dip</a></li>
+            <li><a href="/tools/three-phase-motor-power/">3-Phase Motor Power &amp; Amps</a></li><li><a href="/tools/cable-voltage-drop/">Cable Voltage Drop (IEC/NEC)</a></li><li><a href="/tools/motor-starting-voltage-dip/">Motor Starting Voltage Dip</a></li>
           </ul>
         </div>
         <div class="sidebar-section">
           <p class="sidebar-title">Verification</p>
           <ul class="sidebar-links">
-            <li><a href="../../methodology/index.html">Equations &amp; QA standards</a></li>
-            <li><a href="../../contact/index.html">Report a formula issue</a></li>
+            <li><a href="/methodology/">Equations &amp; QA standards</a></li>
+            <li><a href="/contact/">Report a formula issue</a></li>
           </ul>
         </div>
       </aside>
@@ -183,14 +183,14 @@ Upstream Copper Loss Reduction (%) = (1 - (PF1 / PF2)^2) * 100</pre>
         <strong>EngRefDesk</strong> &copy; 2026. Technical reference tools for preliminary engineering calculations.
       </div>
       <div class="footer-links">
-        <a href="../../about/index.html">About</a>
-        <a href="../../methodology/index.html">Methodology</a>
-        <a href="../../contact/index.html">Contact</a>
-        <a href="../../privacy-policy/index.html">Privacy Policy</a>
-        <a href="../../terms/index.html">Terms &amp; Disclaimer</a>
+        <a href="/about/">About</a>
+        <a href="/methodology/">Methodology</a>
+        <a href="/contact/">Contact</a>
+        <a href="/privacy-policy/">Privacy Policy</a>
+        <a href="/terms/">Terms &amp; Disclaimer</a>
       </div>
     </div>
   </footer>
-  <script src="../../assets/calculators.js" defer></script>
+  <script src="/assets/calculators.js" defer></script>
 </body>
 </html>

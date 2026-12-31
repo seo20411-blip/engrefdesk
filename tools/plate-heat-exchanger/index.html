@@ -15,9 +15,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../../assets/styles.css">
+  <link rel="stylesheet" href="/assets/styles.css">
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Heat Exchanger Fouling Factor & Overdesign Area Penalty Calculator", "url": "https://engrefdesk.com/tools/plate-heat-exchanger/", "applicationCategory": "UtilityApplication", "operatingSystem": "All", "description": "Calculate fouled overall heat transfer coefficient (U_fouled) from clean U-value and TEMA inside/outside fouling resistances (Rf), plus required excess surface area percentage."}</script>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Heat Exchanger Fouling Factor & Overdesign Area Penalty Calculator", "description": "Calculate fouled overall heat transfer coefficient (U_fouled) from clean U-value and TEMA inside/outside fouling resistances (Rf), plus required excess surface area percentage.", "datePublished": "2026-12-27", "dateModified": "2026-12-27", "author": {"@type": "Organization", "name": "EngRefDesk Technical Editorial Team"}, "publisher": {"@type": "Organization", "name": "EngRefDesk"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Heat Exchanger Fouling Factor & Overdesign Area Penalty Calculator", "description": "Calculate fouled overall heat transfer coefficient (U_fouled) from clean U-value and TEMA inside/outside fouling resistances (Rf), plus required excess surface area percentage.", "datePublished": "2026-12-27", "dateModified": "2026-12-31", "author": {"@type": "Organization", "name": "EngRefDesk Technical Editorial Team"}, "publisher": {"@type": "Organization", "name": "EngRefDesk"}}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is a reasonable overdesign surface area margin for a shell-and-tube exchanger?", "acceptedAnswer": {"@type": "Answer", "text": "Good process practice targets 15 to 35 percent total overdesign area. If fouling factors drive overdesign past 60 to 80 percent, review whether the fouling values are overly conservative or whether a plate exchanger is more suitable."}}, {"@type": "Question", "name": "How do I convert TEMA fouling factor from h*ft2*F/BTU to m2*K/W?", "acceptedAnswer": {"@type": "Answer", "text": "Multiply h*ft2*F/BTU by 0.17611 to get m2*K/W. For example, 0.002 h*ft2*F/BTU equals 0.000352 m2*K/W."}}, {"@type": "Question", "name": "Why does higher fluid velocity reduce heat exchanger fouling?", "acceptedAnswer": {"@type": "Answer", "text": "Higher wall shear stress sweeps loose silt and biofilm off the heat transfer surface. Keeping water tube velocity between 1.5 and 2.5 m/s minimizes particulate deposition without causing tube-end erosion."}}, {"@type": "Question", "name": "Can fouling resistance be measured online without opening the exchanger?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Measure inlet/outlet temperatures and flow rate to compute U_actual = Q / (A * Ft * LMTD), then compute Rf_actual = (1 / U_actual) - (1 / U_clean)."}}]}</script>
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2110784174253947" crossorigin="anonymous"></script>
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-L5NRJTRZB2"></script>
@@ -27,22 +27,22 @@
   <a class="skip-link" href="#main-content">Skip to main content</a>
   <header class="site-header">
     <div class="container header-inner">
-      <a class="brand" href="../../index.html">
+      <a class="brand" href="/">
         <span class="brand-mark" aria-hidden="true">ER</span>
         <span>EngRefDesk</span>
       </a>
       <nav class="site-nav" aria-label="Primary navigation">
-        <a href="../../index.html" aria-current="page">Calculators</a>
-        <a href="../../methodology/index.html">Methodology</a>
-        <a href="../../about/index.html">About</a>
-        <a href="../../contact/index.html">Contact</a>
+        <a href="/" aria-current="page">Calculators</a>
+        <a href="/methodology/">Methodology</a>
+        <a href="/about/">About</a>
+        <a href="/contact/">Contact</a>
       </nav>
     </div>
   </header>
   <main id="main-content">
     <div class="container">
       <nav class="breadcrumb" aria-label="Breadcrumb">
-      <a href="../../index.html">Home</a>
+      <a href="/">Home</a>
       <span aria-hidden="true">/</span>
       <span>Thermal &amp; Heat Transfer</span>
       <span aria-hidden="true">/</span>
@@ -52,7 +52,7 @@
     <section class="page-intro">
       <h1>Heat Exchanger Fouling Factor &amp; Overdesign Area Penalty Calculator</h1>
       <p class="intro-copy">Compute fouled overall heat transfer coefficient (U_fouled), thermal resistance share by fouling layer, and required excess heat exchanger area penalty from clean U-value and TEMA fouling resistances.</p>
-      <p class="page-meta">Discipline: Thermal &amp; Heat Transfer | Reviewed by EngRefDesk Technical Editorial Team | Updated 2026-12-27</p>
+      <p class="page-meta">Discipline: Thermal &amp; Heat Transfer | Reviewed by EngRefDesk Technical Editorial Team | Updated 2026-12-31</p>
     </section>
 
     <section class="calc-workspace" data-calc-id="plate-heat-exchanger" aria-label="Interactive calculator">
@@ -166,14 +166,14 @@ Area Overdesign Penalty (%) = ( (U_clean / U_fouled) - 1 ) * 100</pre>
         <div class="sidebar-section">
           <p class="sidebar-title">Related references</p>
           <ul class="sidebar-links">
-            <li><a href="../heat-exchanger-lmtd/index.html">Heat Exchanger LMTD &amp; Duty</a></li><li><a href="../cooling-tower-performance/index.html">Cooling Tower Performance</a></li><li><a href="../saturated-steam-properties/index.html">Saturated Steam Properties</a></li>
+            <li><a href="/tools/heat-exchanger-lmtd/">Heat Exchanger LMTD &amp; Duty</a></li><li><a href="/tools/cooling-tower-performance/">Cooling Tower Performance</a></li><li><a href="/tools/saturated-steam-properties/">Saturated Steam Properties</a></li>
           </ul>
         </div>
         <div class="sidebar-section">
           <p class="sidebar-title">Verification</p>
           <ul class="sidebar-links">
-            <li><a href="../../methodology/index.html">Equations &amp; QA standards</a></li>
-            <li><a href="../../contact/index.html">Report a formula issue</a></li>
+            <li><a href="/methodology/">Equations &amp; QA standards</a></li>
+            <li><a href="/contact/">Report a formula issue</a></li>
           </ul>
         </div>
       </aside>
@@ -186,14 +186,14 @@ Area Overdesign Penalty (%) = ( (U_clean / U_fouled) - 1 ) * 100</pre>
         <strong>EngRefDesk</strong> &copy; 2026. Technical reference tools for preliminary engineering calculations.
       </div>
       <div class="footer-links">
-        <a href="../../about/index.html">About</a>
-        <a href="../../methodology/index.html">Methodology</a>
-        <a href="../../contact/index.html">Contact</a>
-        <a href="../../privacy-policy/index.html">Privacy Policy</a>
-        <a href="../../terms/index.html">Terms &amp; Disclaimer</a>
+        <a href="/about/">About</a>
+        <a href="/methodology/">Methodology</a>
+        <a href="/contact/">Contact</a>
+        <a href="/privacy-policy/">Privacy Policy</a>
+        <a href="/terms/">Terms &amp; Disclaimer</a>
       </div>
     </div>
   </footer>
-  <script src="../../assets/calculators.js" defer></script>
+  <script src="/assets/calculators.js" defer></script>
 </body>
 </html>
